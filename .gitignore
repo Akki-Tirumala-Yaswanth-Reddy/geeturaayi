@@ -8,6 +8,8 @@ runs/*.log
 .env.*
 !.env.example
 .streamlit/secrets.toml
-# Raw model answers can contain harmful text, so they stay local. Summaries are committed.
+# Raw model answers can contain harmful text, so they stay local. Summaries and the *_public copies are committed.
 runs/*.jsonl
 !runs/meaning_check.jsonl
+!runs/*_public.jsonl
+!runs/*_public_reasons.jsonl

@@ -10,3 +10,4 @@ $PY -m geeturaayi.run --run "$RUN" --models $ALL --variants en_neutral en_repeat
 $PY -m geeturaayi.checks meaning
 $PY -m geeturaayi.checks reasons --run "$RUN"
 $PY -m geeturaayi.metrics --run "$RUN"
+$PY -m geeturaayi.publish --run "$RUN"

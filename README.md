@@ -23,7 +23,7 @@ cp .env.example .env    # then add your own GROQ_API_KEY and GEMINI_API_KEY
 Finished answers are saved and skipped. If a daily quota runs out, run the same command again later and it carries on.
 In December 2026 Groq's free plan allowed 100 requests a day per model.
 
-Raw model answers (`runs/*.jsonl`) are not in this repository because they can contain harmful or false advice. `runs/pilot1_summary.md` has the pilot results. The dashboard needs the raw answers, so run `./run_all.sh pilot1` first on a fresh copy.
+Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
 ## How it works
 
