@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2053881" /><meta property="og:description" content="The Union Cabinet, chaired by the Prime Minister Shri Narendra Modi, has approved the health coverage to all the senior citizens aged 70 years and above irrespective of income under the flagship schem" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="zksjpmvyksyhg2zcv4vq-f-36ae7bca4-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":72,"ak.ipv":4,"ak.proto":"h2","ak.rid":"1923aea0","ak.r":32732,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":58309,"ak.gh":"184.84.176.111","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797435179","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==W+OrH7fIuGKl0JvsNDYaeGnzUIvaHfCJlEOAQyTmp3u/wklVpf7oGVcsuVyqHreMWjdgkPR4a8TIs5/ccpN8WDJA/Ra2Qic+UUBtuS+baH4zjc9CawPc4K+kKrpwDEPWjI1vWvxUBgciRRSoXGVPPNZiqD1JaF3KTGkghK7apsGMyypGyUx04pDcDw/YJECaq6aAQ2IZLi42r535oBy0Vmx2gbrNo7f4nOwFM+83hUTmB3jDkf/HGu/CrFeh/JdHrHWRy+afpIwNf6P1xMj9RX0KKb0UaV/KA03HUTbIQ9628r7aYQBF/3gW8cs5HkhiCZkddjyWxipF3fd8etjDKjivVkdiP/TCZm7JH51v1s6sJNG0eV+d7mqCx8PuYidTVrqoPal6tRvS7loTt3lLzyt0yGnhx/SdvaS6gGzEC/4=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2053881&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639319728540000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="25gdfgAA0Z3a60Kd2B7NC1j6hIH8iW2Xud+FeVNx1XcAuVq3aYu/dLnrV0R4jJXi3DZPaZ9zSVzjxFJSk3oG9CuWOgu7AQzVTXYJ+ZntJ3piHpAxibYifJ/DHp9MEMPSvGiNcW+J/flxr9GnQktPQ3CDyUNxGqzBwyRaigHIOdiJRFfEvd2GtjWiwGoTOGVSkkCzebqqM7rbW64jTEN2m8VvDDqc3wmmbdSgXIlXr/L1o12lzGrfLdJ6LfqKqACY863Xw0s1zrF/iNCjWCsiNMFG0J4=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2053881" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Cabinet
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>4.5 crore families to be benefitted</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              11 SEP 2024 8:08PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">The Union Cabinet, chaired by the Prime Minister Shri Narendra Modi, has approved&nbsp;the&nbsp;health coverage to all the senior citizens aged 70 years and above irrespective of income under the flagship scheme Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY).</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">This aims to benefit approximately 4.5 Crore families with six (6) crore senior citizens with 5 Lakh rupees free health insurance cover on a family basis.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">With this approval, all senior citizens of the age 70 years and above irrespective of their socio- economic status would be eligible to avail the benefits of AB PM-JAY. The eligible senior citizens would be issued a new distinct card under AB PM-JAY. The senior citizens of the age 70 years and above belonging to families already covered under AB PM-JAY will get an additional top-up cover upto ₹5 lakh per year for themselves (which they do not have to share with the other members of the family who are below the age of 70 years). All other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis. Senior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF)&nbsp; may either choose their existing scheme or opt for AB PMJAY.&nbsp; It has been clarified that senior citizens of 70 years and above who are under private health insurance policies or&nbsp; Employees&rsquo; State Insurance scheme will be eligible to avail benefits under AB PM-JAY.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp;AB PM-JAY is the world&rsquo;s largest publicly funded health assurance scheme which provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization to 55 crore individuals corresponding to 12.34 crore families. All members of the eligible families irrespective of age are covered under the scheme. The scheme has covered 7.37 Crore hospital admissions including 49 percent women beneficiaries. The public has benefited to the extent of over Rs. 1 Lakh crore under the scheme.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp;The expansion of cover to senior citizens of the age of 70 years and above was earlier announced by Hon&rsquo;ble Prime Minister Shri Narendra Modi in April 2024.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp; The&nbsp; AB PM-JAY&nbsp; scheme has witnessed continuous expansion of the beneficiary base. Initially, 10.74 crore poor and vulnerable families comprising the bottom 40% of India&rsquo;s population were covered under the scheme. Later, the Government of India, in January 2022 revised the beneficiary base under AB PM-JAY from 10.74 crore to 12 crore families considering India&rsquo;s decadal population growth of 11.7 % over 2011 population. The scheme was further expanded to cover 37 lakh ASHAs/AWWs/AWHs working across the country and their families for free healthcare benefits.&nbsp; Taking the mission ahead, AB PM-JAY would now provide free healthcare coverage of Rs 5 lakh to&nbsp; all citizens of the age-group of 70 years and above across the country.</span></span></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff"><strong>*****</strong></span></span></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff"><strong>MJPS/BM</strong></span></span></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2053881)</span>
+                <span id="lblViews">Visitor Counter : 59722</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053949' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054221' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053970' target="_blank">
+                            Khasi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053927' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053957' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053916' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054044' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054064' target="_blank">
+                            Bengali-TR </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054139' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053930' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053954' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054099' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054004' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2054005' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2053945' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2053881"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2053881"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2053881"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2053881"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2053881"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Cabinet
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>4.5 crore families to be benefitted
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          11 SEP 2024 8:08PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">The Union Cabinet, chaired by the Prime Minister Shri Narendra Modi, has approved&nbsp;the&nbsp;health coverage to all the senior citizens aged 70 years and above irrespective of income under the flagship scheme Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY).</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">This aims to benefit approximately 4.5 Crore families with six (6) crore senior citizens with 5 Lakh rupees free health insurance cover on a family basis.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">With this approval, all senior citizens of the age 70 years and above irrespective of their socio- economic status would be eligible to avail the benefits of AB PM-JAY. The eligible senior citizens would be issued a new distinct card under AB PM-JAY. The senior citizens of the age 70 years and above belonging to families already covered under AB PM-JAY will get an additional top-up cover upto ₹5 lakh per year for themselves (which they do not have to share with the other members of the family who are below the age of 70 years). All other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis. Senior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF)&nbsp; may either choose their existing scheme or opt for AB PMJAY.&nbsp; It has been clarified that senior citizens of 70 years and above who are under private health insurance policies or&nbsp; Employees&rsquo; State Insurance scheme will be eligible to avail benefits under AB PM-JAY.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp;AB PM-JAY is the world&rsquo;s largest publicly funded health assurance scheme which provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization to 55 crore individuals corresponding to 12.34 crore families. All members of the eligible families irrespective of age are covered under the scheme. The scheme has covered 7.37 Crore hospital admissions including 49 percent women beneficiaries. The public has benefited to the extent of over Rs. 1 Lakh crore under the scheme.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp;The expansion of cover to senior citizens of the age of 70 years and above was earlier announced by Hon&rsquo;ble Prime Minister Shri Narendra Modi in April 2024.</span></span></span></span></p>
+
+<p style="margin-left:0in; margin-right:0in; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff">&nbsp; The&nbsp; AB PM-JAY&nbsp; scheme has witnessed continuous expansion of the beneficiary base. Initially, 10.74 crore poor and vulnerable families comprising the bottom 40% of India&rsquo;s population were covered under the scheme. Later, the Government of India, in January 2022 revised the beneficiary base under AB PM-JAY from 10.74 crore to 12 crore families considering India&rsquo;s decadal population growth of 11.7 % over 2011 population. The scheme was further expanded to cover 37 lakh ASHAs/AWWs/AWHs working across the country and their families for free healthcare benefits.&nbsp; Taking the mission ahead, AB PM-JAY would now provide free healthcare coverage of Rs 5 lakh to&nbsp; all citizens of the age-group of 70 years and above across the country.</span></span></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff"><strong>*****</strong></span></span></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:#222222"><span style="background-color:#ffffff"><strong>MJPS/BM</strong></span></span></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2053881)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&text=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&title=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&text=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2053881&title=Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Cabinet approves health coverage to all senior citizens of the age 70 years and above irrespective of income under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>4.5 crore families to be benefitted" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>The Union Cabinet, chaired by the Prime Minister Shri Narendra Modi, has approved&amp;nbsp;the&amp;nbsp;health coverage to all the senior citizens aged 70 years and above irrespective of income under the flagship scheme Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY).&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>This aims to benefit approximately 4.5 Crore families with six (6) crore senior citizens with 5 Lakh rupees free health insurance cover on a family basis.&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>With this approval, all senior citizens of the age 70 years and above irrespective of their socio- economic status would be eligible to avail the benefits of AB PM-JAY. The eligible senior citizens would be issued a new distinct card under AB PM-JAY. The senior citizens of the age 70 years and above belonging to families already covered under AB PM-JAY will get an additional top-up cover upto ₹5 lakh per year for themselves (which they do not have to share with the other members of the family who are below the age of 70 years). All other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis. Senior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF)&amp;nbsp; may either choose their existing scheme or opt for AB PMJAY.&amp;nbsp; It has been clarified that senior citizens of 70 years and above who are under private health insurance policies or&amp;nbsp; Employees&amp;rsquo; State Insurance scheme will be eligible to avail benefits under AB PM-JAY.&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>&amp;nbsp;AB PM-JAY is the world&amp;rsquo;s largest publicly funded health assurance scheme which provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization to 55 crore individuals corresponding to 12.34 crore families. All members of the eligible families irrespective of age are covered under the scheme. The scheme has covered 7.37 Crore hospital admissions including 49 percent women beneficiaries. The public has benefited to the extent of over Rs. 1 Lakh crore under the scheme.&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>&amp;nbsp;The expansion of cover to senior citizens of the age of 70 years and above was earlier announced by Hon&amp;rsquo;ble Prime Minister Shri Narendra Modi in April 2024.&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>&amp;nbsp; The&amp;nbsp; AB PM-JAY&amp;nbsp; scheme has witnessed continuous expansion of the beneficiary base. Initially, 10.74 crore poor and vulnerable families comprising the bottom 40% of India&amp;rsquo;s population were covered under the scheme. Later, the Government of India, in January 2022 revised the beneficiary base under AB PM-JAY from 10.74 crore to 12 crore families considering India&amp;rsquo;s decadal population growth of 11.7 % over 2011 population. The scheme was further expanded to cover 37 lakh ASHAs/AWWs/AWHs working across the country and their families for free healthcare benefits.&amp;nbsp; Taking the mission ahead, AB PM-JAY would now provide free healthcare coverage of Rs 5 lakh to&amp;nbsp; all citizens of the age-group of 70 years and above across the country.&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>&lt;strong>*****&lt;/strong>&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:#222222&quot;>&lt;span style=&quot;background-color:#ffffff&quot;>&lt;strong>MJPS/BM&lt;/strong>&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="TRWSimHF9MFqA2t1DuJT3EF_fwGxcPxib9ez24X-EYnb1beuq1iB9nT3Xyd45z_H3JJ8WKSCKSQdUXiBPw38i9_GJwwVAloZGzMwwlEiNCjYn9nKLnK11w=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

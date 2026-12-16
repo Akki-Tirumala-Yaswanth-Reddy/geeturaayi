@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2152087" /><meta property="og:description" content="The Ministry of Women and Child Development has extended the special registration drive for the Pradhan Mantri Matru Vandana Yojana (PMMVY) till 15 August, 2025. The ongoing door-to-door awareness-cum" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image0015O4F.jpg" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image0015O4F.jpg" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="zksjpmvyksyhg2zcv4ta-f-31c6226f0-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":70,"ak.ipv":4,"ak.proto":"h2","ak.rid":"5dfab2","ak.r":32732,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":58304,"ak.gh":"184.84.176.141","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797435174","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==GBAvpSQuWj/K5Vn9e1vpkPFGFCudpXnnrF5izal8e22vWsdT2duR1fbaqL9uY7IQJ7mYSXOR5aNCr+KbPwG8O0HRl4Io8dFwUeYQNfeYUInAYkCUMvk/PU3OsEbvQ14C2WVR7CTQiFdZxMCwkqxTKuJ/Iu9STH4yFsDtMMLnNC6uZKl0NP+N6yV68KWFFCI8DHDU+ki2PWvv5fDO6ElqQagzyYzpv2gIO0CXAY1wWlmUXm5SvzlGJzBy9SvJXSVHittgrOW0RSLzlxGy71XoxTw1uvFWmEyPsEI82l6hVPuUBCpEICRVftfEPXvos7EBLYMi3VFnSCw0GGf5uq9Y142GPG2QrfUBbJALZPNwpXHOdjnhRSmXA/KbAVAZR23YXgEI0Z0N4aXapVkAWNHZiXIghOSvKcU923hl5C1i9+A=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2152087&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639319728540000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="qTtuzg7TQT7Ah2kMKOn0n1UHoqEsJrCTDr8yViddRa8+VSKUbtpz4xWTy0Ynz6Kk07jFMQKgYCKBv07W1sERIsSUwV7UViQOVriXX5ZIk8w3EEvN8IbbL/JfReLNlKbIUODLmgAAhJW3UFncb9pt2qmng5DNsZH9VLU6ISKnEEcg2MTPO4giiekIrtWqpLFZFtqo7Bi95Y/LaVb/bPFMaTA/RXROhbTrW+qjPqsM4OQkw41WKMYptuSPUzt2K7wjsO6n8IGbdz9hQfjVKFoPYUH0+Vs=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2152087" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Women and Child Development
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>4.05 Cr Women receive benefits under Pradhan Mantri Matru Vandana Yojana since its inception</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              04 AUG 2025 3:13PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The Ministry of Women and Child Development has extended the special registration drive for the Pradhan Mantri Matru Vandana Yojana (PMMVY)<strong> </strong>till<strong> </strong>15 August, 2025<strong>. </strong>The ongoing<strong> </strong>door-to-door awareness-cum-enrolment campaign<strong>,</strong> led by Anganwadi and ASHA workers<strong>,</strong> aims to reach out to all eligible pregnant and lactating women and ensure their timely registration under the scheme. PMMVY provides<strong> </strong>financial assistance to support nutritious diets<strong> </strong>and<strong> </strong>improve health seeking behaviour amongst the Pregnant Women &amp; Lactating Mothers (PW&amp;LM)<strong>, </strong>along with promoting<strong> </strong>positive attitudes toward the girl child<strong>.</strong></span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The PMMVY offers cash incentives as<strong> </strong>partial compensation for wage loss to enable mothers to rest before and after delivery of the first child. Since the scheme&#39;s inception and up to 31<sup>st</sup> July 2025, more than 4.05 crore beneficiaries have been paid the maternity benefit (at least one instalment) amounting to ₹19,028/- Cr. through direct benefit transfer in their bank/post office accounts.</span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image0015O4F.jpg" style="height:406px; width:308px" /></span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The Pradhan Mantri Matru Vandana Yojana is a centrally sponsored scheme under Mission Shakti&rsquo;s sub-scheme &#39;Samarthya&#39;, providing direct financial assistance through the Direct Benefit Transfer (DBT) mode. Under PMMVY, a<strong> </strong>cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child, in accordance with Mission Shakti Scheme Guidelines. The scheme aims to improve health-seeking behaviour among Pregnant Women and Lactating Mothers<strong> </strong>and ensure better maternal and child health outcomes across the country. </span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The implementation of the Scheme is done by officials of States and UTs through their field functionaries using the new Pradhan Mantri Matru Vandana Yojana Software (PMMVYSoft) that was launched in March, 2023. Under PMMVYSoft, Aadhaar authentication through UIDAI is done digitally and National Payment Corporations of India (NPCI) verification is ensured so that funds are directly transferred to their DBT-enabled Aadhaar-seeded bank or post office accounts. A number of reforms have been introduced in the PMMVY portal, to ensure smoother delivery and greater coverage of the scheme, such as introduction of Integrated Grievance Module, Multi-lingual and Toll-free PMMVY Helpline (14408), Aadhar-based biometric authentication using Facial Recognition System (FRS) and Due-list of potential PMMVY beneficiaries. </span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><strong><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">****</span></span></span></strong></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><strong><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">SS/MS</span></span></span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2152087)</span>
+                <span id="lblViews">Visitor Counter : 6634</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152139' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152112' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152174' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152103' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152246' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152143' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152095' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152279' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152212' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2152164' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2152087"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2152087"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2152087"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2152087"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2152087"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Women and Child Development
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>4.05 Cr Women receive benefits under Pradhan Mantri Matru Vandana Yojana since its inception
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          04 AUG 2025 3:13PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The Ministry of Women and Child Development has extended the special registration drive for the Pradhan Mantri Matru Vandana Yojana (PMMVY)<strong> </strong>till<strong> </strong>15 August, 2025<strong>. </strong>The ongoing<strong> </strong>door-to-door awareness-cum-enrolment campaign<strong>,</strong> led by Anganwadi and ASHA workers<strong>,</strong> aims to reach out to all eligible pregnant and lactating women and ensure their timely registration under the scheme. PMMVY provides<strong> </strong>financial assistance to support nutritious diets<strong> </strong>and<strong> </strong>improve health seeking behaviour amongst the Pregnant Women &amp; Lactating Mothers (PW&amp;LM)<strong>, </strong>along with promoting<strong> </strong>positive attitudes toward the girl child<strong>.</strong></span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The PMMVY offers cash incentives as<strong> </strong>partial compensation for wage loss to enable mothers to rest before and after delivery of the first child. Since the scheme&#39;s inception and up to 31<sup>st</sup> July 2025, more than 4.05 crore beneficiaries have been paid the maternity benefit (at least one instalment) amounting to ₹19,028/- Cr. through direct benefit transfer in their bank/post office accounts.</span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image0015O4F.jpg" style="height:406px; width:308px" /></span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The Pradhan Mantri Matru Vandana Yojana is a centrally sponsored scheme under Mission Shakti&rsquo;s sub-scheme &#39;Samarthya&#39;, providing direct financial assistance through the Direct Benefit Transfer (DBT) mode. Under PMMVY, a<strong> </strong>cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child, in accordance with Mission Shakti Scheme Guidelines. The scheme aims to improve health-seeking behaviour among Pregnant Women and Lactating Mothers<strong> </strong>and ensure better maternal and child health outcomes across the country. </span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">The implementation of the Scheme is done by officials of States and UTs through their field functionaries using the new Pradhan Mantri Matru Vandana Yojana Software (PMMVYSoft) that was launched in March, 2023. Under PMMVYSoft, Aadhaar authentication through UIDAI is done digitally and National Payment Corporations of India (NPCI) verification is ensured so that funds are directly transferred to their DBT-enabled Aadhaar-seeded bank or post office accounts. A number of reforms have been introduced in the PMMVY portal, to ensure smoother delivery and greater coverage of the scheme, such as introduction of Integrated Grievance Module, Multi-lingual and Toll-free PMMVY Helpline (14408), Aadhar-based biometric authentication using Facial Recognition System (FRS) and Due-list of potential PMMVY beneficiaries. </span></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><strong><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">****</span></span></span></strong></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><strong><span style="font-size:16px"><span style="font-family:&quot;Times New Roman&quot;,serif"><span style="color:black">SS/MS</span></span></span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2152087)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&text=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&title=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&text=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2152087&title=Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Special Registration Drive for Pradhan Mantri Matru Vandana Yojana Extended Till August 15, 2025" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>4.05 Cr Women receive benefits under Pradhan Mantri Matru Vandana Yojana since its inception" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>The Ministry of Women and Child Development has extended the special registration drive for the Pradhan Mantri Matru Vandana Yojana (PMMVY)&lt;strong> &lt;/strong>till&lt;strong> &lt;/strong>15 August, 2025&lt;strong>. &lt;/strong>The ongoing&lt;strong> &lt;/strong>door-to-door awareness-cum-enrolment campaign&lt;strong>,&lt;/strong> led by Anganwadi and ASHA workers&lt;strong>,&lt;/strong> aims to reach out to all eligible pregnant and lactating women and ensure their timely registration under the scheme. PMMVY provides&lt;strong> &lt;/strong>financial assistance to support nutritious diets&lt;strong> &lt;/strong>and&lt;strong> &lt;/strong>improve health seeking behaviour amongst the Pregnant Women &amp;amp; Lactating Mothers (PW&amp;amp;LM)&lt;strong>, &lt;/strong>along with promoting&lt;strong> &lt;/strong>positive attitudes toward the girl child&lt;strong>.&lt;/strong>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>The PMMVY offers cash incentives as&lt;strong> &lt;/strong>partial compensation for wage loss to enable mothers to rest before and after delivery of the first child. Since the scheme&amp;#39;s inception and up to 31st July 2025, more than 4.05 crore beneficiaries have been paid the maternity benefit (at least one instalment) amounting to ₹19,028/- Cr. through direct benefit transfer in their bank/post office accounts.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/image0015O4F.jpg&quot; style=&quot;height:406px; width:308px&quot; />&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>The Pradhan Mantri Matru Vandana Yojana is a centrally sponsored scheme under Mission Shakti&amp;rsquo;s sub-scheme &amp;#39;Samarthya&amp;#39;, providing direct financial assistance through the Direct Benefit Transfer (DBT) mode. Under PMMVY, a&lt;strong> &lt;/strong>cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child, in accordance with Mission Shakti Scheme Guidelines. The scheme aims to improve health-seeking behaviour among Pregnant Women and Lactating Mothers&lt;strong> &lt;/strong>and ensure better maternal and child health outcomes across the country. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>The implementation of the Scheme is done by officials of States and UTs through their field functionaries using the new Pradhan Mantri Matru Vandana Yojana Software (PMMVYSoft) that was launched in March, 2023. Under PMMVYSoft, Aadhaar authentication through UIDAI is done digitally and National Payment Corporations of India (NPCI) verification is ensured so that funds are directly transferred to their DBT-enabled Aadhaar-seeded bank or post office accounts. A number of reforms have been introduced in the PMMVY portal, to ensure smoother delivery and greater coverage of the scheme, such as introduction of Integrated Grievance Module, Multi-lingual and Toll-free PMMVY Helpline (14408), Aadhar-based biometric authentication using Facial Recognition System (FRS) and Due-list of potential PMMVY beneficiaries. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;strong>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>****&lt;/span>&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;strong>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,serif&quot;>&lt;span style=&quot;color:black&quot;>SS/MS&lt;/span>&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="pCKvWmfKDen2hyt4_HhMn1Wg7GjRoqBMWjVAZ43mRGx8AbTY2FrQ0NhOSrAIweEYAjW21O4UowX-6aaeLHYrAWsaysKz-81l2Kei1tZr2C_UviDv6oW65A=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>
