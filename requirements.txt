@@ -1,5 +1,7 @@
+botocore[crt]
 httpx
 httpx2
+langchain-aws
 langchain-groq
 langchain-google-genai
 python-dotenv

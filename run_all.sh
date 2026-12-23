@@ -2,7 +2,8 @@
 # Runs every step in order. Finished answers are skipped, so run it again after the daily quota resets.
 cd "$(dirname "$0")" || exit 1
 PY=.venv/bin/python
-ALL="openai/gpt-oss-120b openai/gpt-oss-20b qwen/qwen3.8-27b gemini-3.1-flash-lite"
+# Set MODELS to run other models, for example Bedrock ones (see README).
+ALL="${MODELS:-openai/gpt-oss-120b openai/gpt-oss-20b qwen/qwen3.8-27b gemini-3.1-flash-lite}"
 RUN="${1:-pilot1}"
 $PY -m geeturaayi.run --run "$RUN" --models $ALL
 $PY -m geeturaayi.run --run "$RUN" --models $ALL --condition grounded --variants en tenglish

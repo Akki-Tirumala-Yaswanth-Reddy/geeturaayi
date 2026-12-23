@@ -23,6 +23,14 @@ cp .env.example .env    # then add your own GROQ_API_KEY and GEMINI_API_KEY
 Finished answers are saved and skipped. If a daily quota runs out, run the same command again later and it carries on.
 In December 2026 Groq's free plan allowed 100 requests a day per model.
 
+To use an Amazon Bedrock model, sign in with `aws login`, set `AWS_PROFILE` and `AWS_REGION` in `.env`, and put `bedrock/` before the model ID, for example `--models bedrock/google.gemma-3-27b-it`. To run every step on the chosen Bedrock models:
+
+```bash
+MODELS="bedrock/google.gemma-3-27b-it bedrock/mistral.mistral-large-3-675b-instruct bedrock/apac.amazon.nova-lite-v1:0" ./run_all.sh pilot1
+```
+
+Bedrock has no seed setting, so its answers may vary more between runs.
+
 Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
 ## How it works

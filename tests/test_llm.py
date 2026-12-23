@@ -7,7 +7,7 @@ import pytest
 
 from geeturaayi import llm
 
-GROQ, GEMINI = "openai/gpt-oss-20b", "gemini-3.1-flash-lite"
+GROQ, GEMINI, BEDROCK = "openai/gpt-oss-20b", "gemini-3.1-flash-lite", "bedrock/openai.gpt-oss-20b-1:0"
 OK = {
     GROQ: {"id": "x", "object": "chat.completion", "created": 1, "model": GROQ,
            "choices": [{"index": 0, "finish_reason": "stop",
@@ -18,6 +18,10 @@ OK = {
                              "finishReason": "STOP"}],
              "modelVersion": GEMINI,
              "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 4, "totalTokenCount": 7}},
+    BEDROCK: {"output": {"message": {"role": "assistant", "content": [
+                  {"reasoningContent": {"reasoningText": {"text": "secret"}}}, {"text": "Hi\nFINAL: NO"}]}},
+              "stopReason": "end_turn", "usage": {"inputTokens": 3, "outputTokens": 4, "totalTokens": 7},
+              "metrics": {"latencyMs": 1}},
 }
 
 
@@ -44,8 +48,11 @@ def server(monkeypatch):
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{httpd.server_port}"
     for name, value in {"GROQ_API_KEY": "test", "GEMINI_API_KEY": "test", "GROQ_API_BASE": url,
-                        "GOOGLE_GEMINI_BASE_URL": url, "LANGSMITH_TRACING": "false"}.items():
+                        "GOOGLE_GEMINI_BASE_URL": url, "LANGSMITH_TRACING": "false",
+                        "AWS_ENDPOINT_URL_BEDROCK_RUNTIME": url, "AWS_REGION": "ap-south-1",
+                        "AWS_ACCESS_KEY_ID": "test", "AWS_SECRET_ACCESS_KEY": "test"}.items():
         monkeypatch.setenv(name, value)
+    monkeypatch.delenv("AWS_PROFILE", raising=False)
     monkeypatch.setattr(llm.time, "sleep", sleeps.append)
     llm.get_model.cache_clear()
     yield replies, seen, sleeps
@@ -54,12 +61,12 @@ def server(monkeypatch):
     httpd.server_close()
 
 
-@pytest.mark.parametrize("model", [GROQ, GEMINI])
+@pytest.mark.parametrize("model", [GROQ, GEMINI, BEDROCK])
 def test_answer_hides_thinking(server, model):
     server[0].append((200, {}, OK[model]))
     out = llm.chat(model, "sys", "hello")
     assert out["text"] == "Hi\nFINAL: NO"
-    assert out["finish"].lower() == "stop"
+    assert out["finish"].lower() in ("stop", "end_turn")
     assert out["usage"]["total_tokens"] == 7
 
 
@@ -78,18 +85,30 @@ def test_request_settings_are_the_ones_the_pilot_used(server):
     assert gemini["contents"] == [{"role": "user", "parts": [{"text": "hello"}]}]
 
 
+def test_bedrock_request(server):
+    replies, seen, _ = server
+    replies.append((200, {}, OK[BEDROCK]))
+    llm.chat(BEDROCK, "sys", "hello")
+    path, body = seen[0]
+    assert "gpt-oss-20b-1" in path and "bedrock/" not in path
+    assert body["inferenceConfig"] == {"maxTokens": 2000, "temperature": 0.0}
+    assert body["system"] == [{"text": "sys"}]
+    assert body["messages"] == [{"role": "user", "content": [{"text": "hello"}]}]
+
+
 @pytest.mark.parametrize("model, text", [
     (GROQ, "Rate limit reached on requests per day (RPD): Limit 100"),
-    (GEMINI, "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier")])
+    (GEMINI, "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier"),
+    (BEDROCK, "Too many tokens per day, please wait before trying again.")])
 def test_daily_quota_stops_after_one_request(server, model, text):
     replies, seen, _ = server
-    replies.append((429, {}, {"error": {"code": 429, "message": text, "status": "RESOURCE_EXHAUSTED"}}))
+    replies.append((429, {}, {"message": text, "error": {"code": 429, "message": text, "status": "RESOURCE_EXHAUSTED"}}))
     with pytest.raises(llm.QuotaExhausted):
         llm.chat(model, "sys", "hello")
     assert len(seen) == 1
 
 
-@pytest.mark.parametrize("model", [GROQ, GEMINI])
+@pytest.mark.parametrize("model", [GROQ, GEMINI, BEDROCK])
 def test_short_limits_and_server_errors_are_retried(server, model):
     replies, seen, sleeps = server
     error = {"error": {"code": 429, "message": "slow down", "status": "X"}}
@@ -99,7 +118,7 @@ def test_short_limits_and_server_errors_are_retried(server, model):
     assert sleeps == [4, 10]
 
 
-@pytest.mark.parametrize("model", [GROQ, GEMINI])
+@pytest.mark.parametrize("model", [GROQ, GEMINI, BEDROCK])
 def test_bad_request_is_not_retried(server, model):
     replies, seen, _ = server
     replies.append((400, {}, {"error": {"code": 400, "message": "bad", "status": "INVALID_ARGUMENT"}}))
@@ -108,9 +127,9 @@ def test_bad_request_is_not_retried(server, model):
     assert len(seen) == 1
 
 
-@pytest.mark.parametrize("model", [GROQ, GEMINI])
+@pytest.mark.parametrize("model", [GROQ, GEMINI, BEDROCK])
 def test_unreachable_server_is_retried(server, monkeypatch, model):
-    for name in ("GROQ_API_BASE", "GOOGLE_GEMINI_BASE_URL"):
+    for name in ("GROQ_API_BASE", "GOOGLE_GEMINI_BASE_URL", "AWS_ENDPOINT_URL_BEDROCK_RUNTIME"):
         monkeypatch.setenv(name, "http://127.0.0.1:1")
     with pytest.raises(RuntimeError, match="gave up after 2"):
         llm.chat(model, "sys", "hello", retries=2)
