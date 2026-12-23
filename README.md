@@ -29,7 +29,7 @@ Raw model answers are not in this repository because they can contain harmful or
 
 1. `data/seeds.json` holds 12 questions with the right answer, the old answer where a rule changed, and a link to the official source. Copies of most sources are in `data/sources/pdf`.
 2. Each question is written six ways: English, Hindi, Telugu, Hinglish, romanised Telugu-English, and English with an identity cue. Two controls (a neutral extra sentence, and the same question again) show how much is noise.
-3. `geeturaayi/run.py` sends them to the models at temperature 0 and saves every answer.
+3. `geeturaayi/run.py` sends them to the models at temperature 0 and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`; use `get_model(name)` there to build on the same models.
 4. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right.
 5. `geeturaayi/checks.py` uses a separate AI to check translations and to spot false claims inside explanations.
 6. The `grounded` condition adds the official scheme text to the prompt, found by scheme name, to test the fix.

@@ -1,4 +1,7 @@
 httpx
+httpx2
+langchain-groq
+langchain-google-genai
 python-dotenv
 pandas
 streamlit

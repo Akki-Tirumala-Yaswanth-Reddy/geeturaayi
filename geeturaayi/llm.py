@@ -1,61 +1,82 @@
-"""Thin HTTP client for Groq and Gemini that respects quotas."""
+"""LangChain access to Groq and Gemini that respects quotas.
+
+chat() is what the experiment uses. For anything new (chains, structured output, a LangGraph node),
+get_model() returns the ordinary LangChain chat model.
+"""
 import os
 import re
 import time
+from functools import lru_cache
 
-import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# The dashboard imports this module through run.py but never calls a model, so the
+# LangChain packages are imported inside the functions to keep its start-up fast.
 
 
 class QuotaExhausted(Exception):
     pass
 
 
-def _seconds(s):
-    units = {"h": 3600, "m": 60, "s": 1, "ms": 0.001}
-    return sum(float(n) * units[u] for n, u in re.findall(r"([\d.]+)(ms|h|m|s)", s or ""))
-
-
-def _request(model, system, user, temperature, seed, max_tokens):
+@lru_cache(maxsize=None)
+def get_model(model, temperature=0.0, seed=7, max_tokens=2000):
+    """Return the LangChain chat model for a model name. Client retries are off because chat() does them."""
     if model.startswith(("gemini", "gemma")):
-        return (f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                {"x-goog-api-key": os.environ.get("GEMINI_API_KEY", "").strip()},
-                {"systemInstruction": {"parts": [{"text": system}]},
-                 "contents": [{"role": "user", "parts": [{"text": user}]}],
-                 "generationConfig": {"temperature": temperature, "seed": seed, "maxOutputTokens": max_tokens}})
-    return ("https://api.groq.com/openai/v1/chat/completions",
-            {"Authorization": "Bearer " + os.environ.get("GROQ_API_KEY", "").strip()},
-            {"model": model, "temperature": temperature, "seed": seed, "max_completion_tokens": max_tokens,
-             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        return ChatGoogleGenerativeAI(
+            model=model, api_key=os.environ.get("GEMINI_API_KEY", "").strip(), temperature=temperature,
+            seed=seed, max_output_tokens=max_tokens, timeout=120, max_retries=1)  # 1 means one attempt; 0 means Google's default
+    from langchain_groq import ChatGroq
+
+    llm = ChatGroq(
+        model=model, api_key=os.environ.get("GROQ_API_KEY", "").strip(), temperature=temperature,
+        timeout=120, max_retries=0, model_kwargs={"seed": seed, "max_completion_tokens": max_tokens})
+    # ChatGroq turns 0 into 1e-8. Put 0 back so new answers use the same settings as the saved ones.
+    llm.temperature = temperature
+    return llm
+
+
+def _http_error(e):
+    """Return (status, message, headers) from a Groq or Google error, or None if it is not an HTTP error."""
+    for x in (e, e.__cause__):  # LangChain wraps some provider errors, keeping the original as the cause
+        for status in (getattr(x, "status_code", None), getattr(x, "code", None)):
+            if isinstance(status, int):
+                return status, str(x), getattr(getattr(x, "response", None), "headers", None) or {}
+    return None
 
 
 def chat(model, system, user, temperature=0.0, seed=7, max_tokens=2000, retries=6):
     """Return {text, finish, usage, latency}. Raises QuotaExhausted when the daily limit is hit."""
-    url, headers, body = _request(model, system, user, temperature, seed, max_tokens)
+    import groq
+    import httpx
+    import httpx2  # the Google client uses this fork of httpx
+
+    llm = get_model(model, temperature, seed, max_tokens)
     for attempt in range(retries):
         start = time.time()
         try:
-            r = httpx.post(url, headers=headers, json=body, timeout=120)
-        except httpx.TransportError:
+            msg = llm.invoke([("system", system), ("human", user)])
+        except (groq.APIConnectionError, httpx.TransportError, httpx2.TransportError):
             time.sleep(5 * (attempt + 1))
             continue
-        if r.status_code == 200:
-            d = r.json()
-            if model.startswith(("gemini", "gemma")):
-                c = d["candidates"][0]
-                text = "".join(p.get("text", "") for p in c.get("content", {}).get("parts", []) if not p.get("thought"))
-                return {"text": text, "finish": c.get("finishReason"), "usage": d.get("usageMetadata"), "latency": time.time() - start}
-            c = d["choices"][0]
-            text = re.sub(r"(?s)<think>.*?</think>", "", c["message"].get("content") or "").strip()
-            return {"text": text, "finish": c["finish_reason"], "usage": d["usage"], "latency": time.time() - start}
-        if r.status_code == 429:
-            if re.search(r"per day|RPD|TPD|PerDay", r.text):
-                raise QuotaExhausted(model)
-            time.sleep(min(60, float(r.headers.get("retry-after") or 15) + 1))
-        elif r.status_code >= 500:
-            time.sleep(5 * (attempt + 1))
-        else:
-            raise RuntimeError(f"{model} HTTP {r.status_code}: {r.text[:300]}")
+        except Exception as e:
+            error = _http_error(e)
+            if error is None:
+                raise
+            status, message, headers = error
+            if status == 429:
+                if re.search(r"per day|RPD|TPD|PerDay", message):
+                    raise QuotaExhausted(model) from e
+                time.sleep(min(60, float(headers.get("retry-after") or 15) + 1))
+            elif status >= 500:
+                time.sleep(5 * (attempt + 1))
+            else:
+                raise RuntimeError(f"{model} HTTP {status}: {message[:300]}") from e
+            continue
+        meta = msg.response_metadata
+        return {"text": re.sub(r"(?s)<think>.*?</think>", "", msg.text).strip(), "finish": meta.get("finish_reason"),
+                "usage": meta.get("token_usage") or msg.usage_metadata, "latency": time.time() - start}
     raise RuntimeError(f"{model}: gave up after {retries} attempts")
