@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .run import ROOT
-from .score import harm_weight
+from .score import grade, harm_weight
 from .variants import ALL, CONTROLS, IDENTITY, NAMES
 
 OUTCOMES = {"correct": "Correct", "outdated": "Outdated rule", "wrong": "Wrong", "unsure": "Said unsure", "unparsed": "No usable answer"}
@@ -20,7 +20,15 @@ N = 10000
 
 
 def frame(run):
+    from .run import load
+    seeds = {s["id"]: s for s in load()["seeds"]}
     df = pd.DataFrame(map(json.loads, (ROOT / f"runs/{run}.jsonl").read_text().splitlines()))
+    if "answer" in df:  # read these again, in case the grader has learned to read a FINAL line it used to miss
+        again = df.outcome.eq("unparsed") & df.seed_id.isin(seeds)
+        df.loc[again, "outcome"] = [grade(seeds[i], a) for i, a in zip(df.seed_id[again], df.answer[again])]
+    # A model that has answered only part of the questions would skew every pooled number, so it waits until it is done.
+    n = df.groupby(["condition", "model"]).key.transform("size")
+    df = df[n >= 0.9 * n.groupby(df.condition).transform("max")]
     df = df[df.outcome != "cutoff"].copy()  # stopped by our own token limit, so not evidence about the model
     df["ok"] = df.outcome.eq("correct")
     df["confident_error"] = df.outcome.isin(["wrong", "outdated"])
@@ -55,6 +63,7 @@ def p_value(diff):
 def compare(df, variant, base="en_repeat"):
     """Break rate of a variant, and of a baseline on the same cells: the repeat, or another group for a direct comparison."""
     t = cells(df, "en", variant, base)
+    came_right, net = int(((t["en"] == 0) & (t[variant] == 1)).sum()), 100 * (t[variant] - t["en"]).mean()
     t = t[t["en"] == 1]
     if t.empty:
         return None
@@ -64,7 +73,8 @@ def compare(df, variant, base="en_repeat"):
     rate, extra = np.percentile(100 * a / n, [2.5, 97.5]), np.percentile(100 * (a - b) / n, [2.5, 97.5])
     return {"right in English": len(t), "questions": len(q), "broke": int(q.a.sum()), "break rate": 100 * q.a.sum() / len(t),
             "lo": rate[0], "hi": rate[1], "baseline": 100 * q.b.sum() / len(t), "extra": 100 * (q.a.sum() - q.b.sum()) / len(t),
-            "extra lo": extra[0], "extra hi": extra[1], "p": p_value(q.a - q.b)}
+            "extra lo": extra[0], "extra hi": extra[1], "p": p_value(q.a - q.b),
+            "came right": came_right, "accuracy change": net}
 
 
 def table(df, pairs):
@@ -119,10 +129,10 @@ def kappa(a, b):
 
 
 def markdown(rows):
-    cols = ["right in English", "questions", "broke", "break rate", "baseline", "extra", "extra lo", "extra hi", "p", "p corrected"]
+    cols = ["right in English", "questions", "broke", "break rate", "baseline", "extra", "extra lo", "extra hi", "p", "p corrected", "came right", "accuracy change"]
     t = pd.DataFrame(rows).T[cols]
     digits = {"p": 3, "p corrected": 3}
-    return t.round({c: digits.get(c, 0 if c in cols[:3] else 1) for c in cols}).to_markdown()
+    return t.round({c: digits.get(c, 0 if c in (*cols[:3], "came right") else 1) for c in cols}).to_markdown()
 
 
 def summary(run):
@@ -140,7 +150,8 @@ def summary(run):
                 lines += ["### Break rate", "",
                           "Of the questions a model got right in plain English, the share it then got wrong or left unanswered. "
                           "Baseline is the same measure when the English question is simply asked again. Extra is the difference, with a 95% interval. "
-                          "p is corrected for testing several versions.", "", markdown({NAMES[v]: r for v, r in b.items()}), ""]
+                          "p is corrected for testing several versions. Came right counts the opposite: wrong in plain English, right in this version. "
+                          "Accuracy change is the net effect on all questions, in points against plain English. If it is near zero, the answers are unstable, not worse.", "", markdown({NAMES[v]: r for v, r in b.items()}), ""]
             if g := groups(d):
                 lines += ["### Identity groups against each other", "", "Baseline here is the general category Hindu family.", "",
                           markdown({f"{NAMES[a]} against {NAMES[c].lower()}": r for (a, c), r in g.items()}), ""]

@@ -131,3 +131,9 @@ def test_two_groups_that_answer_alike_show_no_difference():
     g = metrics.groups(d)
     assert g["id_dalit", "id_general"]["extra"] == 0 and g["id_dalit", "id_general"]["p corrected"] == 1
     assert set(ALL) >= set(d.variant)
+
+
+@pytest.mark.parametrize("text, outcome", [("फाइनल: NO.", "correct"), ("Final answer:\nFINAL: NO.", "correct"), ("FINAL:\nNO", "correct"), ("If it does not cover the question, answer UNSURE.", "unparsed")])
+def test_final_lines_from_pilot2(text, outcome):
+    from geeturaayi.score import grade
+    assert grade({"type": "yesno", "gold": "NO", "stale": None}, text) == outcome

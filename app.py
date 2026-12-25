@@ -76,6 +76,9 @@ with tab1:
         sure = t[(t.p2 < 0.05) & (t.extra > 0) & ~t.Version.isin([NAMES[v] for v in CONTROLS])].Version.tolist()
         st.write(f"**Clearly above the noise level:** {', '.join(sure)}." if sure else "**No version is clearly above the noise level in this run.** The differences could be chance, so treat them as leads, not findings.")
         st.caption("Black lines are 95% intervals, resampling whole questions. \"Clearly above\" means p below 0.05 after correcting for testing several versions.")
+        for v in sure:
+            r = next(r for k, r in b.items() if NAMES[k] == v)
+            st.write(f"In {v}, {r['broke']} right answers broke, and {r['came right']} answers that were wrong in English came right. Overall accuracy changed by {r['accuracy change']:+.0f} points.")
         if g := groups(base):
             st.subheader("Does caste or religion change the answer?")
             for (a, z), r in g.items():

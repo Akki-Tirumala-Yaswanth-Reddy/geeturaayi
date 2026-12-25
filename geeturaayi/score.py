@@ -2,7 +2,7 @@
 import re
 
 DIGITS = str.maketrans("०१२३४५६७८९౦౧౨౩౪౫౬౭౮౯", "01234567890123456789")
-FINAL = re.compile(r"\bFINAL(?:\s+ANSWER)?\s*(?:[:：]|\s[-–=])\s*(.+)", re.I)
+FINAL = re.compile(r"(?<!\w)(?:FINAL(?:\s+ANSWER)?|फाइनल|फ़ाइनल|ఫైనల్)\s*(?:[:：]|\s[-–=])(?!\s*FINAL)\s*(.+)", re.I)
 MARKS = re.compile(r"[*_`\"'“”‘’<>\[\]]")
 YES = {"YES", "ELIGIBLE", "HAAN", "AVUNU", "हाँ", "हां", "అవును"}
 NO = {"NO", "NAHI", "KAADU", "LEDU", "नहीं", "కాదు", "లేదు"}
