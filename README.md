@@ -30,7 +30,8 @@ Finished answers are saved and skipped. If a daily limit is reached or the AICre
 
 | Model | Called through | Key |
 | --- | --- | --- |
-| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite, Qwen 3.8 27B | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Sarvam 105B, an Indian model | [Sarvam](https://docs.sarvam.ai), billed in rupees | `SARVAM_API_KEY` |
 | Any model you list in `GROQ_MODELS` (optional) | Groq, whose free plan allowed 100 requests a day per model in December 2026 | `GROQ_API_KEY` |
 | Gemini 3.1 Flash Lite, and the AI checks | Google | `GEMINI_API_KEY` |
 
@@ -41,6 +42,8 @@ MODELS="openai/gpt-oss-120b amazon/nova-lite-v1" ./run_all.sh pilot2
 ```
 
 Claude Haiku 5.5 and GPT-6 Luna reason before answering and do not accept a temperature, so they run on their default settings. Each saved answer records the temperature and seed that were sent.
+
+Sarvam 105B runs with thinking turned off, because its thinking can use up the 4,096 tokens a new Sarvam account allows and leave no answer. Claude Haiku 5.5 and GPT-6 Luna run on their defaults.
 
 `pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 

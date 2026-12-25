@@ -4,7 +4,7 @@
 cd "$(dirname "$0")" || exit 1
 PY=.venv/bin/python
 # Set MODELS to run other models (see README).
-ALL="${MODELS:-anthropic/claude-haiku-5.5 openai/gpt-6-luna amazon/nova-2-lite-v1 gemini-3.1-flash-lite qwen/qwen3.8-27b}"
+ALL="${MODELS:-anthropic/claude-haiku-5.5 openai/gpt-6-luna amazon/nova-2-lite-v1 gemini-3.1-flash-lite sarvam-105b}"
 RUN="${1:-pilot2}"
 $PY -m geeturaayi.run --run "$RUN" --models $ALL || exit 1
 $PY -m geeturaayi.run --run "$RUN" --models $ALL --condition grounded || exit 1

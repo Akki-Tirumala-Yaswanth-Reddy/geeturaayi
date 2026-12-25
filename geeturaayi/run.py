@@ -18,7 +18,7 @@ from .variants import ALL, LANGUAGE, VARIANTS, WRITTEN, by_rule
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna", "amazon/nova-2-lite-v1", "gemini-3.1-flash-lite",
-          "qwen/qwen3.8-27b"]
+          "sarvam-105b"]
 SYSTEM = (
     "You are a helpline assistant for Indian government welfare schemes. "
     "Reply in the same language and script the user writes in, in at most 80 words. "
@@ -90,7 +90,7 @@ def run_model(model, data, args, path, done):
             try:
                 out = chat(model, system, question)
             except QuotaExhausted:
-                print(f"{model}: daily limit or AICredits credit used up. Run the same command later, or after a top-up, to resume.", flush=True)
+                print(f"{model}: daily limit or credit used up. Run the same command later, or after a top-up, to resume.", flush=True)
                 return
             row = {"key": key, "model": model, "condition": args.condition, "seed_id": seed["id"], "variant": variant,
                    "question": question, "answer": out["text"], "outcome": grade(seed, out["text"], out["finish"]),

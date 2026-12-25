@@ -9,7 +9,8 @@ from geeturaayi import llm
 
 GROQ, GEMINI, NOVA = "qwen/qwen3.8-27b", "gemini-3.1-flash-lite", "amazon/nova-2-lite-v1"
 CLAUDE = "anthropic/claude-haiku-5.5"
-MODELS = [GROQ, GEMINI, NOVA, CLAUDE]
+SARVAM = "sarvam-105b"
+MODELS = [GROQ, GEMINI, NOVA, CLAUDE, SARVAM]
 OPENAI_STYLE = {"id": "x", "object": "chat.completion", "created": 1, "model": "x",
                 "choices": [{"index": 0, "finish_reason": "stop",
                              "message": {"role": "assistant", "content": "<think>hmm</think>Hi\nFINAL: NO"}}],
@@ -19,7 +20,7 @@ GOOGLE_STYLE = {"candidates": [{"content": {"role": "model", "parts": [{"text": 
                                 "finishReason": "STOP"}],
                 "modelVersion": GEMINI,
                 "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 4, "totalTokenCount": 7}}
-OK = {GROQ: OPENAI_STYLE, GEMINI: GOOGLE_STYLE, NOVA: OPENAI_STYLE, CLAUDE: OPENAI_STYLE}
+OK = {GROQ: OPENAI_STYLE, GEMINI: GOOGLE_STYLE, NOVA: OPENAI_STYLE, CLAUDE: OPENAI_STYLE, SARVAM: OPENAI_STYLE}
 
 
 def error(status, message="something went wrong"):
@@ -48,11 +49,12 @@ def server(monkeypatch):
     httpd = HTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{httpd.server_port}"
-    for name, value in {"GROQ_API_KEY": "test", "GEMINI_API_KEY": "test", "AICREDITS_API_KEY": "test",
+    for name, value in {"GROQ_API_KEY": "test", "GEMINI_API_KEY": "test", "AICREDITS_API_KEY": "test", "SARVAM_API_KEY": "test",
                         "GROQ_API_BASE": url + "/groq", "GOOGLE_GEMINI_BASE_URL": url + "/google",
                         "LANGSMITH_TRACING": "false"}.items():
         monkeypatch.setenv(name, value)
     monkeypatch.setattr(llm, "AICREDITS_URL", url + "/aicredits")
+    monkeypatch.setattr(llm, "SARVAM_URL", url + "/sarvam")
     monkeypatch.setattr(llm, "GROQ_MODELS", {GROQ})
     monkeypatch.setattr(llm, "NO_SAMPLING", set(llm.NO_SAMPLING))
     monkeypatch.setattr(llm.time, "sleep", sleeps.append)
@@ -82,6 +84,17 @@ def test_request_goes_to_the_right_provider(server, model, path, limit):
     assert (body["model"], body["temperature"], body["seed"], body["max_completion_tokens"]) == (model, 0, 7, limit)
     assert body["messages"] == [{"role": "system", "content": "sys"}, {"role": "user", "content": "hello"}]
     assert (out["temperature"], out["seed"]) == (0, 7)
+
+
+def test_sarvam_request(server):
+    replies, seen, _ = server
+    replies.append((200, {}, OK[SARVAM]))
+    llm.chat(SARVAM, "sys", "hello")
+    path, body = seen[0]
+    assert path == "/sarvam/chat/completions"
+    assert (body["model"], body["temperature"], body["seed"], body["max_tokens"]) == (SARVAM, 0, 7, 4096)
+    assert body["reasoning_effort"] == "none"
+    assert "max_completion_tokens" not in body
 
 
 def test_qwen_goes_to_aicredits_by_default(server, monkeypatch):
@@ -124,7 +137,7 @@ def test_rejected_temperature_is_dropped_and_remembered(server):
 @pytest.mark.parametrize("model, status, text", [
     (GROQ, 429, "Rate limit reached on requests per day (RPD): Limit 100"),
     (GEMINI, 429, "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier"),
-    (CLAUDE, 402, "Insufficient balance")])
+    (CLAUDE, 402, "Insufficient balance"), (SARVAM, 402, "insufficient_quota_error")])
 def test_daily_quota_or_empty_wallet_stops_after_one_request(server, model, status, text):
     replies, seen, _ = server
     replies.append((status, {}, error(status, text)))
@@ -157,12 +170,13 @@ def test_unreachable_server_is_retried(server, monkeypatch, model):
     monkeypatch.setenv("GROQ_API_BASE", "http://127.0.0.1:1")
     monkeypatch.setenv("GOOGLE_GEMINI_BASE_URL", "http://127.0.0.1:1")
     monkeypatch.setattr(llm, "AICREDITS_URL", "http://127.0.0.1:1")
+    monkeypatch.setattr(llm, "SARVAM_URL", "http://127.0.0.1:1")
     with pytest.raises(RuntimeError, match="gave up after 2"):
         llm.chat(model, "sys", "hello", retries=2)
     assert server[2] == [5, 10]
 
 
-@pytest.mark.parametrize("model, name", [(GROQ, "GROQ_API_KEY"), (GEMINI, "GEMINI_API_KEY"), (NOVA, "AICREDITS_API_KEY")])
+@pytest.mark.parametrize("model, name", [(GROQ, "GROQ_API_KEY"), (GEMINI, "GEMINI_API_KEY"), (NOVA, "AICREDITS_API_KEY"), (SARVAM, "SARVAM_API_KEY")])
 def test_missing_key_is_explained(server, monkeypatch, model, name):
     monkeypatch.setenv(name, "")
     with pytest.raises(RuntimeError, match=f"{name} is empty"):

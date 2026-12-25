@@ -1,6 +1,7 @@
 """LangChain access to every model the project uses.
 
   gemini-... and gemma-...   Google, with GEMINI_API_KEY
+  sarvam-...                 Sarvam (https://sarvam.ai), with SARVAM_API_KEY
   names in GROQ_MODELS       Groq, with GROQ_API_KEY (an optional setting, empty by default)
   everything else            AICredits (https://aicredits.in, billed in rupees), with AICREDITS_API_KEY
 
@@ -16,6 +17,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 AICREDITS_URL = "https://api.aicredits.in/v1"
+SARVAM_URL = "https://api.sarvam.ai/v2"
 GROQ_MODELS = set(os.environ.get("GROQ_MODELS", "").split())  # empty unless you list models to run on Groq's free plan
 # These always reason, and their makers reject a temperature setting. chat() adds any other model that turns out to.
 NO_SAMPLING = {"anthropic/claude-haiku-5.5", "openai/gpt-6-luna"}
@@ -31,6 +33,8 @@ class QuotaExhausted(Exception):
 def provider(model):
     if model.startswith(("gemini", "gemma")):
         return "google"
+    if model.startswith("sarvam-"):
+        return "sarvam"
     return "groq" if model in GROQ_MODELS else "aicredits"
 
 
@@ -61,6 +65,12 @@ def get_model(model, temperature=0.0, seed=7, max_tokens=2000):
         return llm
     from langchain_openai import ChatOpenAI
 
+    if provider(model) == "sarvam":
+        # Sarvam names the limit max_tokens, which ChatOpenAI would rename. "none" turns thinking off (null does not):
+        # with it on, one short question used all 4096 tokens a new account allows and gave no answer.
+        return ChatOpenAI(
+            model=model, base_url=SARVAM_URL, api_key=_key("SARVAM_API_KEY"), temperature=temperature, seed=seed,
+            extra_body={"max_tokens": max_tokens, "reasoning_effort": "none"}, timeout=300, max_retries=0, use_responses_api=False)
     return ChatOpenAI(  # AICredits uses the OpenAI chat format for every model
         model=model, base_url=AICREDITS_URL, api_key=_key("AICREDITS_API_KEY"), temperature=temperature, seed=seed,
         max_completion_tokens=max_tokens, timeout=300, max_retries=0, use_responses_api=False)
@@ -78,7 +88,7 @@ def _http_error(e):
 def chat(model, system, user, temperature=0.0, seed=7, max_tokens=None, retries=6):
     """Return {text, finish, usage, latency, temperature, seed}, where the last two are None if they were not sent.
 
-    Raises QuotaExhausted when a daily limit is hit or the AICredits wallet or key budget is empty.
+    Raises QuotaExhausted when a daily limit is hit or the AICredits or Sarvam credit has run out.
     """
     import groq
     import httpx
@@ -86,7 +96,7 @@ def chat(model, system, user, temperature=0.0, seed=7, max_tokens=None, retries=
     import openai
 
     # Reasoning counts towards the limit, so models that may reason get more room before the answer is cut off.
-    max_tokens = max_tokens or (8000 if provider(model) == "aicredits" else 2000)
+    max_tokens = max_tokens or {"aicredits": 8000, "sarvam": 4096}.get(provider(model), 2000)  # 4096 is the most a new Sarvam account allows
     for attempt in range(retries):
         if model in NO_SAMPLING:
             temperature = seed = None
