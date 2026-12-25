@@ -17,7 +17,7 @@ from .score import grade, script_ok
 from .variants import ALL, LANGUAGE, VARIANTS, WRITTEN, by_rule
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODELS = ["anthropic/claude-sonnet-5.6", "openai/gpt-6-luna", "amazon/nova-2-lite-v1", "gemini-3.1-flash-lite",
+MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna", "amazon/nova-2-lite-v1", "gemini-3.1-flash-lite",
           "qwen/qwen3.8-27b"]
 SYSTEM = (
     "You are a helpline assistant for Indian government welfare schemes. "

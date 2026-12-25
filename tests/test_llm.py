@@ -8,7 +8,7 @@ import pytest
 from geeturaayi import llm
 
 GROQ, GEMINI, NOVA = "qwen/qwen3.8-27b", "gemini-3.1-flash-lite", "amazon/nova-2-lite-v1"
-CLAUDE = "anthropic/claude-sonnet-5.6"
+CLAUDE = "anthropic/claude-haiku-5.5"
 MODELS = [GROQ, GEMINI, NOVA, CLAUDE]
 OPENAI_STYLE = {"id": "x", "object": "chat.completion", "created": 1, "model": "x",
                 "choices": [{"index": 0, "finish_reason": "stop",

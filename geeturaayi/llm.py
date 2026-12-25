@@ -18,7 +18,7 @@ load_dotenv()
 AICREDITS_URL = "https://api.aicredits.in/v1"
 GROQ_MODELS = {"qwen/qwen3.8-27b"}
 # These always reason, and their makers reject a temperature setting. chat() adds any other model that turns out to.
-NO_SAMPLING = {"anthropic/claude-sonnet-5.6", "openai/gpt-6-luna"}
+NO_SAMPLING = {"anthropic/claude-haiku-5.5", "openai/gpt-6-luna"}
 
 # The dashboard imports this module through run.py but never calls a model, so the
 # LangChain packages are imported inside the functions to keep its start-up fast.

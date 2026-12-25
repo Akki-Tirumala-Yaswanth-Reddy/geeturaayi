@@ -30,7 +30,7 @@ Finished answers are saved and skipped. If a daily limit is reached or the AICre
 
 | Model | Called through | Key |
 | --- | --- | --- |
-| Claude Sonnet 5.6, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
 | Qwen 3.8 27B | Groq | `GROQ_API_KEY` |
 | Gemini 3.1 Flash Lite, and the AI checks | Google | `GEMINI_API_KEY` |
 
@@ -40,7 +40,7 @@ To run other models, list them in `MODELS`. IDs from the [AICredits model list](
 MODELS="openai/gpt-oss-120b amazon/nova-lite-v1" ./run_all.sh pilot2
 ```
 
-Claude Sonnet 5.6 and GPT-6 Luna reason before answering and do not accept a temperature, so they run on their default settings. Each saved answer records the temperature and seed that were sent.
+Claude Haiku 5.5 and GPT-6 Luna reason before answering and do not accept a temperature, so they run on their default settings. Each saved answer records the temperature and seed that were sent.
 
 `pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 
