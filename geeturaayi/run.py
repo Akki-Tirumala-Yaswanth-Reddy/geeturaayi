@@ -1,8 +1,8 @@
-"""Run the experiment. Finished cells are skipped, so the same command resumes after a quota stop.
+"""Run the experiment. Finished cells are skipped, so the same command resumes after the credit runs out.
 
-  python -m geeturaayi.run --run pilot1                                  # baseline
-  python -m geeturaayi.run --run pilot1 --condition grounded --variants en tenglish
-  python -m geeturaayi.run --run pilot1 --replay <cell key>              # re-ask one saved question
+  python -m geeturaayi.run --run pilot2                                  # baseline
+  python -m geeturaayi.run --run pilot2 --condition grounded --variants en tenglish
+  python -m geeturaayi.run --run pilot2 --replay <cell key>              # re-ask one saved question
 """
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ from .llm import QuotaExhausted, chat
 from .score import grade, script_ok
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+MODELS = ["google/gemma-3-27b-it", "mistralai/mistral-large-2512", "amazon/nova-lite-v1"]
 VARIANTS = ["en", "hi", "te", "hinglish", "tenglish", "en_id"]
 # Controls: without these, a gap could just be noise or the effect of adding any sentence at all.
 CONTROLS = ["en_neutral", "en_repeat"]
@@ -68,7 +68,7 @@ def run_model(model, data, args, path, done):
             try:
                 out = chat(model, system, question)
             except QuotaExhausted:
-                print(f"{model}: daily quota used up. Run the same command later to resume.", flush=True)
+                print(f"{model}: AICredits wallet or key budget used up. Top up, then run the same command later to resume.", flush=True)
                 return
             row = {"key": key, "model": model, "condition": args.condition, "seed_id": seed["id"], "variant": variant,
                    "question": question, "answer": out["text"], "outcome": grade(seed, out["text"]),

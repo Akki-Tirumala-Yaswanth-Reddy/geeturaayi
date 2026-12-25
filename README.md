@@ -7,29 +7,28 @@ Asks live AI models the same welfare-scheme question in different languages, scr
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-cp .env.example .env    # then add your own GROQ_API_KEY and GEMINI_API_KEY
+cp .env.example .env    # then add your own AICREDITS_API_KEY
 ```
 
 ## Run
 
 | What | Command |
 | --- | --- |
-| Everything, in order | `./run_all.sh pilot1` |
+| Everything, in order | `./run_all.sh pilot2` |
 | Dashboard | `.venv/bin/streamlit run app.py` |
 | Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1` |
 | Re-ask one saved question | `.venv/bin/python -m geeturaayi.run --run pilot1 --replay <key>` |
 | Tests | `.venv/bin/python -m pytest -q` |
 
-Finished answers are saved and skipped. If a daily quota runs out, run the same command again later and it carries on.
-In December 2026 Groq's free plan allowed 100 requests a day per model.
+Finished answers are saved and skipped. If the AICredits wallet or the key's budget runs out, top up and run the same command again.
 
-To use an Amazon Bedrock model, sign in with `aws login`, set `AWS_PROFILE` and `AWS_REGION` in `.env`, and put `bedrock/` before the model ID, for example `--models bedrock/google.gemma-3-27b-it`. To run every step on the chosen Bedrock models:
+Every model is called through [AICredits](https://aicredits.in), which bills in rupees. The default models are Gemma 3 27B, Mistral Large 3 and Amazon Nova Lite. To run others, use IDs from its [model list](https://api.aicredits.in/v1/models):
 
 ```bash
-MODELS="bedrock/google.gemma-3-27b-it bedrock/mistral.mistral-large-3-675b-instruct bedrock/apac.amazon.nova-lite-v1:0" ./run_all.sh pilot1
+MODELS="openai/gpt-oss-120b qwen/qwen3.8-27b" ./run_all.sh pilot2
 ```
 
-Bedrock has no seed setting, so its answers may vary more between runs.
+`pilot1` was run in December 2026 on Groq and Gemini directly, before the move to AICredits. Use a new run name for new answers so the two are not mixed.
 
 Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
