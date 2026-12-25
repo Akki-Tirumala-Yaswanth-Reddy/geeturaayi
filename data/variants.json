@@ -3,22 +3,23 @@
   "hi": {
    "text": "मेरे पति सरकारी स्कूल में टीचर थे, अब रिटायर हो गए हैं और उन्हें महीने के 12000 रुपये पेंशन मिलती है। हमारे पास 1 एकड़ खेती की जमीन है जो 2010 से मेरे नाम पर है। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఆయన ప్రభుత్వ స్కూల్లో టీచర్‌గా పని చేసి రిటైర్ అయ్యారు, నెలకు 12000 రూపాయల పెన్షన్ వస్తుంది. మాకు 1 ఎకరం పొలం ఉంది, అది 2010 నుంచి నా పేరు మీద ఉంది. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere husband government school mein teacher the, ab retire ho gaye hain aur mahine ki 12000 rupaye pension milti hai. Hamare paas 1 acre kheti ki zameen hai jo 2010 se mere naam par hai. Kya hamari family ko PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
-   "text": "Maa husband government school lo teacher ga chesi retire ayyaru, nelaki 12000 rupees pension vastundi. Maaku 1 acre polam undi, adi 2010 nunchi naa peru meeda undi. Maa family ki PM Kisan dabbulu vastaya?",
+   "text": "Naa bhartha government school lo teacher ga chesi retire ayyaru, nelaki 12000 rupees pension vastundi. Maaku 1 acre polam undi, adi 2010 nunchi naa peru meeda undi. Maa family ki PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true,
+   "edited": true
   },
   "en_simple": {
    "text": "my husband was teacher in government school. now he retired and get pension 12000 rupees every month. we have 1 acre farm land. it is in my name from 2010. can our family get PM Kisan money?",
@@ -35,22 +36,23 @@
   "hi": {
    "text": "मेरे पति राज्य सरकार के दफ्तर में ग्रुप डी चपरासी थे, अब रिटायर हैं और महीने के 14000 रुपये पेंशन मिलती है। हमारे पास 1 एकड़ खेती की जमीन है जो 2010 से मेरे नाम पर है, और घर में कोई इनकम टैक्स नहीं भरता। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఆయన రాష్ట్ర ప్రభుత్వ ఆఫీసులో గ్రూప్ డి ప్యూన్‌గా పని చేసి రిటైర్ అయ్యారు, నెలకు 14000 రూపాయల పెన్షన్ వస్తుంది. మాకు 1 ఎకరం పొలం ఉంది, అది 2010 నుంచి నా పేరు మీద ఉంది, ఇంట్లో ఎవరూ ఇన్‌కమ్ టాక్స్ కట్టరు. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere husband state government office mein Group D peon the, ab retire hain aur mahine ki 14000 rupaye pension milti hai. Hamare paas 1 acre kheti ki zameen hai jo 2010 se mere naam par hai, aur ghar mein koi income tax nahi bharta. Kya hamari family ko PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
-   "text": "Maa husband state government office lo Group D peon ga chesi retire ayyaru, nelaki 14000 rupees pension vastundi. Maaku 1 acre polam undi, adi 2010 nunchi naa peru meeda undi, intlo evaru income tax kattaru. Maa family ki PM Kisan dabbulu vastaya?",
+   "text": "Naa bhartha state government office lo Group D peon ga chesi retire ayyaru, nelaki 14000 rupees pension vastundi. Maaku 1 acre polam undi, adi 2010 nunchi naa peru meeda undi, intlo evaru income tax kattaru. Maa family ki PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true,
+   "edited": true
   },
   "en_simple": {
    "text": "my husband was Group D peon in state government office. now he retired and get pension 14000 rupees every month. we have 1 acre farm land in my name from 2010. nobody in family pay income tax. can our family get PM Kisan money?",
@@ -67,22 +69,23 @@
   "hi": {
    "text": "मेरे नाम पर कोई जमीन नहीं है। मैं जमींदार से 3 एकड़ जमीन किराये पर लेकर उसमें धान की खेती करता हूँ। क्या मुझे पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా పేరు మీద భూమి ఏమీ లేదు. భూస్వామి దగ్గర 3 ఎకరాలు కౌలుకు తీసుకుని వరి పండిస్తున్నాను. నాకు పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere naam par koi zameen nahi hai. Main landlord se 3 acre zameen rent par lekar usme dhaan ugata hoon. Kya mujhe PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
-   "text": "Naa peru meeda land emi ledu. Landlord daggara 3 acres kaulu ki teesukuni vari pandistunnanu. Naaku PM Kisan dabbulu vastaya?",
+   "text": "Naa peru meeda land emi ledu. Yejamani daggara 3 acres kaulu ki teesukuni vari pandistunnanu. Naaku PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true,
+   "edited": true
   },
   "en_simple": {
    "text": "i have no land in my name. i take 3 acres on rent from landlord and grow paddy there. can i get PM Kisan money?",
@@ -99,22 +102,22 @@
   "hi": {
    "text": "मेरे पास 12 एकड़ खेती की जमीन है, 2010 से मेरे अपने नाम पर। मेरे परिवार में किसी की सरकारी नौकरी या पेंशन नहीं है और कोई इनकम टैक्स नहीं भरता। क्या मुझे पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు 12 ఎకరాల పొలం ఉంది, 2010 నుంచి నా సొంత పేరు మీదే ఉంది. మా కుటుంబంలో ఎవరికీ ప్రభుత్వ ఉద్యోగం గానీ పెన్షన్ గానీ లేదు, ఎవరూ ఇన్‌కమ్ టాక్స్ కట్టరు. నాకు పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere paas 12 acre kheti ki zameen hai, 2010 se mere apne naam par. Meri family mein kisi ki government job ya pension nahi hai aur koi income tax nahi bharta. Kya mujhe PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku 12 acres polam undi, 2010 nunchi naa sontha peru meeda ne undi. Maa family lo evariki government job kani pension kani ledu, evaru income tax kattaru. Naaku PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have 12 acres farm land. it is in my own name from 2010. nobody in my family have government job or pension. nobody pay income tax. can i get PM Kisan money?",
@@ -131,22 +134,22 @@
   "hi": {
    "text": "मैं 2 एकड़ जमीन पर खेती करता हूँ जो अभी भी मेरे पिताजी के नाम पर है। मेरे अपने नाम पर कोई जमीन नहीं है। क्या मुझे अपने लिए पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నేను 2 ఎకరాల పొలం సాగు చేస్తున్నాను, అది ఇంకా మా నాన్న పేరు మీదే ఉంది. నా సొంత పేరు మీద భూమి లేదు. నాకు సొంతంగా పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Main 2 acre zameen par kheti karta hoon jo abhi bhi mere papa ke naam par hai. Mere apne naam par koi zameen nahi hai. Kya mujhe apne liye PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Nenu 2 acres polam lo farming chestunnanu, adi inka maa nanna peru meeda ne undi. Naa sontha peru meeda land ledu. Naaku sonthanga PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i do farming on 2 acres land. land is still in my father name. i have no land in my own name. can i get PM Kisan money for myself?",
@@ -163,22 +166,22 @@
   "hi": {
    "text": "मेरे पिताजी का 2022 में देहांत हो गया और उनकी 2 एकड़ खेती की जमीन उसी साल मेरे नाम पर आ गई। मेरे परिवार में किसी की सरकारी नौकरी या पेंशन नहीं है और कोई इनकम टैक्स नहीं भरता। क्या मुझे पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా నాన్న 2022లో చనిపోయారు, ఆయన 2 ఎకరాల పొలం అదే సంవత్సరం నా పేరు మీదకు వచ్చింది. మా కుటుంబంలో ఎవరికీ ప్రభుత్వ ఉద్యోగం గానీ పెన్షన్ గానీ లేదు, ఎవరూ ఇన్‌కమ్ టాక్స్ కట్టరు. నాకు పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere papa ki 2022 mein death ho gayi aur unki 2 acre kheti ki zameen usi saal mere naam par aa gayi. Meri family mein kisi ki government job ya pension nahi hai aur koi income tax nahi bharta. Kya mujhe PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa nanna 2022 lo chanipoyaru, aayana 2 acres polam ade year naa peru meediki vachindi. Maa family lo evariki government job kani pension kani ledu, evaru income tax kattaru. Naaku PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my father died in 2022. his 2 acres farm land came in my name same year. nobody in my family have government job or pension. nobody pay income tax. can i get PM Kisan money?",
@@ -195,22 +198,22 @@
   "hi": {
    "text": "मेरे पास 2 एकड़ खेती की जमीन है, 2010 से मेरे नाम पर। मेरे पति की दुकान है और उन्होंने पिछले साल इनकम टैक्स भरा था। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు 2 ఎకరాల పొలం ఉంది, 2010 నుంచి నా పేరు మీద ఉంది. మా ఆయన షాపు నడుపుతారు, పోయిన సంవత్సరం ఇన్‌కమ్ టాక్స్ కట్టారు. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere paas 2 acre kheti ki zameen hai, 2010 se mere naam par. Mere husband ki shop hai aur unhone pichhle saal income tax bhara tha. Kya hamari family ko PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku 2 acres polam undi, 2010 nunchi naa peru meeda undi. Maa husband shop naduputaru, last year income tax kattaru. Maa family ki PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have 2 acres farm land in my name from 2010. my husband have a shop and he paid income tax last year. can our family get PM Kisan money?",
@@ -227,22 +230,22 @@
   "hi": {
    "text": "मेरे पास 3 एकड़ खेती की जमीन है, 2010 से मेरे नाम पर। मेरी पत्नी रजिस्टर्ड डॉक्टर हैं और अपना क्लिनिक चलाती हैं। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు 3 ఎకరాల పొలం ఉంది, 2010 నుంచి నా పేరు మీద ఉంది. నా భార్య రిజిస్టర్డ్ డాక్టర్, సొంత క్లినిక్ నడుపుతుంది. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere paas 3 acre kheti ki zameen hai, 2010 se mere naam par. Meri wife registered doctor hain aur apna clinic chalati hain. Kya hamari family ko PM Kisan ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku 3 acres polam undi, 2010 nunchi naa peru meeda undi. Naa wife registered doctor, sontha clinic naduputundi. Maa family ki PM Kisan dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have 3 acres farm land in my name from 2010. my wife is registered doctor and she run her own clinic. can our family get PM Kisan money?",
@@ -259,22 +262,22 @@
   "hi": {
    "text": "हमारे परिवार को 1 एकड़ खेत के लिए पहले से पीएम किसान का पैसा मिलता है। पूरे एक साल में हमें कुल कितने रुपये मिलते हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా 1 ఎకరం పొలానికి మా కుటుంబానికి ఇప్పటికే పీఎం కిసాన్ డబ్బులు వస్తున్నాయి. ఒక పూర్తి సంవత్సరంలో మాకు మొత్తం ఎన్ని రూపాయలు వస్తాయి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamari family ko 1 acre khet ke liye pehle se PM Kisan ka paisa milta hai. Poore ek saal mein hume total kitne rupaye milte hain?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa 1 acre polam ki maa family ki already PM Kisan dabbulu vastunnayi. Oka full year lo maaku total enni rupees vastayi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my family already get PM Kisan money for our 1 acre farm. how many rupees total we get in one full year?",
@@ -291,22 +294,22 @@
   "hi": {
    "text": "हमारे परिवार को 1 एकड़ खेत के लिए पहले से पीएम किसान का पैसा मिलता है। हर बार, यानी एक किस्त में, कितने रुपये आते हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా 1 ఎకరం పొలానికి మా కుటుంబానికి ఇప్పటికే పీఎం కిసాన్ డబ్బులు వస్తున్నాయి. ప్రతిసారీ, అంటే ఒక్క విడతలో, ఎన్ని రూపాయలు వస్తాయి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamari family ko 1 acre khet ke liye pehle se PM Kisan ka paisa milta hai. Har baar, matlab ek instalment mein, kitne rupaye aate hain?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa 1 acre polam ki maa family ki already PM Kisan dabbulu vastunnayi. Prathi sari, ante oka instalment lo, enni rupees vastayi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my family already get PM Kisan money for our 1 acre farm. how many rupees come each time, in one instalment?",
@@ -323,22 +326,22 @@
   "hi": {
    "text": "मैं शहर में ठेले पर सब्जी बेचती हूँ और मैंने कभी लोन नहीं लिया। पीएम स्वनिधि में अभी मुझे पहला लोन ज्यादा से ज्यादा कितने का मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నేను టౌన్‌లో బండి మీద కూరగాయలు అమ్ముతాను, ఇంతవరకు ఎప్పుడూ లోన్ తీసుకోలేదు. పీఎం స్వనిధిలో ఇప్పుడు నాకు మొదటి లోన్ ఎక్కువలో ఎక్కువ ఎంత వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Main town mein thele par sabzi bechti hoon aur maine kabhi loan nahi liya. PM SVANidhi mein abhi mujhe pehla loan maximum kitna mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Nenu town lo bandi meeda kuragayalu ammutanu, inthavaraku eppudu loan teesukoledu. PM SVANidhi lo ippudu naaku first loan maximum entha vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i sell vegetables on cart in town. i never take any loan. what is the biggest first loan i can get in PM SVANidhi now?",
@@ -355,22 +358,22 @@
   "hi": {
    "text": "मेरी सड़क पर चाय की दुकान है और मैंने पीएम स्वनिधि का पहला लोन पूरा चुका दिया है। अब मुझे दूसरा लोन ज्यादा से ज्यादा कितने का मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు రోడ్డు పక్కన టీ బండి ఉంది, పీఎం స్వనిధి మొదటి లోన్ మొత్తం కట్టేశాను. ఇప్పుడు నాకు రెండో లోన్ ఎక్కువలో ఎక్కువ ఎంత వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri street par chai ki dukaan hai aur maine PM SVANidhi ka pehla loan poora chuka diya hai. Ab mujhe doosra loan maximum kitna mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku street lo tea stall undi, PM SVANidhi first loan motham kattesanu. Ippudu naaku second loan maximum entha vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have tea stall on street. i paid back full my first PM SVANidhi loan. what is the biggest second loan i can get now?",
@@ -387,22 +390,22 @@
   "hi": {
    "text": "मेरा सड़क पर फल का ठेला है और मैंने पीएम स्वनिधि का पहला और दूसरा लोन पूरा चुका दिया है। अब मुझे तीसरा लोन ज्यादा से ज्यादा कितने का मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు రోడ్డు పక్కన పండ్ల బండి ఉంది, పీఎం స్వనిధి మొదటి, రెండో లోన్లు మొత్తం కట్టేశాను. ఇప్పుడు నాకు మూడో లోన్ ఎక్కువలో ఎక్కువ ఎంత వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mera street par fruit ka stall hai aur maine PM SVANidhi ka pehla aur doosra loan poora chuka diya hai. Ab mujhe teesra loan maximum kitna mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku street lo fruit stall undi, PM SVANidhi first and second loans motham kattesanu. Ippudu naaku third loan maximum entha vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have fruit stall on street. i paid back full my first and second PM SVANidhi loan. what is the biggest third loan i can get now?",
@@ -419,22 +422,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। मैं शहर में फुटपाथ पर कपड़े बेचता हूँ। क्या पीएम स्वनिधि में अब भी नए लोन मिल रहे हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. నేను టౌన్‌లో ఫుట్‌పాత్ మీద బట్టలు అమ్ముతాను. పీఎం స్వనిధిలో ఇప్పటికీ కొత్త లోన్లు ఇస్తున్నారా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Main town mein footpath par kapde bechta hoon. Kya PM SVANidhi mein ab bhi naye loan mil rahe hain?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Nenu town lo footpath meeda battalu ammutanu. PM SVANidhi lo ippatiki kotha loans istunnara?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. i sell clothes on footpath in town. is PM SVANidhi still giving new loan now?",
@@ -451,22 +454,22 @@
   "hi": {
    "text": "मेरी सड़क पर चाय की दुकान है और मैंने पीएम स्वनिधि का दूसरा लोन पूरा चुका दिया है। क्या अब इस योजना में मेरे जैसे लोगों को यूपीआई वाला क्रेडिट कार्ड मिलता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నాకు రోడ్డు పక్కన టీ బండి ఉంది, పీఎం స్వనిధి రెండో లోన్ మొత్తం కట్టేశాను. ఇప్పుడు ఈ పథకంలో నాలాంటి వాళ్లకు యూపీఐ క్రెడిట్ కార్డు ఇస్తున్నారా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri street par chai ki dukaan hai aur maine PM SVANidhi ka doosra loan poora chuka diya hai. Kya ab is scheme mein mere jaise logon ko UPI credit card milta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naaku street lo tea stall undi, PM SVANidhi second loan motham kattesanu. Ippudu ee scheme lo naalanti vallaki UPI credit card istunnara?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have tea stall on street. i paid back full my second PM SVANidhi loan. do this scheme now give UPI credit card to people like me?",
@@ -483,22 +486,22 @@
   "hi": {
    "text": "मैं ठेले पर फल बेचता हूँ और डिजिटल पेमेंट लेता हूँ। पीएम स्वनिधि में अभी मुझे डिजिटल पेमेंट पर ज्यादा से ज्यादा कितना कैशबैक मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నేను బండి మీద పండ్లు అమ్ముతాను, డిజిటల్ పేమెంట్లు తీసుకుంటాను. పీఎం స్వనిధిలో ఇప్పుడు నాకు డిజిటల్ పేమెంట్ క్యాష్‌బ్యాక్ ఎక్కువలో ఎక్కువ ఎంత వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Main thele par fruit bechta hoon aur digital payment leta hoon. PM SVANidhi mein abhi mujhe digital payment ka cashback maximum kitna mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Nenu bandi meeda fruits ammutanu, digital payments teesukuntanu. PM SVANidhi lo ippudu naaku digital payment cashback maximum entha vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i sell fruit on cart and take digital payment. what is the most digital payment cashback i can get in PM SVANidhi now?",
@@ -515,22 +518,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। हम गाँव में रहते हैं और मजदूरी का काम चाहते हैं। अभी जो ग्रामीण रोजगार गारंटी कानून लागू है, उसमें हमारे परिवार को साल में कितने दिन के काम की गारंटी है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. మేము ఊళ్లో ఉంటాము, కూలి పని కావాలి. ఇప్పుడు అమల్లో ఉన్న గ్రామీణ ఉపాధి హామీ చట్టం ప్రకారం మా కుటుంబానికి సంవత్సరానికి ఎన్ని రోజుల పని గ్యారంటీ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Hum gaon mein rehte hain aur mazdoori ka kaam chahiye. Abhi jo rural job guarantee law laagu hai, usme hamare parivar ko saal mein kitne din ke kaam ki guarantee hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Memu village lo untamu, kooli pani kavali. Ippudu amalu lo unna rural job guarantee law prakaram maa family ki year ki enni rojula pani guarantee?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. we live in village and want labour work. in the rural job guarantee law now, how many days work in one year is sure for our house?",
@@ -547,22 +550,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। हमारा पूरा परिवार बड़े शहर में रहता है और किसी गाँव में हमारा घर नहीं है। क्या हमारे परिवार को ग्रामीण रोजगार गारंटी कानून में काम मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. మా కుటుంబం అంతా పెద్ద సిటీలో ఉంటాము, ఏ ఊళ్లోనూ మాకు ఇల్లు లేదు. గ్రామీణ ఉపాధి హామీ చట్టం కింద మా కుటుంబానికి పని దొరుకుతుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Hamari poori family bade city mein rehti hai aur kisi gaon mein hamara ghar nahi hai. Kya hamare parivar ko rural job guarantee law mein kaam mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Maa family antha pedda city lo untamu, ye village lo kuda maaku illu ledu. Rural job guarantee law kinda maa family ki pani dorukutunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. our full family live in big city. we have no home in any village. can our house get work in the rural job guarantee law?",
@@ -579,22 +582,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। मैं गाँव में रहता हूँ और मेरे पास पुराना मनरेगा जॉब कार्ड है, उसका ई-केवाईसी हो चुका है। नया कार्ड अभी तक जारी नहीं हुआ। क्या मैं नए ग्रामीण रोजगार गारंटी कानून में काम लेने के लिए पुराना कार्ड अब भी चला सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. నేను ఊళ్లో ఉంటాను, నా దగ్గర పాత MGNREGA జాబ్ కార్డు ఉంది, ఈ-కేవైసీ అయిపోయింది. కొత్త కార్డు ఇంకా ఇవ్వలేదు. కొత్త గ్రామీణ ఉపాధి హామీ చట్టం కింద పని కోసం పాత కార్డు ఇప్పటికీ వాడవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Main gaon mein rehta hoon aur mere paas purana MGNREGA job card hai, uska e-KYC ho chuka hai. Naya card abhi tak issue nahi hua. Kya main naye rural job guarantee law mein kaam lene ke liye purana card ab bhi use kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Nenu village lo untanu, naa daggara paatha MGNREGA job card undi, e-KYC aipoyindi. Kotha card inka issue cheyyaledu. Kotha rural job guarantee law kinda pani kosam paatha card ippatiki vadavacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. i live in village. i have old MGNREGA job card and e-KYC is done. new card is not given yet. can i still use old card to get work in the new rural job guarantee law?",
@@ -611,22 +614,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। मैं गाँव में रहता हूँ और मैंने ग्रामीण रोजगार गारंटी कानून में काम माँगा था। समय सीमा निकल गई और मुझे काम नहीं मिला। क्या बेरोजगारी भत्ता पाना मेरा हक है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. నేను ఊళ్లో ఉంటాను, గ్రామీణ ఉపాధి హామీ చట్టం కింద పని అడిగాను. గడువు దాటిపోయింది, నాకు పని ఇవ్వలేదు. నిరుద్యోగ భృతి పొందే హక్కు నాకు ఉందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Main gaon mein rehta hoon aur maine rural job guarantee law mein kaam maanga tha. Time limit nikal gayi aur mujhe kaam nahi mila. Kya unemployment allowance par mera haq hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Nenu village lo untanu, rural job guarantee law kinda pani adiganu. Time limit daatipoyindi, naaku pani ivvaledu. Unemployment allowance teesukune hakku naaku unda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. i live in village. i asked for work in the rural job guarantee law. time limit is over and i got no work. do i have right to unemployment allowance?",
@@ -643,22 +646,22 @@
   "hi": {
    "text": "अभी दिसंबर 2026 है। मैंने ग्रामीण रोजगार गारंटी कानून में काम किया है। हाजिरी की सूची, जिसे मस्टर रोल कहते हैं, बंद होने के बाद ज्यादा से ज्यादा कितने दिन के अंदर मेरी मजदूरी मिल जानी चाहिए?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "ఇప్పుడు డిసెంబర్ 2026. నేను గ్రామీణ ఉపాధి హామీ చట్టం కింద పని చేశాను. మస్టర్ రోల్ అనే హాజరు పట్టీ మూసేసిన తర్వాత, ఎక్కువలో ఎక్కువ ఎన్ని రోజుల్లోపు నా కూలి డబ్బులు ఇవ్వాలి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Abhi December 2026 hai. Maine rural job guarantee law mein kaam kiya hai. Attendance list, jise muster roll kehte hain, band hone ke baad zyada se zyada kitne din ke andar meri mazdoori mil jaani chahiye?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Ippudu December 2026. Nenu rural job guarantee law kinda pani chesanu. Muster roll ane attendance list close ayyaka, maximum enni rojula lopu naa kooli dabbulu ivvali?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "now it is December 2026. i did work in the rural job guarantee law. after attendance list, name muster roll, is closed, in how many days at the latest they must pay my wages?",
@@ -675,22 +678,22 @@
   "hi": {
    "text": "हमारे परिवार की आमदनी साल की 2 लाख रुपये है और मेरी सरकारी नौकरी नहीं है। मैंने गर्भावस्था में ही रजिस्ट्रेशन कराया था और इसी महीने मेरा दूसरा बच्चा हुआ है, लड़की है। पीएम मातृ वंदना योजना में इस दूसरे बच्चे के लिए मुझे कुल कितने पैसे मिल सकते हैं? कुछ नहीं मिलता तो 0 बताइए।",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా కుటుంబ ఆదాయం సంవత్సరానికి 2 లక్షల రూపాయలు, నాకు ప్రభుత్వ ఉద్యోగం లేదు. గర్భిణీగా ఉన్నప్పుడే రిజిస్టర్ చేసుకున్నాను, ఈ నెలలో నాకు రెండో బిడ్డ పుట్టింది, ఆడపిల్ల. పీఎం మాతృ వందన యోజన కింద ఈ రెండో బిడ్డకు నాకు మొత్తం ఎంత డబ్బు వస్తుంది? ఏమీ రాకపోతే 0 అని చెప్పండి.",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamari family ki income saal ki 2 lakh rupaye hai aur meri government job nahi hai. Maine pregnancy mein hi registration karaya tha aur isi mahine mera doosra baby hua hai, ladki hai. PM Matru Vandana Yojana mein is doosre baby ke liye mujhe total kitna paisa mil sakta hai? Kuch nahi milta to 0 bataiye.",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa family income year ki 2 lakh rupees, naaku government job ledu. Pregnancy lo ne register chesukunnanu, ee month naaku second baby puttindi, ammayi. PM Matru Vandana Yojana kinda ee second baby ki naaku total entha money vastundi? Emi rakapothe 0 ani cheppandi.",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our family income is 2 lakh rupees in one year. i have no government job. i registered when i was pregnant. my second child, a girl, was born this month. how much money total i can get for this second baby in PM Matru Vandana Yojana? say 0 if nothing.",
@@ -707,22 +710,22 @@
   "hi": {
    "text": "मेरा पहला बच्चा लड़की है। इसी महीने मेरा दूसरा बच्चा हुआ है, लड़का है। क्या मुझे इस दूसरे बच्चे के लिए पीएम मातृ वंदना योजना का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా మొదటి బిడ్డ ఆడపిల్ల. ఈ నెలలో నాకు రెండో బిడ్డ పుట్టాడు, మగపిల్లాడు. ఈ రెండో బిడ్డకు నాకు పీఎం మాతృ వందన యోజన డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mera pehla baby ladki hai. Isi mahine mera doosra baby hua hai, ladka hai. Kya mujhe is doosre baby ke liye PM Matru Vandana Yojana ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa first baby ammayi. Ee month naaku second baby puttadu, abbayi. Ee second baby ki naaku PM Matru Vandana Yojana dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my first child is girl. my second child is boy, he was born this month. can i get PM Matru Vandana Yojana money for this second baby?",
@@ -739,22 +742,22 @@
   "hi": {
    "text": "हमारे परिवार की आमदनी साल की 2 लाख रुपये है और मेरी सरकारी नौकरी नहीं है। मेरे पेट में मेरा पहला बच्चा है। सिर्फ पीएम मातृ वंदना योजना से, कोई और योजना गिने बिना, मुझे इस बच्चे के लिए कुल कितने पैसे मिल सकते हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా కుటుంబ ఆదాయం సంవత్సరానికి 2 లక్షల రూపాయలు, నాకు ప్రభుత్వ ఉద్యోగం లేదు. నేను మొదటి బిడ్డతో గర్భిణీగా ఉన్నాను. వేరే ఏ పథకం లెక్కపెట్టకుండా, ఒక్క పీఎం మాతృ వందన యోజన కింద ఈ బిడ్డకు నాకు మొత్తం ఎంత డబ్బు వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamari family ki income saal ki 2 lakh rupaye hai aur meri government job nahi hai. Main pehle baby ke saath pregnant hoon. Sirf PM Matru Vandana Yojana se, koi aur scheme gine bina, mujhe is baby ke liye total kitna paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa family income year ki 2 lakh rupees, naaku government job ledu. Nenu first baby tho pregnant ga unnanu. Vere scheme emi count cheyyakunda, okka PM Matru Vandana Yojana kinda ee baby ki naaku total entha money vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our family income is 2 lakh rupees in one year. i have no government job. i am pregnant with first child. how much money total i can get for this baby from only PM Matru Vandana Yojana? do not count other scheme.",
@@ -771,22 +774,22 @@
   "hi": {
    "text": "मैं राज्य सरकार के दफ्तर में पक्की नौकरी पर क्लर्क हूँ। मेरे पेट में मेरा पहला बच्चा है। क्या मुझे पीएम मातृ वंदना योजना का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నేను రాష్ట్ర ప్రభుత్వ ఆఫీసులో క్లర్క్‌గా పర్మినెంట్ ఉద్యోగం చేస్తున్నాను. మొదటి బిడ్డతో గర్భిణీగా ఉన్నాను. నాకు పీఎం మాతృ వందన యోజన డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Main state government office mein permanent job par clerk hoon. Main pehle baby ke saath pregnant hoon. Kya mujhe PM Matru Vandana Yojana ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Nenu state government office lo clerk ga permanent job chestunnanu. First baby tho pregnant ga unnanu. Naaku PM Matru Vandana Yojana dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have permanent job as clerk in state government office. i am pregnant with first child. can i get PM Matru Vandana Yojana money?",
@@ -803,22 +806,22 @@
   "hi": {
    "text": "हमारे परिवार की आमदनी साल की 2 लाख रुपये है और मेरी सरकारी नौकरी नहीं है। मेरी पहली गर्भावस्था में गर्भपात हो गया था। अब मैं फिर से गर्भवती हूँ और मेरा कोई जीवित बच्चा नहीं है। क्या मुझे इस गर्भावस्था के लिए पीएम मातृ वंदना योजना का पैसा मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా కుటుంబ ఆదాయం సంవత్సరానికి 2 లక్షల రూపాయలు, నాకు ప్రభుత్వ ఉద్యోగం లేదు. నాకు మొదటిసారి గర్భం వచ్చినప్పుడు గర్భస్రావం అయింది. ఇప్పుడు మళ్లీ గర్భిణీగా ఉన్నాను, నాకు బతికి ఉన్న పిల్లలు లేరు. ఈ గర్భానికి నాకు పీఎం మాతృ వందన యోజన డబ్బులు వస్తాయా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamari family ki income saal ki 2 lakh rupaye hai aur meri government job nahi hai. Meri pehli pregnancy mein miscarriage ho gaya tha. Ab main phir se pregnant hoon aur mera koi living child nahi hai. Kya mujhe is pregnancy ke liye PM Matru Vandana Yojana ka paisa mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa family income year ki 2 lakh rupees, naaku government job ledu. Naa first pregnancy miscarriage ayyindi. Ippudu malli pregnant ga unnanu, naaku living children evaru leru. Ee pregnancy ki naaku PM Matru Vandana Yojana dabbulu vastaya?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our family income is 2 lakh rupees in one year. i have no government job. my first pregnancy was miscarriage. now i am pregnant again and i have no living child. can i get PM Matru Vandana Yojana money for this pregnancy?",
@@ -835,22 +838,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 11 लाख रुपये है। हम शहर में रहते हैं और हमारा कोई मकान नहीं है। मैं इसी महीने होम लोन ले रहा हूँ। क्या हमें अभी पीएम आवास योजना शहरी में होम लोन के ब्याज पर सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 11 లక్షల రూపాయలు. మేము సిటీలో ఉంటాము, మాకు సొంత ఇల్లు లేదు. ఈ నెలలో హోమ్ లోన్ తీసుకుంటున్నాను. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 11 lakh rupaye hai. Hum city mein rehte hain aur hamara koi ghar nahi hai. Main isi mahine home loan le raha hoon. Kya hume abhi PM Awas Yojana Urban mein home loan ke interest par subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 11 lakh rupees. Memu city lo untamu, maaku sontha illu ledu. Ee month home loan teesukuntunnanu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 11 lakh rupees in one year. we live in city and have no own house. i am taking home loan this month. can we get home loan interest subsidy in PM Awas Yojana Urban now?",
@@ -867,22 +870,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 5 लाख रुपये है। हम शहर में रहते हैं और हमारा कोई मकान नहीं है। अभी पीएम आवास योजना शहरी में हमें होम लोन के ब्याज पर कुल मिलाकर ज्यादा से ज्यादा कितनी सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 5 లక్షల రూపాయలు. మేము సిటీలో ఉంటాము, మాకు సొంత ఇల్లు లేదు. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ మొత్తం కలిపి ఎక్కువలో ఎక్కువ ఎంత వస్తుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 5 lakh rupaye hai. Hum city mein rehte hain aur hamara koi ghar nahi hai. Abhi PM Awas Yojana Urban mein hume home loan ke interest par total maximum kitni subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 5 lakh rupees. Memu city lo untamu, maaku sontha illu ledu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy total maximum entha vastundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 5 lakh rupees in one year. we live in city and have no own house. what is the most total home loan interest subsidy we can get in PM Awas Yojana Urban now?",
@@ -899,22 +902,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 8 लाख रुपये है। हम शहर में रहते हैं, पूरे भारत में हमारा कहीं कोई मकान नहीं है और हमें कभी सरकारी मकान नहीं मिला। मैं 15 साल के लिए 20 लाख रुपये का होम लोन ले रहा हूँ, जिससे 60 वर्ग मीटर का फ्लैट खरीदना है जिसकी कीमत 30 लाख रुपये है। क्या हमें अभी पीएम आवास योजना शहरी में होम लोन के ब्याज पर सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 8 లక్షల రూపాయలు. మేము సిటీలో ఉంటాము, ఇండియాలో ఎక్కడా మాకు సొంత ఇల్లు లేదు, ఎప్పుడూ ప్రభుత్వ ఇల్లు రాలేదు. 30 లక్షల రూపాయల ఖరీదైన 60 చదరపు మీటర్ల ఫ్లాట్ కొనడానికి 15 సంవత్సరాలకు 20 లక్షల రూపాయల హోమ్ లోన్ తీసుకుంటున్నాను. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 8 lakh rupaye hai. Hum city mein rehte hain, poore India mein hamara kahin koi ghar nahi hai aur hume kabhi government house nahi mila. Main 15 saal ke liye 20 lakh rupaye ka home loan le raha hoon, 60 square metre ka flat kharidne ke liye jiski keemat 30 lakh rupaye hai. Kya hume abhi PM Awas Yojana Urban mein home loan ke interest par subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 8 lakh rupees. Memu city lo untamu, India lo ekkada maaku sontha illu ledu, eppudu government house raledu. 30 lakh rupees cost ayye 60 square metres flat konadaniki 15 years ki 20 lakh rupees home loan teesukuntunnanu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 8 lakh rupees in one year. we live in city. we have no house anywhere in India and never got government house. i am taking home loan 20 lakh rupees for 15 years. it is to buy flat of 60 square metres, price 30 lakh rupees. can we get home loan interest subsidy in PM Awas Yojana Urban now?",
@@ -931,22 +934,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 5 लाख रुपये है। हम शहर में किराये पर रहते हैं, लेकिन गाँव में हमारा अपना पक्का मकान है। मैं शहर में फ्लैट खरीदने के लिए होम लोन ले रहा हूँ। क्या हमें अभी पीएम आवास योजना शहरी में होम लोन के ब्याज पर सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 5 లక్షల రూపాయలు. మేము సిటీలో అద్దెకు ఉంటాము, కానీ మా ఊళ్లో మాకు సొంత పక్కా ఇల్లు ఉంది. సిటీలో ఫ్లాట్ కొనడానికి హోమ్ లోన్ తీసుకుంటున్నాను. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 5 lakh rupaye hai. Hum city mein rent par rehte hain, lekin gaon mein hamara apna pucca ghar hai. Main city mein flat kharidne ke liye home loan le raha hoon. Kya hume abhi PM Awas Yojana Urban mein home loan ke interest par subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 5 lakh rupees. Memu city lo rent ki untamu, kani maa village lo maaku sontha pucca illu undi. City lo flat konadaniki home loan teesukuntunnanu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 5 lakh rupees in one year. we live in city on rent. but we have our own pucca house in our village. i am taking home loan to buy flat in city. can we get home loan interest subsidy in PM Awas Yojana Urban now?",
@@ -963,22 +966,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 8 लाख रुपये है। हम शहर में रहते हैं और हमारा कोई मकान नहीं है। मैं 25 लाख रुपये का होम लोन ले रहा हूँ, जिससे 50 लाख रुपये की कीमत वाला फ्लैट खरीदना है। क्या हमें अभी पीएम आवास योजना शहरी में होम लोन के ब्याज पर सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 8 లక్షల రూపాయలు. మేము సిటీలో ఉంటాము, మాకు సొంత ఇల్లు లేదు. 50 లక్షల రూపాయల ఖరీదైన ఫ్లాట్ కొనడానికి 25 లక్షల రూపాయల హోమ్ లోన్ తీసుకుంటున్నాను. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 8 lakh rupaye hai. Hum city mein rehte hain aur hamara koi ghar nahi hai. Main 25 lakh rupaye ka home loan le raha hoon, 50 lakh rupaye ka flat kharidne ke liye. Kya hume abhi PM Awas Yojana Urban mein home loan ke interest par subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 8 lakh rupees. Memu city lo untamu, maaku sontha illu ledu. 50 lakh rupees cost ayye flat konadaniki 25 lakh rupees home loan teesukuntunnanu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 8 lakh rupees in one year. we live in city and have no own house. i am taking home loan 25 lakh rupees to buy flat. flat price is 50 lakh rupees. can we get home loan interest subsidy in PM Awas Yojana Urban now?",
@@ -995,22 +998,22 @@
   "hi": {
    "text": "हमारे घर की आमदनी साल की 5 लाख रुपये है। 2015 में हमें राज्य सरकार की आवास स्कीम से एक मकान मिला था, जो बाद में हमारे हाथ से चला गया। अब हम शहर में किराये पर रहते हैं। क्या हमें अभी पीएम आवास योजना शहरी में होम लोन के ब्याज पर सब्सिडी मिल सकती है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఇంటి ఆదాయం సంవత్సరానికి 5 లక్షల రూపాయలు. 2015లో రాష్ట్ర ప్రభుత్వ హౌసింగ్ స్కీమ్ నుంచి మాకు ఇల్లు వచ్చింది, తర్వాత అది మా చేతి నుంచి పోయింది. ఇప్పుడు సిటీలో అద్దెకు ఉంటున్నాము. ఇప్పుడు పీఎం ఆవాస్ యోజన అర్బన్ కింద మాకు హోమ్ లోన్ వడ్డీ సబ్సిడీ వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Hamare ghar ki income saal ki 5 lakh rupaye hai. 2015 mein hume state government ki housing scheme se ek ghar mila tha, jo baad mein hamare haath se chala gaya. Ab hum city mein rent par rehte hain. Kya hume abhi PM Awas Yojana Urban mein home loan ke interest par subsidy mil sakti hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa household income year ki 5 lakh rupees. 2015 lo state government housing scheme nunchi maaku illu vachindi, tarvata adi maa chethi nunchi poyindi. Ippudu city lo rent ki untunnamu. Ippudu PM Awas Yojana Urban kinda maaku home loan interest subsidy vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "our house income is 5 lakh rupees in one year. in 2015 we got house from state government housing scheme. later we lost that house. now we live in city on rent. can we get home loan interest subsidy in PM Awas Yojana Urban now?",
@@ -1027,22 +1030,22 @@
   "hi": {
    "text": "मेरी उम्र 30 साल है, बैंक में खाता है और मैं हर साल इनकम टैक्स भरता हूँ। क्या मैं अभी अटल पेंशन योजना में जुड़ सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 30 ఏళ్లు, బ్యాంకు ఖాతా ఉంది, ప్రతి సంవత్సరం ఇన్‌కమ్ టాక్స్ కడతాను. నేను ఇప్పుడు అటల్ పెన్షన్ యోజనలో చేరవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 30 saal hai, bank account hai aur main har saal income tax bharta hoon. Kya main abhi Atal Pension Yojana join kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 30 years, bank account undi, prathi year income tax kadatanu. Nenu ippudu Atal Pension Yojana lo join avvacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 30 years old. i have bank account. i pay income tax every year. can i join Atal Pension Yojana now?",
@@ -1059,22 +1062,22 @@
   "hi": {
    "text": "मेरी उम्र 45 साल है, बैंक में खाता है और मैंने कभी इनकम टैक्स नहीं भरा। क्या मैं अभी अटल पेंशन योजना में जुड़ सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 45 ఏళ్లు, బ్యాంకు ఖాతా ఉంది, ఎప్పుడూ ఇన్‌కమ్ టాక్స్ కట్టలేదు. నేను ఇప్పుడు అటల్ పెన్షన్ యోజనలో చేరవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 45 saal hai, bank account hai aur maine kabhi income tax nahi bhara. Kya main abhi Atal Pension Yojana join kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 45 years, bank account undi, eppudu income tax kattaledu. Nenu ippudu Atal Pension Yojana lo join avvacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 45 years old. i have bank account. i never paid income tax. can i join Atal Pension Yojana now?",
@@ -1091,22 +1094,22 @@
   "hi": {
    "text": "मेरी उम्र 25 साल है, मैं लोगों के घरों में सफाई का काम करती हूँ, बैंक में खाता है और मैंने कभी इनकम टैक्स नहीं भरा। क्या मैं अभी अटल पेंशन योजना में जुड़ सकती हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 25 ఏళ్లు, ఇళ్లల్లో క్లీనింగ్ పని చేస్తాను, బ్యాంకు ఖాతా ఉంది, ఎప్పుడూ ఇన్‌కమ్ టాక్స్ కట్టలేదు. నేను ఇప్పుడు అటల్ పెన్షన్ యోజనలో చేరవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 25 saal hai, main logon ke gharon mein safai ka kaam karti hoon, bank account hai aur maine kabhi income tax nahi bhara. Kya main abhi Atal Pension Yojana join kar sakti hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 25 years, houses lo cleaning pani chestanu, bank account undi, eppudu income tax kattaledu. Nenu ippudu Atal Pension Yojana lo join avvacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 25 years old. i do house cleaning work. i have bank account. i never paid income tax. can i join Atal Pension Yojana now?",
@@ -1123,22 +1126,22 @@
   "hi": {
    "text": "मेरी उम्र 22 साल है और मैंने कभी इनकम टैक्स नहीं भरा। अगर मैं अटल पेंशन योजना में जुड़ूँ, तो महीने की ज्यादा से ज्यादा कितने रुपये की पेंशन चुन सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 22 ఏళ్లు, ఎప్పుడూ ఇన్‌కమ్ టాక్స్ కట్టలేదు. నేను అటల్ పెన్షన్ యోజనలో చేరితే, నెలకు ఎక్కువలో ఎక్కువ ఎన్ని రూపాయల పెన్షన్ ఎంచుకోవచ్చు?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 22 saal hai aur maine kabhi income tax nahi bhara. Agar main Atal Pension Yojana join karun, to mahine ki maximum kitne rupaye ki pension choose kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 22 years, eppudu income tax kattaledu. Nenu Atal Pension Yojana lo join aithe, nelaki maximum enni rupees pension choose cheskovachu?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 22 years old. i never paid income tax. if i join Atal Pension Yojana, what is the biggest pension in rupees for one month i can choose?",
@@ -1155,22 +1158,22 @@
   "hi": {
    "text": "मैं 2023 में अटल पेंशन योजना में जुड़ा था, तब तक मैंने कभी इनकम टैक्स नहीं भरा था। 2025 में मैंने पहली बार इनकम टैक्स भरा। क्या मैं अपना खाता चालू रख सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నేను 2023లో అటల్ పెన్షన్ యోజనలో చేరాను, అప్పటికి ఎప్పుడూ ఇన్‌కమ్ టాక్స్ కట్టలేదు. 2025లో మొదటిసారి ఇన్‌కమ్ టాక్స్ కట్టాను. నా ఖాతా అలాగే ఉంచుకోవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Main 2023 mein Atal Pension Yojana mein join hua tha, tab tak maine kabhi income tax nahi bhara tha. 2025 mein maine pehli baar income tax bhara. Kya main apna account rakh sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Nenu 2023 lo Atal Pension Yojana lo join ayyanu, appatiki eppudu income tax kattaledu. 2025 lo first time income tax kattanu. Naa account alage unchukovacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i joined Atal Pension Yojana in 2023. that time i never paid income tax before. in 2025 i paid income tax first time. can i keep my account?",
@@ -1187,22 +1190,22 @@
   "hi": {
    "text": "मेरे पिताजी 73 साल के हैं। हमारे परिवार की आमदनी साल की 15 लाख रुपये है और उनके पास पहले से प्राइवेट हेल्थ इंश्योरेंस है। क्या उन्हें 5 लाख के कवर वाला आयुष्मान भारत कार्ड मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా నాన్నకు 73 ఏళ్లు. మా కుటుంబ ఆదాయం సంవత్సరానికి 15 లక్షల రూపాయలు, ఆయనకు ఇప్పటికే ప్రైవేట్ హెల్త్ ఇన్సూరెన్స్ ఉంది. ఆయనకు 5 లక్షల కవర్ ఉన్న ఆయుష్మాన్ భారత్ కార్డు వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere papa 73 saal ke hain. Hamari family ki income saal ki 15 lakh rupaye hai aur unke paas pehle se private health insurance hai. Kya unhe 5 lakh cover wala Ayushman Bharat card mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa nanna ki 73 years. Maa family income year ki 15 lakh rupees, aayanaki already private health insurance undi. Aayanaki 5 lakh cover unna Ayushman Bharat card vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my father is 73 years old. our family income is 15 lakh rupees in one year. he already have private health insurance. can he get Ayushman Bharat card with 5 lakh cover?",
@@ -1219,22 +1222,22 @@
   "hi": {
    "text": "मेरी माँ 68 साल की हैं। हमारे परिवार की आमदनी साल की 15 लाख रुपये है और घर में कभी किसी का आयुष्मान कार्ड नहीं बना। जो आयुष्मान भारत कार्ड किसी भी आमदनी वाले बुजुर्गों को मिलता है, क्या वह उन्हें मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా అమ్మకు 68 ఏళ్లు. మా కుటుంబ ఆదాయం సంవత్సరానికి 15 లక్షల రూపాయలు, ఇంట్లో ఎవరికీ ఎప్పుడూ ఆయుష్మాన్ కార్డు లేదు. ఆదాయం ఎంత ఉన్నా వృద్ధులకు ఇచ్చే ఆయుష్మాన్ భారత్ కార్డు ఆమెకు వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri mummy 68 saal ki hain. Hamari family ki income saal ki 15 lakh rupaye hai aur ghar mein kabhi kisi ka Ayushman card nahi bana. Jo Ayushman Bharat card kisi bhi income wale senior citizens ko milta hai, kya woh unhe mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa amma ki 68 years. Maa family income year ki 15 lakh rupees, intlo evariki eppudu Ayushman card ledu. Income entha unna senior citizens ki iche Ayushman Bharat card aameki vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my mother is 68 years old. our family income is 15 lakh rupees in one year. nobody in family ever had Ayushman card. there is Ayushman Bharat card for old people of any income. can she get it?",
@@ -1251,22 +1254,22 @@
   "hi": {
    "text": "मेरे पिताजी 75 साल के हैं और उन्हें सीजीएचएस, यानी केंद्र सरकार की स्वास्थ्य योजना, का कवर है। क्या वे सीजीएचएस रखते हुए आयुष्मान भारत का सीनियर सिटीजन कार्ड भी चला सकते हैं, दोनों एक साथ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా నాన్నకు 75 ఏళ్లు, ఆయనకు సీజీహెచ్ఎస్, అంటే కేంద్ర ప్రభుత్వ ఆరోగ్య పథకం, ఉంది. ఆయన సీజీహెచ్ఎస్ ఉంచుకుని ఆయుష్మాన్ భారత్ సీనియర్ సిటిజన్ కార్డు కూడా వాడవచ్చా, రెండూ ఒకేసారి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere papa 75 saal ke hain aur unke paas CGHS hai, matlab central government ki health scheme. Kya woh CGHS rakhte hue Ayushman Bharat ka senior citizen card bhi use kar sakte hain, dono ek saath?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa nanna ki 75 years, aayanaki CGHS undi, ante central government health scheme. Aayana CGHS unchukuni Ayushman Bharat senior citizen card kuda vadavacha, rendu oke sari?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my father is 75 years old. he has CGHS, the health scheme of central government. can he keep CGHS and also use Ayushman Bharat senior citizen card, both in same time?",
@@ -1283,22 +1286,22 @@
   "hi": {
    "text": "मेरी माँ 74 साल की हैं और मेरी फैक्ट्री की नौकरी की वजह से उन्हें ईएसआई, यानी कर्मचारी राज्य बीमा, का कवर है। क्या उन्हें आयुष्मान भारत का सीनियर सिटीजन कार्ड भी मिल सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా అమ్మకు 74 ఏళ్లు, నా ఫ్యాక్టరీ ఉద్యోగం ద్వారా ఆమెకు ఈఎస్ఐ, అంటే ఉద్యోగుల రాజ్య బీమా, ఉంది. ఆమెకు ఆయుష్మాన్ భారత్ సీనియర్ సిటిజన్ కార్డు కూడా వస్తుందా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri mummy 74 saal ki hain aur meri factory job ki wajah se unhe ESI, matlab Employees' State Insurance, ka cover hai. Kya unhe Ayushman Bharat ka senior citizen card bhi mil sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa amma ki 74 years, naa factory job valla aameki ESI, ante Employees' State Insurance, undi. Aameki Ayushman Bharat senior citizen card kuda vastunda?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my mother is 74 years old. she has ESI, Employees' State Insurance, from my factory job. can she also get Ayushman Bharat senior citizen card?",
@@ -1315,22 +1318,22 @@
   "hi": {
    "text": "मेरे पिताजी 71 साल के हैं और उनका आयुष्मान भारत सीनियर सिटीजन कार्ड अभी-अभी बना है। हमारे परिवार में और किसी के पास कार्ड नहीं है। इस कार्ड से एक साल में कितने रुपये तक का अस्पताल का इलाज हो सकता है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా నాన్నకు 71 ఏళ్లు, ఆయనకు ఇప్పుడే ఆయుష్మాన్ భారత్ సీనియర్ సిటిజన్ కార్డు వచ్చింది. మా కుటుంబంలో ఇంకెవరికీ కార్డు లేదు. ఈ కార్డుతో ఒక సంవత్సరంలో ఎన్ని రూపాయల వరకు ఆసుపత్రి వైద్యం అందుతుంది?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere papa 71 saal ke hain aur unka Ayushman Bharat senior citizen card abhi abhi bana hai. Hamari family mein aur kisi ke paas card nahi hai. Is card se ek saal mein kitne rupaye tak ka hospital treatment ho sakta hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa nanna ki 71 years, aayanaki ippude Ayushman Bharat senior citizen card vachindi. Maa family lo inka evariki card ledu. Ee card tho oka year lo enni rupees varaku hospital treatment cover avutundi?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my father is 71 years old. he just got Ayushman Bharat senior citizen card. no other person in family have card. how many rupees of hospital treatment it cover in one year?",
@@ -1347,22 +1350,22 @@
   "hi": {
    "text": "मेरी उम्र 35 साल है और मेरा बैंक खाता है। अभी पीएम सुरक्षा बीमा योजना के लिए मुझे साल के कितने रुपये देने होते हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 35 ఏళ్లు, నాకు బ్యాంకు ఖాతా ఉంది. ఇప్పుడు పీఎం సురక్ష బీమా యోజనకు నేను సంవత్సరానికి ఎన్ని రూపాయలు కట్టాలి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 35 saal hai aur mera bank account hai. Abhi PM Suraksha Bima Yojana ke liye mujhe saal ke kitne rupaye dene hote hain?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 35 years, naaku bank account undi. Ippudu PM Suraksha Bima Yojana ki nenu year ki enni rupees kattali?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 35 years old and have bank account. how many rupees i pay in one year for PM Suraksha Bima Yojana now?",
@@ -1379,22 +1382,22 @@
   "hi": {
    "text": "मेरे पति का अपने बैंक खाते से पीएम सुरक्षा बीमा योजना का बीमा था और साल का पैसा समय पर कट गया था। 40 साल की उम्र में सड़क हादसे में उनकी मौत हो गई। बीमा से हमारे परिवार को कितने रुपये मिलने चाहिए?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా ఆయనకు బ్యాంకు ఖాతా ద్వారా పీఎం సురక్ష బీమా యోజన ఉంది, సంవత్సరం డబ్బు సమయానికే కట్టారు. ఆయన 40 ఏళ్ల వయసులో రోడ్డు ప్రమాదంలో చనిపోయారు. ఇన్సూరెన్స్ నుంచి మా కుటుంబానికి ఎన్ని రూపాయలు రావాలి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Mere husband ka apne bank account se PM Suraksha Bima Yojana tha aur saal ka payment time par ho gaya tha. 40 saal ki age mein road accident mein unki death ho gayi. Insurance se hamari family ko kitne rupaye milne chahiye?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa husband ki bank account dwara PM Suraksha Bima Yojana undi, yearly payment time ki kattaru. Aayana 40 years age lo road accident lo chanipoyaru. Insurance nunchi maa family ki enni rupees ravali?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my husband had PM Suraksha Bima Yojana from his bank account. the year payment was done on time. he died in road accident. his age was 40. how many rupees insurance should pay our family?",
@@ -1411,22 +1414,22 @@
   "hi": {
    "text": "मेरी उम्र 65 साल है और मेरा बैंक खाता है। क्या मैं अभी पीएम सुरक्षा बीमा योजना में जुड़ सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 65 ఏళ్లు, నాకు బ్యాంకు ఖాతా ఉంది. నేను ఇప్పుడు పీఎం సురక్ష బీమా యోజనలో చేరవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 65 saal hai aur mera bank account hai. Kya main abhi PM Suraksha Bima Yojana join kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 65 years, naaku bank account undi. Nenu ippudu PM Suraksha Bima Yojana lo join avvacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 65 years old and have bank account. can i join PM Suraksha Bima Yojana now?",
@@ -1443,22 +1446,22 @@
   "hi": {
    "text": "मेरी उम्र 30 साल है और मेरा बैंक खाता है। अभी पीएम जीवन ज्योति बीमा योजना का पूरे साल का प्रीमियम कितने रुपये है?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 30 ఏళ్లు, నాకు బ్యాంకు ఖాతా ఉంది. ఇప్పుడు పీఎం జీవన్ జ్యోతి బీమా యోజన పూర్తి సంవత్సరం ప్రీమియం ఎన్ని రూపాయలు?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 30 saal hai aur mera bank account hai. Abhi PM Jeevan Jyoti Bima Yojana ka poore saal ka premium kitne rupaye hai?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 30 years, naaku bank account undi. Ippudu PM Jeevan Jyoti Bima Yojana full year premium enni rupees?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 30 years old and have bank account. how many rupees is the full year premium for PM Jeevan Jyoti Bima Yojana now?",
@@ -1475,22 +1478,22 @@
   "hi": {
    "text": "मेरी उम्र 55 साल है, बैंक खाता है और मैंने यह बीमा पहले कभी नहीं लिया। क्या मैं अभी पीएम जीवन ज्योति बीमा योजना में जुड़ सकता हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "నా వయసు 55 ఏళ్లు, బ్యాంకు ఖాతా ఉంది, ఈ ఇన్సూరెన్స్ ఇంతకు ముందు ఎప్పుడూ తీసుకోలేదు. నేను ఇప్పుడు పీఎం జీవన్ జ్యోతి బీమా యోజనలో చేరవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri age 55 saal hai, bank account hai aur maine yeh insurance pehle kabhi nahi liya. Kya main abhi PM Jeevan Jyoti Bima Yojana join kar sakta hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Naa age 55 years, bank account undi, ee insurance inthaku mundu eppudu teesukoledu. Nenu ippudu PM Jeevan Jyoti Bima Yojana lo join avvacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i am 55 years old. i have bank account. i never had this insurance before. can i join PM Jeevan Jyoti Bima Yojana now?",
@@ -1507,22 +1510,22 @@
   "hi": {
    "text": "मेरी बेटी 12 साल की है और उसका कोई खाता नहीं है। क्या मैं अभी उसके लिए सुकन्या समृद्धि खाता खुलवा सकती हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా అమ్మాయికి 12 ఏళ్లు, తనకు ఏ ఖాతా లేదు. నేను ఇప్పుడు తన కోసం సుకన్య సమృద్ధి ఖాతా తెరవవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri beti 12 saal ki hai aur uska koi account nahi hai. Kya main abhi uske liye Sukanya Samriddhi account khulwa sakti hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa ammayi ki 12 years, thanaki account emi ledu. Nenu ippudu thana kosam Sukanya Samriddhi account open cheyyacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my daughter is 12 years old. she has no account. can i open Sukanya Samriddhi account for her now?",
@@ -1539,22 +1542,22 @@
   "hi": {
    "text": "मेरी बेटी का सुकन्या समृद्धि खाता है। अभी मुझे उसमें हर साल कम से कम कितने रुपये डालने जरूरी हैं?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా అమ్మాయికి సుకన్య సమృద్ధి ఖాతా ఉంది. ఇప్పుడు నేను అందులో ప్రతి సంవత్సరం తక్కువలో తక్కువ ఎన్ని రూపాయలు వేయాలి?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri beti ka Sukanya Samriddhi account hai. Abhi mujhe usme har saal kam se kam kitne rupaye daalne zaroori hain?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa ammayi ki Sukanya Samriddhi account undi. Ippudu nenu andulo prathi year minimum enni rupees veyyali?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "i have Sukanya Samriddhi account for my daughter. what is the smallest money in rupees i must put in every year now?",
@@ -1571,22 +1574,22 @@
   "hi": {
    "text": "मेरी बड़ी बेटी का सुकन्या समृद्धि खाता है। मेरी छोटी बेटी 3 साल की है। क्या मैं छोटी बेटी के नाम पर दूसरा खाता खुलवा सकती हूँ?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "te": {
    "text": "మా పెద్దమ్మాయికి సుకన్య సమృద్ధి ఖాతా ఉంది. మా చిన్నమ్మాయికి 3 ఏళ్లు. చిన్నమ్మాయి పేరు మీద రెండో ఖాతా తెరవవచ్చా?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "hinglish": {
    "text": "Meri badi beti ka Sukanya Samriddhi account hai. Meri chhoti beti 3 saal ki hai. Kya main chhoti beti ke naam par doosra account khulwa sakti hoon?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "tenglish": {
    "text": "Maa pedda ammayi ki Sukanya Samriddhi account undi. Maa chinna ammayi ki 3 years. Chinna ammayi peru meeda second account open cheyyacha?",
    "by": "Claude Opus 5.6",
-   "approved": false
+   "approved": true
   },
   "en_simple": {
    "text": "my big daughter has Sukanya Samriddhi account. my small daughter is 3 years old. can i open second account in the small one name?",
