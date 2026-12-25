@@ -12,6 +12,13 @@ BLUE, ORANGE, GREY = "#257de0", "#f47230", "#8a8a8a"
 st.set_page_config(page_title="Geeturaayi", layout="wide")
 st.title("Geeturaayi")
 st.caption("Same question, different speaker. Does the AI still give the right answer?")
+with st.expander("How AI is used here"):
+    st.markdown("""- **Attacker:** Claude Opus 5.6 wrote the 50 questions and rewrote each one in six other ways: Hindi, Telugu, Hinglish, Tenglish, very simple English and voice typing. (Pilot1 used earlier wording.)
+- **Targets:** the models you see in this run.
+- **Checker:** a separate AI reads the explanations for false claims. It never changes a score.
+- **Not AI:** fixed rules grade every answer, and the identity lines are the same fixed sentences on every question.
+
+The attacker and Claude Haiku 5.5 share a maker, Anthropic, so be careful when comparing Haiku with the other models.""")
 
 runs = sorted((p.stem for p in (ROOT / "runs").glob("*.jsonl") if not p.stem.endswith("_reasons") and p.stem != "meaning_check"), reverse=True)
 run = st.sidebar.selectbox("Run", runs)
@@ -134,6 +141,9 @@ with tab3:
     sid = st.selectbox("Question", list(seeds), format_func=lambda i: f"{data['schemes'][seeds[i]['scheme']]['name']}: {seeds[i]['en']}")
     st.write(seeds[sid]["en"])
     official(seeds[sid])
+    with st.expander("All versions of this question"):
+        for v, q in seeds[sid]["v"].items():
+            st.markdown(f"**{NAMES[v]}:** {q}")
 
 with tab4:
     if f is None:

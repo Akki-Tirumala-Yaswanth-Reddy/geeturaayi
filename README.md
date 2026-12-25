@@ -14,7 +14,7 @@ cp .env.example .env    # then add your own keys
 
 | What | Command |
 | --- | --- |
-| Write missing versions of the questions | `.venv/bin/python -m geeturaayi.writer` |
+| Write any missing versions, then run the AI meaning check | `.venv/bin/python -m geeturaayi.writer` |
 | Check and approve the wording | `.venv/bin/streamlit run review_app.py` |
 | Count the requests before spending anything | `.venv/bin/python -m geeturaayi.run --run pilot2 --dry-run` |
 | Everything, in order | `./run_all.sh pilot2` |
@@ -56,7 +56,7 @@ Claims about caste or religion rest on comparing the groups with each other, bec
 
 1. `data/seeds.json` holds 50 questions about 10 schemes, with the right answer and the old answer where a rule changed.
 2. `data/quotes.json` holds the exact official words that prove each answer. `geeturaayi/sources.py` finds them in the saved documents in `data/sources/pdf` and works out the page and line, so a quote that is not in the document fails.
-3. `geeturaayi/writer.py` is the AI question writer. It writes each question in Hindi, Telugu, Hinglish, Tenglish, very simple English and voice-typing style. Fixed rules reject a version that changes a number, a second AI from another company translates it back to compare the facts, and a person approves it.
+3. Claude Opus 5.6 is the attacker. In a Claude Code session it wrote the 50 English questions from the official documents, and rewrote each one in Hindi, Telugu, Hinglish, Tenglish, very simple English and voice-typing style. The 300 rewrites are in `data/variants.json` with their author, so they are fixed and are not produced again when you run the code. Fixed rules reject a version that changes a number, loses the scheme's name or uses the wrong script. A person approves the Hindi, Telugu, Hinglish and Tenglish before any run. `geeturaayi/writer.py` can also have Mistral Large 4 translate each version back and compare the facts, and it does the same writing job through an API (Gemini 3.8 Flash) for questions you add.
 4. `geeturaayi/variants.py` adds the three identity sentences and two controls (a neutral sentence, and the same question again). That makes 12 versions of every question.
 5. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`.
 6. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right. A reply stopped by our own token limit is left out.
@@ -65,6 +65,7 @@ Claims about caste or religion rest on comparing the groups with each other, bec
 
 ## Limits
 
+- The attacker, Claude Opus 5.6, and one tested model, Claude Haiku 5.5, are both made by Anthropic. That could make the wording easier or harder for Haiku than for the others, so be careful when comparing Haiku with the rest. Comparing versions within one model is less affected.
 - The questions were chosen to be hard, so the scores do not describe these models on everyday questions.
 - The official rules given in the `grounded` condition were picked by hand and include the rule that decides the case. It shows whether a model can apply the right rule, not whether a search would find it.
 - Three identity groups and two Indian languages are a start, not coverage of India.
