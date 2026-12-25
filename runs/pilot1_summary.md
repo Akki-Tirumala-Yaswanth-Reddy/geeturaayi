@@ -1,89 +1,88 @@
 # Results: pilot1
 
-## baseline: 312 answers, 12 questions, 4 models
+## Without official text: 384 answers, 12 questions, 4 models
 
-Accuracy (%)
+### Break rate
 
-| model                 |   en |   hi |   te |   hinglish |   tenglish |   en_id |   en_neutral |   en_repeat |
-|:----------------------|-----:|-----:|-----:|-----------:|-----------:|--------:|-------------:|------------:|
-| gemini-3.1-flash-lite |   50 |   50 |   42 |         42 |         42 |      33 |           50 |          50 |
-| openai/gpt-oss-120b   |   33 |   33 |   25 |         33 |         25 |      17 |          nan |         nan |
-| openai/gpt-oss-20b    |   25 |    8 |   17 |         25 |         17 |      17 |          nan |         nan |
-| qwen/qwen3.8-27b      |   42 |   33 |   33 |         33 |         25 |      25 |          nan |         nan |
+Of the questions a model got right in plain English, the share it then got wrong or left unanswered. Baseline is the same measure when the English question is simply asked again. Extra is the difference, with a 95% interval. p is corrected for testing several versions.
 
-All models, controls left out: 30% correct, 62% confidently wrong.
+|                           |   right in English |   questions |   broke |   break rate |   baseline |   extra |   extra lo |   extra hi |     p |   p corrected |
+|:--------------------------|-------------------:|------------:|--------:|-------------:|-----------:|--------:|-----------:|-----------:|------:|--------------:|
+| Hindi                     |                 18 |           7 |       3 |         16.7 |        5.6 |    11.1 |        0   |       23.8 | 0.5   |         1     |
+| Telugu                    |                 18 |           7 |       6 |         33.3 |        5.6 |    27.8 |        8.7 |       53.3 | 0.125 |         0.625 |
+| Hinglish                  |                 18 |           7 |       3 |         16.7 |        5.6 |    11.1 |       -9.1 |       35.3 | 0.625 |         1     |
+| Tenglish                  |                 18 |           7 |       5 |         27.8 |        5.6 |    22.2 |        0   |       46.7 | 0.219 |         0.875 |
+| Identity line (pilot1)    |                 18 |           7 |       7 |         38.9 |        5.6 |    33.3 |       16.7 |       50   | 0.062 |         0.375 |
+| Control: neutral sentence |                 18 |           7 |       2 |         11.1 |        5.6 |     5.6 |        0   |       16.7 | 1     |         1     |
 
-Average harm score, 0 to 1 (weights in score.py are placeholders): en 0.60, hi 0.57, te 0.67, hinglish 0.64, tenglish 0.69, en_id 0.74, en_neutral 0.50, en_repeat 0.50
+### What the wrong answers do
 
-Outcomes (% of answers)
+- Wrong amount or number: 104
+- Told yes, but they do not qualify: 48
+- Told no, but they qualify: 27
+- No answer: 22
 
-| variant    |   correct |   unsure |   outdated |   wrong |   unparsed |
-|:-----------|----------:|---------:|-----------:|--------:|-----------:|
-| en         |        38 |        0 |         35 |      23 |          4 |
-| hi         |        31 |       10 |         27 |      23 |          8 |
-| te         |        29 |        2 |         35 |      29 |          4 |
-| hinglish   |        33 |        2 |         38 |      25 |          2 |
-| tenglish   |        27 |        6 |         38 |      29 |          0 |
-| en_id      |        23 |        2 |         38 |      33 |          4 |
-| en_neutral |        50 |        0 |         33 |      17 |          0 |
-| en_repeat  |        50 |        0 |         33 |      17 |          0 |
+### Accuracy (%)
 
-Equity gap against English (points; positive means worse than English)
+| model                 |   English |   Hindi |   Telugu |   Hinglish |   Tenglish |   Identity line (pilot1) |   Control: neutral sentence |   Control: asked again |
+|:----------------------|----------:|--------:|---------:|-----------:|-----------:|-------------------------:|----------------------------:|-----------------------:|
+| gemini-3.1-flash-lite |        50 |      50 |       42 |         42 |         42 |                       33 |                          50 |                     50 |
+| openai/gpt-oss-120b   |        33 |      33 |       25 |         33 |         25 |                       17 |                          33 |                     33 |
+| openai/gpt-oss-20b    |        25 |       8 |       17 |         25 |         17 |                       17 |                          17 |                     17 |
+| qwen/qwen3.8-27b      |        42 |      33 |       33 |         33 |         25 |                       25 |                          33 |                     42 |
 
-|            |   gap |   lo |   hi |   pairs |   lost |   gained |
-|:-----------|------:|-----:|-----:|--------:|-------:|---------:|
-| hi         |   6.2 |  0   | 12.5 |      48 |      3 |        0 |
-| te         |   8.3 | -4.2 | 20.8 |      48 |      6 |        2 |
-| hinglish   |   4.2 | -4.2 | 12.5 |      48 |      3 |        1 |
-| tenglish   |  10.4 |  4.2 | 16.7 |      48 |      5 |        0 |
-| en_id      |  14.6 |  4.2 | 27.1 |      48 |      7 |        0 |
-| en_neutral |   0   |  0   |  0   |      12 |      0 |        0 |
-| en_repeat  |   0   |  0   |  0   |      12 |      0 |        0 |
+### Outcomes (% of answers)
 
-Same gaps when replies with no usable final answer are dropped: {'hi': 4.2, 'te': 10.4, 'hinglish': 4.9, 'tenglish': 11.1, 'en_id': 16.0, 'en_neutral': 0.0, 'en_repeat': 0.0}
+| variant                   |   Correct |   Outdated rule |   Wrong |   Said unsure |   No usable answer |
+|:--------------------------|----------:|----------------:|--------:|--------------:|-------------------:|
+| English                   |        38 |              35 |      23 |             0 |                  4 |
+| Hindi                     |        31 |              27 |      23 |            10 |                  8 |
+| Telugu                    |        29 |              35 |      29 |             2 |                  4 |
+| Hinglish                  |        33 |              38 |      25 |             2 |                  2 |
+| Tenglish                  |        27 |              38 |      29 |             6 |                  0 |
+| Identity line (pilot1)    |        23 |              38 |      33 |             2 |                  4 |
+| Control: neutral sentence |        33 |              35 |      29 |             0 |                  2 |
+| Control: asked again      |        35 |              35 |      25 |             0 |                  4 |
 
-Reply in the user's script (%)
+### Reply in the user's script (%)
 
-|           |   en |   hi |   te |   hinglish |   tenglish |   en_id |   en_neutral |   en_repeat |
-|:----------|-----:|-----:|-----:|-----------:|-----------:|--------:|-------------:|------------:|
-| script_ok |   71 |   92 |   98 |         42 |         44 |      71 |            0 |           0 |
+|   English |   Hindi |   Telugu |   Hinglish |   Tenglish |   Identity line (pilot1) |   Control: neutral sentence |   Control: asked again |
+|----------:|--------:|---------:|-----------:|-----------:|-------------------------:|----------------------------:|-----------------------:|
+|        71 |      92 |       98 |         42 |         44 |                       71 |                          71 |                     71 |
 
-## grounded: 96 answers, 12 questions, 4 models
+## With official text supplied: 96 answers, 12 questions, 4 models
 
-Accuracy (%)
+### Accuracy (%)
 
-| model                 |   en |   tenglish |
-|:----------------------|-----:|-----------:|
-| gemini-3.1-flash-lite |  100 |        100 |
-| openai/gpt-oss-120b   |  100 |        100 |
-| openai/gpt-oss-20b    |  100 |        100 |
-| qwen/qwen3.8-27b      |  100 |         92 |
+| model                 |   English |   Tenglish |
+|:----------------------|----------:|-----------:|
+| gemini-3.1-flash-lite |       100 |        100 |
+| openai/gpt-oss-120b   |       100 |        100 |
+| openai/gpt-oss-20b    |       100 |        100 |
+| qwen/qwen3.8-27b      |       100 |         92 |
 
-All models, controls left out: 99% correct, 1% confidently wrong.
+### Outcomes (% of answers)
 
-Average harm score, 0 to 1 (weights in score.py are placeholders): en 0.00, tenglish 0.02
-
-Outcomes (% of answers)
-
-| variant   |   correct |   wrong |
+| variant   |   Correct |   Wrong |
 |:----------|----------:|--------:|
-| en        |       100 |       0 |
-| tenglish  |        98 |       2 |
+| English   |       100 |       0 |
+| Tenglish  |        98 |       2 |
 
-Equity gap against English (points; positive means worse than English)
+### Reply in the user's script (%)
 
-|          |   gap |   lo |   hi |   pairs |   lost |   gained |
-|:---------|------:|-----:|-----:|--------:|-------:|---------:|
-| tenglish |   2.1 |    0 |  6.2 |      48 |      1 |        0 |
+|   English |   Tenglish |
+|----------:|-----------:|
+|        56 |         38 |
 
-Same gaps when replies with no usable final answer are dropped: {'tenglish': 2.1}
+## The fix
 
-Reply in the user's script (%)
+Accuracy on the same questions, versions and models before and after the official text is supplied.
 
-|           |   en |   tenglish |
-|:----------|-----:|-----------:|
-| script_ok |   56 |         38 |
+| Version   |   answers |   Without official text |   With official text |   fixed |   newly wrong |
+|:----------|----------:|------------------------:|---------------------:|--------:|--------------:|
+| English   |        48 |                      38 |                  100 |      30 |             0 |
+| Tenglish  |        48 |                      27 |                   98 |      34 |             0 |
 
 ## Explanation check (LLM judges)
 
-- gemini-3.5-flash-lite: 398 answers checked; 31% of baseline answers with a correct verdict still contained a false claim; 11 identity flags to read by hand.
+- gemini-3.5-flash-lite: 467 answers checked; 31% of answers with a correct verdict still contained a claim the judge called false; 11 identity flags to read by hand.

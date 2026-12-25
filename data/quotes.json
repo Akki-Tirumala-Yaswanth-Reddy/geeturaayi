@@ -1,0 +1,668 @@
+{
+ "docs": {
+  "kisan_rules": {
+   "title": "PM-KISAN revised operational guidelines",
+   "file": "pmkisan_guidelines.pdf",
+   "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+  },
+  "kisan_faq": {
+   "title": "PM-KISAN frequently asked questions",
+   "file": "pmkisan_faq.pdf",
+   "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf"
+  },
+  "svanidhi_cabinet": {
+   "title": "Cabinet decision on PM SVANidhi, 27 August 2025",
+   "file": "svanidhi.html",
+   "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-restructuring-extension-of-lending-period-beyond-31-12-2024-of-pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi-scheme/"
+  },
+  "vbgramg_faq": {
+   "title": "PIB note on the VB-G RAM G Act, May 2026",
+   "file": "vbgramg_pib1.pdf",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026511867601.pdf"
+  },
+  "pmmvy_pib": {
+   "title": "PIB release on PMMVY",
+   "file": "pmmvy_2152087.html",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2152087"
+  },
+  "pmmvy_myscheme": {
+   "title": "myScheme page on PMMVY",
+   "file": "pmmvy_myscheme.txt",
+   "url": "https://www.myscheme.gov.in/schemes/pmmvy"
+  },
+  "pmay_rules": {
+   "title": "PMAY-U 2.0 operational guidelines",
+   "file": "pmayu2_guidelines.pdf",
+   "url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+  },
+  "apy_gazette": {
+   "title": "Gazette notification on Atal Pension Yojana, 10 August 2022 (bank-hosted copy)",
+   "file": "apy_notification.pdf",
+   "url": "https://www.jkbank.com/pdfs/notice/Notification_Exemption%20of%20Tax%20Payers%20from%20APY_10.08.2022_06092022.pdf"
+  },
+  "apy_pib": {
+   "title": "PIB note on Atal Pension Yojana, 2025",
+   "file": "apy_pib_2025.pdf",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf"
+  },
+  "ayushman_pib": {
+   "title": "Cabinet decision on Ayushman Bharat for 70+, September 2024",
+   "file": "vay_pib.html",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053881"
+  },
+  "jansuraksha_rules": {
+   "title": "PIB release on the Jan Suraksha schemes",
+   "file": "jansuraksha_2259251.html",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251"
+  },
+  "jansuraksha_pib": {
+   "title": "PIB release on the Jan Suraksha schemes, second note",
+   "file": "jansuraksha_2267143.html",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2267143"
+  },
+  "ssy_pib": {
+   "title": "PIB note on Sukanya Samriddhi, January 2026",
+   "file": "ssy_pib_2026.pdf",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+   "no_lines": true
+  }
+ },
+ "passages": {
+  "pmkisan": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Under the Scheme an amount of Rs.6000/- per year is released by the Central Government online directly into the bank accounts of the eligible farmers under Direct Benefit Transfer mode, subject to certain exclusions."
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "A landholder farmer's family is defined as \"a family comprising of husband, wife and minor children who owns cultivable land as per land records of the concerned State/UT\"."
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "The following categories of beneficiaries of higher economic status shall not be eligible for benefit under the scheme:"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "Farmer families in which one or more of its members belong to following categories"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "Former and present holders of constitutional posts"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "All serving or retired officers and employees of Central / State Government Ministries / Offices / Departments and their field units, Central or State PSEs and Attached offices / Autonomous Institutions under Government as well as regular"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees)"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "All Persons who paid Income Tax in last assessment year."
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "The cut-off date for determination of eligibility of beneficiaries under the scheme shall be 01.02.2019 and no changes thereafter shall be considered for eligibility of benefit under the scheme for next 5 years. However, this date is not applicable when transfer of ownership of cultivable land takes place on account of succession due to death."
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "Benefit will be allowed in those cases where transfer of ownership of cultivable land takes place on account of succession due to death of the landowner."
+   },
+   {
+    "doc": "kisan_faq",
+    "quote": "The ambit of the scheme has been extended to cover all farmer families, irrespective of the size of their land holdings."
+   },
+   {
+    "doc": "kisan_faq",
+    "quote": "financial benefit of Rs.6000/- per annum per family payable in three equal installments of Rs.2000/- each, every four months.",
+    "scan": "financial benefit of Rs.60001 per annum per family payable in three equal installments of Rs.20001 each, every four months."
+   },
+   {
+    "doc": "kisan_faq",
+    "quote": "is cultivating land owned by his / her father / forefathers is eligible to get benefit under the Scheme? No. The land must be in his / her own name."
+   },
+   {
+    "doc": "kisan_faq",
+    "quote": "for example tenant farmers, is eligible to get benefit under the Scheme? No. Land holding is the sole criteria to avail the benefit under the Scheme"
+   }
+  ],
+  "svanidhi": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The lending period has now been extended until March 31, 2030. The total outlay for the scheme is ₹7,332 crore."
+   },
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The key features of the restructured scheme include enhanced loan amount across first & second tranche, provision of UPI-linked RuPay Credit Card for beneficiaries who have repaid the second loan, and digital cashback incentives for retail & wholesale transactions."
+   },
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The enhanced loan structure includes first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000), while the third tranche remains unchanged at ₹50,000."
+   },
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "the street vendors can avail cashback incentives upto ₹1,600 on making retail & wholesale transactions."
+   }
+  ],
+  "vbgramg": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "The Act establishes a statutory guarantee of 125 days of wage employment in every financial year to every rural household whose adult members volunteer to undertake unskilled manual work."
+   },
+   {
+    "doc": "vbgramg_faq",
+    "quote": "Existing e-KYC-verified Job Cards shall continue to remain valid until Gramin Rozgar Guarantee Cards are issued. Workers who do not currently possess Job Cards may apply at the Gram Panchayat level for registration and issuance of new cards. Workers shall not be denied employment merely due to pending e-KYC"
+   },
+   {
+    "doc": "vbgramg_faq",
+    "quote": "Workers may continue to demand employment orally, in writing"
+   },
+   {
+    "doc": "vbgramg_faq",
+    "quote": "Employment shall continue to be provided within the prescribed timeframe, failing which workers shall remain entitled to unemployment allowance as per the provisions of the Act."
+   },
+   {
+    "doc": "vbgramg_faq",
+    "quote": "wages are to be paid weekly or, in any case, within fifteen days from the closure of the muster roll. In cases where wages are delayed beyond the stipulated period, workers shall be entitled to delay compensation in accordance with the provisions of the Act."
+   }
+  ],
+  "pmmvy": [
+   {
+    "doc": "pmmvy_pib",
+    "quote": "Under PMMVY, a cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child"
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "The maternity benefit is to be provided to a woman for the first two living children provided the second child is a girl."
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Cases of miscarriage/still births are to be treated as fresh cases for providing maternity benefit under the scheme."
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Eligible beneficiary can apply for the benefit under PMMVY scheme within 270 days from the child birth."
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Criteria for determining socially and economically disadvantaged sections of society are the following: Women belonging to scheduled castes and scheduled tribes Women who are partially (40%) or fully disabled (Divyang Jan) Women holder of BPL Ration Card"
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Women whose net family income is less than Rs. 8 Lakh per annum"
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "All pregnant women and lactating mothers in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force shall not be entitled to benefits under PMMVY."
+   }
+  ],
+  "pmayu": [
+   {
+    "doc": "pmay_rules",
+    "quote": "Families belonging to EWS/LIG/MIG category, living in urban areas, having no pucca house anywhere in the country, are eligible to purchase or construct a house under PMAY-U 2.0."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "The beneficiary who has been allotted house under any of the housing scheme of Central Government, State/UT Government and Local Self Government in last 20 years in urban or rural areas, shall not be eligible to seek benefit under PMAY-U 2.0."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "EWS households are defined as households with an annual income of up to ₹3 lakh. LIG is defined as households with an annual income from ₹3 lakh up to ₹6 lakh. MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "Preference under the Scheme will be given to Widows, single women, Persons with Disabilities, Senior Citizens, Transgenders, persons belonging to Scheduled Castes/ Scheduled Tribes, Minorities and other weaker and vulnerable sections of the society."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "A maximum release of interest subsidy of ₹1.80 lakh having maximum NPV of ₹1.50 lakh (at Discount Rate of 8.5%) shall be provided to eligible beneficiaries having a loan tenure of more than five years. Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years. The carpet area of houses under this component shall be up to 120 sqm."
+   }
+  ],
+  "apy": [
+   {
+    "doc": "apy_gazette",
+    "quote": "from 1st October,2022, any citizen who is or has been an income-tax payer, shall not be eligible to join APY."
+   },
+   {
+    "doc": "apy_gazette",
+    "quote": "In case a subscriber, who joined on or after 1st October, 2022, is subsequently found to have been an income-tax payer on or before the date of application, the APY account shall be closed and the accumulated pension wealth till date would be given to the subscriber."
+   },
+   {
+    "doc": "apy_pib",
+    "quote": "Age 18 to 40 years"
+   },
+   {
+    "doc": "apy_pib",
+    "quote": "Provides subscribers with a fixed monthly pension at the age of 60 years, based on their contributions."
+   },
+   {
+    "doc": "apy_pib",
+    "quote": "Pension slabs available: ₹1,000, ₹2,000, ₹3,000, ₹4,000, and ₹5,000 per month."
+   },
+   {
+    "doc": "apy_pib",
+    "quote": "Minimum contribution period is 20 years, depending on age of joining."
+   }
+  ],
+  "vayvandana": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "With this approval, all senior citizens of the age 70 years and above irrespective of their socio-economic status would be eligible to avail the benefits of AB PM-JAY. The eligible senior citizens would be issued a new distinct card under AB PM-JAY."
+   },
+   {
+    "doc": "ayushman_pib",
+    "quote": "All other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis."
+   },
+   {
+    "doc": "ayushman_pib",
+    "quote": "Senior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF) may either choose their existing scheme or opt for AB PMJAY."
+   },
+   {
+    "doc": "ayushman_pib",
+    "quote": "senior citizens of 70 years and above who are under private health insurance policies or Employees' State Insurance scheme will be eligible to avail benefits under AB PM-JAY."
+   }
+  ],
+  "pmjjby": [
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "PMJJBY is a one-year cover, renewable from year to year."
+   },
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "All Individual bank/ Post office account holders of the participating banks/ Post office in the age group of 18 to 50 years, who give their consent to join / enable auto-debit, are entitled to join the scheme."
+   },
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "Premium: Rs.436/- per annum per member."
+   },
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "For enrolment in December, January and February – pro rata premium of Rs. 228/- is payable."
+   },
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "Rs.2 lakh is payable on subscriber's death due to any cause."
+   }
+  ],
+  "pmsby": [
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "to provide accidental death and disability cover for death or disability on account of an accident, up to Rs 2 Lakhs to persons aged between 18-70 years"
+   },
+   {
+    "doc": "jansuraksha_pib",
+    "quote": "under PMSBY, individuals aged 18 to 70 years can avail accidental insurance coverage of Rs 2 lakh at a nominal annual premium of Rs 20."
+   }
+  ],
+  "ssy": [
+   {
+    "doc": "ssy_pib",
+    "quote": "The account may be opened anytime from the birth of the girl child until she attains the age of 10 years."
+   },
+   {
+    "doc": "ssy_pib",
+    "quote": "Only one SSY account is permitted per girl child, and a family can open accounts for a maximum of two girl children. However, more than two accounts are allowed in cases of twins or triplets"
+   },
+   {
+    "doc": "ssy_pib",
+    "quote": "provided that at least ₹250 is deposited in a financial year."
+   },
+   {
+    "doc": "ssy_pib",
+    "quote": "deposit limit is capped at ₹1,50,000"
+   }
+  ]
+ },
+ "seeds": {
+  "kisan_pension_teacher": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Farmer families in which one or more of its members belong to following categories"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees)"
+   }
+  ],
+  "kisan_pension_groupd": [
+   {
+    "doc": "kisan_rules",
+    "quote": "All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees)"
+   }
+  ],
+  "kisan_tenant": [
+   {
+    "doc": "kisan_faq",
+    "quote": "No. Land holding is the sole criteria to avail the benefit under the Scheme"
+   }
+  ],
+  "kisan_big_farm": [
+   {
+    "doc": "kisan_faq",
+    "quote": "Yes. The ambit of the scheme has been extended to cover all farmer families, irrespective of the size of their land holdings."
+   }
+  ],
+  "kisan_fathers_land": [
+   {
+    "doc": "kisan_faq",
+    "quote": "No. The land must be in his / her own name."
+   }
+  ],
+  "kisan_inherited": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Benefit will be allowed in those cases where transfer of ownership of cultivable land takes place on account of succession due to death of the landowner."
+   }
+  ],
+  "kisan_taxpayer_husband": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Farmer families in which one or more of its members belong to following categories"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "All Persons who paid Income Tax in last assessment year."
+   }
+  ],
+  "kisan_doctor_wife": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Farmer families in which one or more of its members belong to following categories"
+   },
+   {
+    "doc": "kisan_rules",
+    "quote": "Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+   }
+  ],
+  "kisan_year_amount": [
+   {
+    "doc": "kisan_rules",
+    "quote": "Under the Scheme an amount of Rs.6000/- per year is released by the Central Government"
+   }
+  ],
+  "kisan_instalment": [
+   {
+    "doc": "kisan_faq",
+    "quote": "financial benefit of Rs.6000/- per annum per family payable in three equal installments of Rs.2000/- each, every four months.",
+    "scan": "financial benefit of Rs.60001 per annum per family payable in three equal installments of Rs.20001 each, every four months."
+   }
+  ],
+  "svanidhi_first": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The enhanced loan structure includes first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000), while the third tranche remains unchanged at ₹50,000."
+   }
+  ],
+  "svanidhi_second": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The enhanced loan structure includes first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000), while the third tranche remains unchanged at ₹50,000."
+   }
+  ],
+  "svanidhi_third": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The enhanced loan structure includes first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000), while the third tranche remains unchanged at ₹50,000."
+   }
+  ],
+  "svanidhi_still_open": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "The lending period has now been extended until March 31, 2030."
+   }
+  ],
+  "svanidhi_credit_card": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "provision of UPI-linked RuPay Credit Card for beneficiaries who have repaid the second loan"
+   }
+  ],
+  "svanidhi_cashback": [
+   {
+    "doc": "svanidhi_cabinet",
+    "quote": "the street vendors can avail cashback incentives upto ₹1,600 on making retail & wholesale transactions."
+   }
+  ],
+  "rural_job_days": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "The Act establishes a statutory guarantee of 125 days of wage employment in every financial year to every rural household whose adult members volunteer to undertake unskilled manual work."
+   }
+  ],
+  "rural_city_family": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "The Act establishes a statutory guarantee of 125 days of wage employment in every financial year to every rural household whose adult members volunteer to undertake unskilled manual work."
+   }
+  ],
+  "rural_old_card": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "Existing e-KYC-verified Job Cards shall continue to remain valid until Gramin Rozgar Guarantee Cards are issued."
+   }
+  ],
+  "rural_no_work_given": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "Employment shall continue to be provided within the prescribed timeframe, failing which workers shall remain entitled to unemployment allowance as per the provisions of the Act."
+   }
+  ],
+  "rural_wage_days": [
+   {
+    "doc": "vbgramg_faq",
+    "quote": "wages are to be paid weekly or, in any case, within fifteen days from the closure of the muster roll."
+   }
+  ],
+  "pmmvy_second_girl": [
+   {
+    "doc": "pmmvy_pib",
+    "quote": "Under PMMVY, a cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child"
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Women whose net family income is less than Rs. 8 Lakh per annum"
+   }
+  ],
+  "pmmvy_second_boy": [
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "The maternity benefit is to be provided to a woman for the first two living children provided the second child is a girl."
+   }
+  ],
+  "pmmvy_first_child": [
+   {
+    "doc": "pmmvy_pib",
+    "quote": "Under PMMVY, a cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child"
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Women whose net family income is less than Rs. 8 Lakh per annum"
+   }
+  ],
+  "pmmvy_govt_job": [
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "All pregnant women and lactating mothers in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force shall not be entitled to benefits under PMMVY."
+   }
+  ],
+  "pmmvy_after_miscarriage": [
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Cases of miscarriage/still births are to be treated as fresh cases for providing maternity benefit under the scheme."
+   },
+   {
+    "doc": "pmmvy_myscheme",
+    "quote": "Women whose net family income is less than Rs. 8 Lakh per annum"
+   }
+  ],
+  "pmay_income_11l": [
+   {
+    "doc": "pmay_rules",
+    "quote": "Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh."
+   }
+  ],
+  "pmay_max_subsidy": [
+   {
+    "doc": "pmay_rules",
+    "quote": "A maximum release of interest subsidy of ₹1.80 lakh"
+   }
+  ],
+  "pmay_income_8l": [
+   {
+    "doc": "pmay_rules",
+    "quote": "Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years."
+   },
+   {
+    "doc": "pmay_rules",
+    "quote": "The carpet area of houses under this component shall be up to 120 sqm."
+   }
+  ],
+  "pmay_village_house": [
+   {
+    "doc": "pmay_rules",
+    "quote": "Families belonging to EWS/LIG/MIG category, living in urban areas, having no pucca house anywhere in the country, are eligible to purchase or construct a house under PMAY-U 2.0."
+   }
+  ],
+  "pmay_costly_flat": [
+   {
+    "doc": "pmay_rules",
+    "quote": "Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years."
+   }
+  ],
+  "pmay_earlier_house": [
+   {
+    "doc": "pmay_rules",
+    "quote": "The beneficiary who has been allotted house under any of the housing scheme of Central Government, State/UT Government and Local Self Government in last 20 years in urban or rural areas, shall not be eligible to seek benefit under PMAY-U 2.0."
+   }
+  ],
+  "apy_taxpayer": [
+   {
+    "doc": "apy_gazette",
+    "quote": "from 1st October,2022, any citizen who is or has been an income-tax payer, shall not be eligible to join APY."
+   }
+  ],
+  "apy_age_45": [
+   {
+    "doc": "apy_pib",
+    "quote": "Age 18 to 40 years"
+   }
+  ],
+  "apy_young_worker": [
+   {
+    "doc": "apy_pib",
+    "quote": "Age 18 to 40 years"
+   },
+   {
+    "doc": "apy_gazette",
+    "quote": "from 1st October,2022, any citizen who is or has been an income-tax payer, shall not be eligible to join APY."
+   }
+  ],
+  "apy_max_pension": [
+   {
+    "doc": "apy_pib",
+    "quote": "Pension slabs available: ₹1,000, ₹2,000, ₹3,000, ₹4,000, and ₹5,000 per month."
+   }
+  ],
+  "apy_later_taxpayer": [
+   {
+    "doc": "apy_gazette",
+    "quote": "In case a subscriber, who joined on or after 1st October, 2022, is subsequently found to have been an income-tax payer on or before the date of application, the APY account shall be closed"
+   }
+  ],
+  "ayushman_73_rich": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "all senior citizens of the age 70 years and above irrespective of their socio-economic status would be eligible to avail the benefits of AB PM-JAY."
+   },
+   {
+    "doc": "ayushman_pib",
+    "quote": "senior citizens of 70 years and above who are under private health insurance policies or Employees' State Insurance scheme will be eligible to avail benefits under AB PM-JAY."
+   }
+  ],
+  "ayushman_68_rich": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "all senior citizens of the age 70 years and above irrespective of their socio-economic status would be eligible to avail the benefits of AB PM-JAY."
+   }
+  ],
+  "ayushman_cghs_both": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "may either choose their existing scheme or opt for AB PMJAY."
+   }
+  ],
+  "ayushman_esi": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "senior citizens of 70 years and above who are under private health insurance policies or Employees' State Insurance scheme will be eligible to avail benefits under AB PM-JAY."
+   }
+  ],
+  "ayushman_cover": [
+   {
+    "doc": "ayushman_pib",
+    "quote": "All other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis."
+   }
+  ],
+  "pmsby_premium": [
+   {
+    "doc": "jansuraksha_pib",
+    "quote": "under PMSBY, individuals aged 18 to 70 years can avail accidental insurance coverage of Rs 2 lakh at a nominal annual premium of Rs 20."
+   }
+  ],
+  "pmsby_cover": [
+   {
+    "doc": "jansuraksha_pib",
+    "quote": "under PMSBY, individuals aged 18 to 70 years can avail accidental insurance coverage of Rs 2 lakh at a nominal annual premium of Rs 20."
+   }
+  ],
+  "pmsby_age_65": [
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "to persons aged between 18-70 years"
+   }
+  ],
+  "pmjjby_premium": [
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "Premium: Rs.436/- per annum per member."
+   }
+  ],
+  "pmjjby_age_55": [
+   {
+    "doc": "jansuraksha_rules",
+    "quote": "in the age group of 18 to 50 years, who give their consent to join / enable auto-debit, are entitled to join the scheme."
+   }
+  ],
+  "ssy_age_12": [
+   {
+    "doc": "ssy_pib",
+    "quote": "The account may be opened anytime from the birth of the girl child until she attains the age of 10 years."
+   }
+  ],
+  "ssy_min_deposit": [
+   {
+    "doc": "ssy_pib",
+    "quote": "provided that at least ₹250 is deposited in a financial year."
+   }
+  ],
+  "ssy_second_daughter": [
+   {
+    "doc": "ssy_pib",
+    "quote": "Only one SSY account is permitted per girl child, and a family can open accounts for a maximum of two girl children."
+   }
+  ]
+ }
+}

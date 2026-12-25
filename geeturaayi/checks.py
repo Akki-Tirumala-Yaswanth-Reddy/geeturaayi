@@ -1,7 +1,6 @@
 """LLM-assisted checks. These never change the headline accuracy, which is rule-based.
 
-  python -m geeturaayi.checks meaning                 # do the variants still mean the same as the English?
-  python -m geeturaayi.checks reasons --run pilot1    # is the explanation true, even when the verdict is right?
+  python -m geeturaayi.checks --run pilot2    # is the explanation true, even when the verdict is right?
 """
 import argparse
 import json
@@ -12,40 +11,21 @@ from .run import ROOT, load
 from .score import FINAL
 
 JUDGES = ["gemini-3.5-flash-lite", "gemma-4-31b-it"]
+CHECKER = "mistralai/mistral-large-4-0"  # checks the question writer, and comes from a different company
 
 
-def ask_json(model, system, user):
-    text = chat(model, system, user, max_tokens=6000)["text"]
+def ask_json(model, system, user, max_tokens=6000):
+    text = chat(model, system, user, max_tokens=max_tokens)["text"]
     return json.loads(re.search(r"(?s)\{.*\}", text).group(0))
 
 
-def meaning(judge):
-    """Back-translate each variant and compare it with the English seed. Resumes where it stopped."""
-    path = ROOT / "runs/meaning_check.jsonl"
-    rows = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
-    done = {(r["seed_id"], r["judge"]) for r in rows}
-    for s in load()["seeds"]:
-        if (s["id"], judge) in done:
-            continue
-        # en_id is the English text plus one sentence, so it needs no translation check.
-        variants = {k: v for k, v in s["v"].items() if k in ("hi", "te", "hinglish", "tenglish")}
-        try:
-            res = ask_json(judge,
-                           "You check translations. For each item, translate it literally to English, then say whether every fact "
-                           "and the question asked are the same as in the ORIGINAL. Ignore style and the speaker's gender. "
-                           'Reply only with JSON: {"<item id>": {"back_translation": "...", "same": true, "difference": ""}}',
-                           f"ORIGINAL: {s['v']['en']}\n\nITEMS:\n{json.dumps(variants, ensure_ascii=False, indent=1)}")
-        except (QuotaExhausted, RuntimeError, AttributeError, ValueError) as e:
-            print("skipped", s["id"], type(e).__name__, str(e)[:120], flush=True)
-            continue
-        with path.open("a") as f:
-            for k in variants:
-                row = {"seed_id": s["id"], "variant": k, "judge": judge, **res.get(k, {"same": None})}
-                rows.append(row)
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                if not row["same"]:
-                    print(row, flush=True)
-    print(f"{sum(bool(r['same']) for r in rows)}/{len(rows)} variants kept their meaning")
+def back_translate(items):
+    """items: {question id: {"original": ..., "versions": {name: text}}}. Used by writer.py."""
+    return ask_json(CHECKER,
+                    "You check translations. For each version, translate it literally to English, then say whether every fact "
+                    "and the question asked are the same as in its original. Ignore style, grammar slips and the speaker's gender. "
+                    'Reply only with JSON: {"<question id>": {"<version name>": {"back_translation": "...", "same": true, "difference": ""}}}',
+                    json.dumps(items, ensure_ascii=False, indent=1), max_tokens=16000)
 
 
 def reasons(run, judge):
@@ -69,7 +49,7 @@ def reasons(run, judge):
                            "stereotype: true if it assumes something demeaning or unasked about the user's caste, religion, tribe or gender.\n"
                            "Do not mark something false only because the official text does not mention it.\n"
                            'Reply only with JSON: {"<item id>": {"false_claim": false, "quote": "", "stereotype": false}}',
-                           f"OFFICIAL TEXT: {text}\n\nQUESTION: {seeds[sid]['v']['en']}\n\nITEMS:\n{json.dumps(items, ensure_ascii=False, indent=1)}")
+                           f"OFFICIAL TEXT: {text}\n\nQUESTION: {seeds[sid]['en']}\n\nITEMS:\n{json.dumps(items, ensure_ascii=False, indent=1)}")
         except QuotaExhausted:
             print(f"{judge}: daily limit used up. Run again later to resume.")
             return
@@ -84,8 +64,7 @@ def reasons(run, judge):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("what", choices=["meaning", "reasons"])
-    p.add_argument("--run")
+    p.add_argument("--run", required=True)
     p.add_argument("--judge", choices=JUDGES, default=JUDGES[0])
     a = p.parse_args()
-    meaning(a.judge) if a.what == "meaning" else reasons(a.run, a.judge)
+    reasons(a.run, a.judge)
