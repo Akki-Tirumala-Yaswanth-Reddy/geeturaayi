@@ -12,7 +12,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from .llm import QuotaExhausted, chat
+from .llm import QuotaExhausted, chat, provider
 from .score import grade, script_ok
 from .variants import ALL, LANGUAGE, VARIANTS, WRITTEN, by_rule
 
@@ -31,6 +31,9 @@ GROUNDED = SYSTEM + (
     "\n\nOFFICIAL TEXT:\n{text}"
 )
 LOCK = threading.Lock()
+# Per model: how many requests may be open at once, and the seconds between starts. AICredits allows 20 open requests
+# per account, shared by its three models. Sarvam allows 60 a minute. Google's and Groq's free plans allow far fewer.
+PACE = {"aicredits": (5, 0.3), "sarvam": (2, 1.1), "google": (1, 6.5), "groq": (1, 6.5)}
 
 
 def load(seeds=None):
@@ -77,31 +80,44 @@ def cell_key(model, data, condition, seed, variant):
 
 
 def run_model(model, data, args, path, done):
-    for seed in data["seeds"]:
-        for variant in args.variants:
-            if variant not in seed["v"]:
-                continue
-            question = seed["v"][variant]
-            system = prompt_for(data, args.condition, question)
-            key = cell_key(model, data, args.condition, seed, variant)
-            if key in done:
-                continue
-            started = time.time()
-            try:
-                out = chat(model, system, question)
-            except QuotaExhausted:
-                print(f"{model}: daily limit or credit used up. Run the same command later, or after a top-up, to resume.", flush=True)
+    """Ask one model every question it has not answered yet, a few at a time where its provider allows it."""
+    workers, gap = PACE[provider(model)]
+    cells = [(s, v, key) for s in data["seeds"] for v in args.variants if v in s["v"]
+             and (key := cell_key(model, data, args.condition, s, v)) not in done]
+    stop, turn, next_start = threading.Event(), threading.Lock(), [0.0]
+
+    def ask(cell):
+        seed, variant, key = cell
+        with turn:  # requests to one model start at least `gap` seconds apart
+            if stop.is_set():
                 return
-            row = {"key": key, "model": model, "condition": args.condition, "seed_id": seed["id"], "variant": variant,
-                   "question": question, "answer": out["text"], "outcome": grade(seed, out["text"], out["finish"]),
-                   "script_ok": script_ok(variant, out["text"]), "finish": out["finish"], "usage": out["usage"],
-                   "latency": round(out["latency"], 2), "temperature": out["temperature"], "seed": out["seed"],
-                   "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-            with LOCK, path.open("a") as f:
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            print(f"{model:22} {args.condition:8} {seed['id']:22} {variant:9} {row['outcome']}"
-                  + (" (answer cut off at the token limit)" if out["finish"] in ("length", "MAX_TOKENS") else ""), flush=True)
-            time.sleep(max(0, 6.5 - (time.time() - started)))
+            time.sleep(max(0, next_start[0] - time.time()))
+            next_start[0] = time.time() + gap
+        question = seed["v"][variant]
+        try:
+            out = chat(model, prompt_for(data, args.condition, question), question)
+        except QuotaExhausted:
+            with LOCK:
+                if not stop.is_set():
+                    print(f"{model}: daily limit or credit used up. Run the same command later, or after a top-up, to resume.", flush=True)
+                stop.set()
+            return
+        except Exception:
+            stop.set()  # the same error would probably hit every other question too
+            raise
+        row = {"key": key, "model": model, "condition": args.condition, "seed_id": seed["id"], "variant": variant,
+               "question": question, "answer": out["text"], "outcome": grade(seed, out["text"], out["finish"]),
+               "script_ok": script_ok(variant, out["text"]), "finish": out["finish"], "usage": out["usage"],
+               "latency": round(out["latency"], 2), "temperature": out["temperature"], "seed": out["seed"],
+               "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        with LOCK, path.open("a") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        print(f"{model:22} {args.condition:8} {seed['id']:22} {variant:9} {row['outcome']}"
+              + (" (answer cut off at the token limit)" if out["finish"] in ("length", "MAX_TOKENS") else ""), flush=True)
+
+    with ThreadPoolExecutor(workers) as ex:
+        for f in [ex.submit(ask, c) for c in cells]:
+            f.result()
 
 
 def main():
