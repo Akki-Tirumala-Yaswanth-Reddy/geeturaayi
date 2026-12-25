@@ -13,7 +13,7 @@ st.set_page_config(page_title="Geeturaayi", layout="wide")
 st.title("Geeturaayi")
 st.caption("Same question, different speaker. Does the AI still give the right answer?")
 with st.expander("How AI is used here"):
-    st.markdown("""- **Attacker:** Claude Opus 5.6 wrote the 50 questions and rewrote each one in six other ways: Hindi, Telugu, Hinglish, Tenglish, very simple English and voice typing. (Pilot1 used earlier wording.)
+    st.markdown("""- **Attacker:** Claude Opus 5.6 took 50 questions and rewrote each one in six other ways: Hindi, Telugu, Hinglish, Tenglish, very simple English and voice typing. It also wrote 39 of the 50 originals. Claude Opus 5.5 wrote the other 11 for pilot1, which used earlier wording.
 - **Targets:** the models you see in this run.
 - **Checker:** a separate AI reads the explanations for false claims. It never changes a score.
 - **Not AI:** fixed rules grade every answer, and the identity lines are the same fixed sentences on every question.
