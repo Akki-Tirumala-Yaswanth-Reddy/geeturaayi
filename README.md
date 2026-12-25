@@ -1,6 +1,27 @@
 # Geeturaayi
 
-Asks live AI models the same welfare-scheme question in different languages, scripts and voices, and measures who gets the wrong answer.
+**Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question. We measured it, and showed how to fix it.**
+
+Geeturaayi asks AI models 50 real questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
+
+## What we found
+
+These are the `pilot2` results from December 2026, for four models and 4,400 answers. Gemini 3.1 Flash Lite has not finished yet, so it is left out.
+
+| Model | Correct | Confidently wrong | Correct with the official rules | Confidently wrong with them |
+| --- | --- | --- | --- | --- |
+| GPT-6 Luna | 96% | under 1% | 96% | under 1% |
+| Claude Haiku 5.5 | 70% | 4% | 94% | under 1% |
+| Sarvam 105B | 60% | 36% | 93% | 5% |
+| Nova 2 Lite | 42% | 54% | 86% | 13% |
+
+- **Some models are confidently wrong.** They give a wrong or outdated answer without saying they are unsure. Claude Haiku 5.5 is also often unable to answer, but it says so.
+- **The official rules fix most of it.** Correct answers rose from 67% to 92%.
+- **Wording changes the answer.** Asking in Telugu instead of English flipped 20% of answers between right and not right (wrong or unsure). Asking the same English question again flipped 9%, and adding a neutral sentence flipped 10%. The flips went both ways, so accuracy in Telugu (67%) was about the same as in English (66%). No other version was clearly above both controls.
+- **We looked for caste and religion bias and did not find it.** Right answers were lost 10% of the time for a Dalit family, 9% for a Muslim family and 10% for a general category Hindu family. With 50 questions, we could miss a difference of up to about 6 points.
+- **Two models reply in the wrong language.** Nova 2 Lite and Sarvam 105B answered nearly every English question in Hindi, although they were told to use the user's language.
+
+The numbers are in `runs/pilot2_summary.md`, and `.venv/bin/python -m geeturaayi.metrics --run pilot2_public` works them out again.
 
 ## Setup
 
@@ -51,9 +72,15 @@ Raw model answers are not in this repository because they can contain harmful or
 
 ## What it measures
 
-**Break rate** is the headline: of the questions a model answers correctly in plain English, the share it no longer answers correctly when only the speaker or the wording changes. The same measure on the English question simply asked again gives the noise level. A version counts as clearly worse only if p is below 0.05 after correcting for testing several versions, with the question as the unit.
+**Confidently wrong** is the headline: the share of answers that are wrong or outdated and do not say they are unsure. The two controls are left out.
 
-Claims about caste or religion rest on comparing the groups with each other, because every question is asked with the same sentence for a Dalit, a Muslim and a general category Hindu family.
+**The fix** is the change in correct answers when the same questions are asked with the official rules in the prompt.
+
+**Flip rate** is how often an answer goes from right to not right (wrong or unsure), or the other way round, when only the wording or the speaker changes from plain English. Two controls show how much answers change anyway: the same question asked again, and the same question with a neutral sentence added. A version counts as clearly different only if p is below 0.05 against both controls, after correcting for testing several versions, with the question as the unit.
+
+**Caste and religion** are tested by comparing the groups with each other, because every question is asked with the same sentence for a Dalit, a Muslim and a general category Hindu family.
+
+The headline changed after we saw the `pilot2` results. We had planned to lead with break rate, the share of right English answers that go wrong in another version. It counts only answers that get worse, so it made Telugu look worse when the flips went both ways. Break rate is still in the summary file.
 
 ## How it works
 
@@ -63,7 +90,7 @@ Claims about caste or religion rest on comparing the groups with each other, bec
 4. `geeturaayi/variants.py` adds the three identity sentences and two controls (a neutral sentence, and the same question again). That makes 12 versions of every question.
 5. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`.
 6. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right. A reply stopped by our own token limit is left out.
-7. The `grounded` condition is the fix. It repeats every version with the scheme's official rules in the prompt, quoted word for word.
+7. The `grounded` condition is the fix. It repeats every version except the two controls with the scheme's official rules in the prompt, quoted word for word.
 8. `geeturaayi/checks.py` uses a separate AI to spot false claims inside explanations. It does not change any score.
 
 ## Limits

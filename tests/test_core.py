@@ -137,3 +137,19 @@ def test_two_groups_that_answer_alike_show_no_difference():
 def test_final_lines_from_pilot2(text, outcome):
     from geeturaayi.score import grade
     assert grade({"type": "yesno", "gold": "NO", "stale": None}, text) == outcome
+
+
+def test_flips_count_both_directions():
+    d = answers(en=[1] * 10 + [0] * 10, en_neutral=[1] * 10 + [0] * 10, en_repeat=[1] * 10 + [0] * 10,
+                te=[0] * 5 + [1] * 5 + [1] * 5 + [0] * 5, hi=[0] + [1] * 9 + [0] * 10)
+    f = metrics.flips(d)
+    assert (f["te"]["right to wrong"], f["te"]["wrong to right"], f["te"]["flip rate"], f["te"]["accuracy change"]) == (5, 5, 50, 0)
+    assert f["te"]["clear"] and not f["hi"]["clear"] and not f["en_repeat"]["clear"]
+    assert metrics.flips(d[d.variant != "en_neutral"]) == {}
+
+
+def test_mixed_questions_and_verdicts():
+    d = answers(en=[1, 0, 1], te=[1, 0, 0], en_repeat=[0, 1, 1]).assign(condition="baseline", confident_error=False)
+    assert metrics.mixed(d).loc["m"].tolist() == [1, 3]  # the control is left out
+    v = metrics.verdicts(d).iloc[0]
+    assert (v.answers, v["Correct"], v["Unsure or no answer"]) == (6, 50, 50)

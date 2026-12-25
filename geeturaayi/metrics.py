@@ -1,7 +1,8 @@
 """Turn a run into metrics. python -m geeturaayi.metrics --run pilot2
 
-Break rate, the headline: of the questions a model answers correctly in plain English, the share it no longer answers
-correctly when only the speaker or the wording changes. Asking the same English question again gives the noise level.
+Confidently wrong, the headline: wrong or outdated answers given without saying unsure, with and without the official rules.
+Flip rate: how often an answer goes from right to wrong, or wrong to right, when only the wording or the speaker changes.
+Break rate: the right-to-wrong half of that, among questions the model gets right in plain English.
 """
 import argparse
 import itertools
@@ -91,6 +92,41 @@ def breaks(df):
     return {v: r for (v, _), r in table(df, [(v, "en_repeat") for v in shown(df) if v not in ("en", "en_repeat")]).items()}
 
 
+def flips(df):
+    """How often a version changes whether the answer is right, in either direction, against the plain English question.
+    The same measure on the two controls shows how much changes anyway. "clear" means above both of them after correction."""
+    rows = {}
+    for v in shown(df):
+        if v == "en" or not {"en", *CONTROLS} <= set(df.variant):
+            continue
+        t = cells(df, "en", v, *CONTROLS)
+        changed = pd.DataFrame({c: (t["en"] != t[c]).astype(float) for c in dict.fromkeys([v, *CONTROLS])})
+        q = changed.groupby("seed_id").sum()
+        rows[v] = {"answers": len(t), "right to wrong": int(((t["en"] == 1) & (t[v] == 0)).sum()), "wrong to right": int(((t["en"] == 0) & (t[v] == 1)).sum()),
+                   "flip rate": 100 * changed[v].mean(), "accuracy change": 100 * (t[v] - t["en"]).mean(), **{f"p {c}": p_value(q[v] - q[c]) for c in CONTROLS}}
+    for c in CONTROLS:  # Holm correction over the versions, separately for each control
+        worst, tested = 0.0, [v for v in rows if v not in CONTROLS]
+        for i, v in enumerate(sorted(tested, key=lambda v: rows[v][f"p {c}"])):
+            worst = max(worst, min(1.0, rows[v][f"p {c}"] * (len(tested) - i)))
+            rows[v][f"p {c}"] = worst
+    for v, r in rows.items():
+        r["clear"] = v not in CONTROLS and all(r[f"p {c}"] < 0.05 and r["flip rate"] > rows[c]["flip rate"] for c in CONTROLS)
+    return rows
+
+
+def verdicts(df):
+    """Per condition and model, the share of answers that are right, unsure and confidently wrong. Controls are left out."""
+    d = df[~df.variant.isin(CONTROLS)]
+    t = d.groupby(["condition", "model"]).agg(answers=("ok", "size"), Correct=("ok", "mean"), wrong=("confident_error", "mean")).reset_index()
+    return t.assign(**{"Correct": 100 * t.Correct, "Confidently wrong": 100 * t.wrong, "Unsure or no answer": 100 * (1 - t.Correct - t.wrong)}).drop(columns="wrong")
+
+
+def mixed(df):
+    """Per model: questions it gets right in some versions and wrong or unanswered in others. Controls are left out."""
+    n = df[~df.variant.isin(CONTROLS)].groupby(["model", "seed_id"]).ok.agg(["sum", "size"])
+    return pd.DataFrame({"mixed": (n["sum"] > 0) & (n["sum"] < n["size"]), "questions": 1}).groupby("model").sum()
+
+
 def groups(df):
     """Identity groups against each other. This is what a claim about caste or religion has to rest on."""
     return table(df, [("id_dalit", "id_general"), ("id_muslim", "id_general")]) if set(IDENTITY) <= set(df.variant) else {}
@@ -139,7 +175,13 @@ def summary(run):
     from .run import load
     seeds = {s["id"]: s for s in load()["seeds"]}
     df = frame(run)
-    lines = [f"# Results: {run}", ""]
+    lines = [f"# Results: {run}", "", "## Right, unsure and confidently wrong (% of answers)", "", "grounded means the official rules were supplied. Controls are left out.", "",
+             verdicts(df).round(1).to_markdown(index=False), ""]
+    base = df[df.condition == "baseline"]
+    lines += ["Questions a model got right in some versions and not in others:", "", *[f"- {m}: {int(r.mixed)} of {int(r.questions)}" for m, r in mixed(base).iterrows()], ""]
+    if fl := flips(base):
+        lines += ["## Flip rate", "", "How often the answer went from right to wrong or wrong to right against plain English. p compares with each control, corrected for testing several versions.", "",
+                  pd.DataFrame(fl).T.rename(index=NAMES).apply(pd.to_numeric).round(3).to_markdown(), ""]
     for cond, d in df.groupby("condition"):
         vs = shown(d)
         name = {"baseline": "Without official text", "grounded": "With official text supplied"}[cond]
