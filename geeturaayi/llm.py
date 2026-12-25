@@ -1,7 +1,7 @@
 """LangChain access to every model the project uses.
 
   gemini-... and gemma-...   Google, with GEMINI_API_KEY
-  models in GROQ_MODELS      Groq, with GROQ_API_KEY
+  names in GROQ_MODELS       Groq, with GROQ_API_KEY (an optional setting, empty by default)
   everything else            AICredits (https://aicredits.in, billed in rupees), with AICREDITS_API_KEY
 
 chat() is what the experiment uses. For anything new (chains, structured output, a LangGraph node),
@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 AICREDITS_URL = "https://api.aicredits.in/v1"
-GROQ_MODELS = {"qwen/qwen3.8-27b"}
+GROQ_MODELS = set(os.environ.get("GROQ_MODELS", "").split())  # empty unless you list models to run on Groq's free plan
 # These always reason, and their makers reject a temperature setting. chat() adds any other model that turns out to.
 NO_SAMPLING = {"anthropic/claude-haiku-5.5", "openai/gpt-6-luna"}
 

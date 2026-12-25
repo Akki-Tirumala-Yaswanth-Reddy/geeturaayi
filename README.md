@@ -30,8 +30,8 @@ Finished answers are saved and skipped. If a daily limit is reached or the AICre
 
 | Model | Called through | Key |
 | --- | --- | --- |
-| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
-| Qwen 3.8 27B | Groq | `GROQ_API_KEY` |
+| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite, Qwen 3.8 27B | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Any model you list in `GROQ_MODELS` (optional) | Groq, whose free plan allowed 100 requests a day per model in December 2026 | `GROQ_API_KEY` |
 | Gemini 3.1 Flash Lite, and the AI checks | Google | `GEMINI_API_KEY` |
 
 To run other models, list them in `MODELS`. IDs from the [AICredits model list](https://api.aicredits.in/v1/models) work as they are:

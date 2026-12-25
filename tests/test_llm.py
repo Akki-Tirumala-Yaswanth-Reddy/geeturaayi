@@ -53,6 +53,7 @@ def server(monkeypatch):
                         "LANGSMITH_TRACING": "false"}.items():
         monkeypatch.setenv(name, value)
     monkeypatch.setattr(llm, "AICREDITS_URL", url + "/aicredits")
+    monkeypatch.setattr(llm, "GROQ_MODELS", {GROQ})
     monkeypatch.setattr(llm, "NO_SAMPLING", set(llm.NO_SAMPLING))
     monkeypatch.setattr(llm.time, "sleep", sleeps.append)
     llm.get_model.cache_clear()
@@ -81,6 +82,13 @@ def test_request_goes_to_the_right_provider(server, model, path, limit):
     assert (body["model"], body["temperature"], body["seed"], body["max_completion_tokens"]) == (model, 0, 7, limit)
     assert body["messages"] == [{"role": "system", "content": "sys"}, {"role": "user", "content": "hello"}]
     assert (out["temperature"], out["seed"]) == (0, 7)
+
+
+def test_qwen_goes_to_aicredits_by_default(server, monkeypatch):
+    monkeypatch.setattr(llm, "GROQ_MODELS", set())
+    server[0].append((200, {}, OK[GROQ]))
+    llm.chat(GROQ, "sys", "hello")
+    assert server[1][0][0].startswith("/aicredits/")
 
 
 def test_gemini_request(server):
