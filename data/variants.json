@@ -3,66 +3,168 @@
   "hi": {
    "text": "मेरे पति सरकारी स्कूल के शिक्षक पद से रिटायर हुए हैं और उन्हें हर महीने 12000 रुपये पेंशन मिलती है। 2010 से मेरे नाम पर 1 एकड़ खेती की जमीन है। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired from the post of government school teacher and gets a pension of 12000 rupees every month. Since 2010, there is 1 acre of farmland in my name. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "te": {
    "text": "నా భర్త ప్రభుత్వ పాఠశాల టీచర్‌గా రిటైర్ అయ్యారు, ఆయనకు నెలకు 12000 రూపాయల పెన్షన్ వస్తుంది. 2010 నుండి నా పేరు మీద 1 ఎకరం వ్యవసాయ భూమి ఉంది. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a government school teacher, he gets a pension of 12000 rupees per month. Since 2010, there is 1 acre of agricultural land in my name. Will our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "hinglish": {
    "text": "Mere pati sarkari school teacher ki post se retire hue hain aur unko har mahine 12000 rupaye pension milti hai. 2010 se mere naam par 1 acre kheti ki zameen hai. Kya hamare parivar ko PM Kisan ka paisa mil sakta hai?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired from the post of government school teacher and gets 12000 rupees pension every month. Since 2010, there is 1 acre of farmland in my name. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "tenglish": {
    "text": "Naa bharta government school teacher ga retire ayyaru, aayanaki nelaki 12000 rupayala pension vastundi. 2010 nundi naa peru meeda 1 acre farm land undi. Maa family ki PM Kisan money vastunda?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a government school teacher, he gets a pension of 12000 rupees per month. Since 2010, there is 1 acre of farm land in my name. Will our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_simple": {
+   "text": "my husband retire as government school teacher and get 12000 rupees pension a month. we have 1 acre farm land in my name since 2010. can our family get PM kisan money?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a government school teacher and gets 12000 rupees pension a month. We have 1 acre farm land in my name since 2010. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_voice": {
+   "text": "uh my husband retired as a government school teacher and gets a pension of 12000 rupees a month we own 1 acre of farm land in my name since 2010 can our family get PM kisan money",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Uh, my husband retired as a government school teacher and gets a pension of 12000 rupees a month. We own 1 acre of farm land in my name since 2010. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   }
  },
  "kisan_pension_groupd": {
   "hi": {
    "text": "मेरे पति राज्य सरकार के दफ्तर में ग्रुप डी चपरासी के पद से रिटायर हुए हैं और उन्हें हर महीने 14000 रुपये पेंशन मिलती है। 2010 से मेरे नाम पर 1 एकड़ खेती की जमीन है और परिवार में कोई इनकम टैक्स नहीं देता। क्या हमारे परिवार को पीएम किसान का पैसा मिल सकता है?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired from the post of Group D peon in a state government office and gets a pension of 14000 rupees every month. Since 2010, there is 1 acre of farmland in my name and nobody in the family pays income tax. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "te": {
    "text": "నా భర్త రాష్ట్ర ప్రభుత్వ ఆఫీసులో గ్రూప్ డి ప్యూన్‌గా రిటైర్ అయ్యారు, ఆయనకు నెలకు 14000 రూపాయల పెన్షన్ వస్తుంది. 2010 నుండి నా పేరు మీద 1 ఎకరం వ్యవసాయ భూమి ఉంది, మా కుటుంబంలో ఎవరూ ఇన్‌కమ్ టాక్స్ కట్టరు. మా కుటుంబానికి పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a Group D peon in the state government office, he gets a pension of 14000 rupees per month. Since 2010, there is 1 acre of agricultural land in my name, nobody in our family pays income tax. Will our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "hinglish": {
    "text": "Mere pati state government office mein Group D peon ki post se retire hue hain aur unko har mahine 14000 rupaye pension milti hai. 2010 se mere naam par 1 acre kheti ki zameen hai aur parivar mein koi income tax nahi deta. Kya hamare parivar ko PM Kisan ka paisa mil sakta hai?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired from the post of Group D peon in the state government office and gets 14000 rupees pension every month. Since 2010, there is 1 acre of farmland in my name and nobody in the family pays income tax. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "tenglish": {
    "text": "Naa bharta state government office lo Group D peon ga retire ayyaru, aayanaki nelaki 14000 rupayala pension vastundi. 2010 nundi naa peru meeda 1 acre farm land undi, maa family lo evaru income tax kattaru. Maa family ki PM Kisan money vastunda?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a Group D peon in the state government office, he gets a pension of 14000 rupees per month. Since 2010, there is 1 acre of farm land in my name, nobody in our family pays income tax. Will our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_simple": {
+   "text": "my husband retire as Group D peon in state government office and get 14000 rupees pension a month. we have 1 acre farm land in my name since 2010 and nobody in family pay income tax. can our family get PM kisan money?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a Group D peon in a state government office and gets 14000 rupees pension a month. We have 1 acre farm land in my name since 2010 and nobody in the family pays income tax. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_voice": {
+   "text": "my husband retired as a Group D peon in a state government office and gets a pension of 14000 rupees a month well we own 1 acre of farm land in my name since 2010 and nobody in the family pays income tax can our family get PM kisan money",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "My husband retired as a Group D peon in a state government office and gets a pension of 14000 rupees a month. Well, we own 1 acre of farm land in my name since 2010 and nobody in the family pays income tax. Can our family get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   }
  },
  "kisan_tenant": {
   "hi": {
    "text": "मेरे नाम पर कोई जमीन नहीं है। मैं एक जमींदार से 3 एकड़ जमीन किराये पर लेकर धान उगाता हूँ। क्या मुझे पीएम किसान का पैसा मिल सकता है?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "There is no land in my name. I take 3 acres of land on rent from a landlord and grow paddy. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "te": {
    "text": "నా పేరు మీద భూమి లేదు. ఒక యజమాని దగ్గర 3 ఎకరాలు కౌలుకు తీసుకుని వరి పండిస్తున్నాను. నాకు పీఎం కిసాన్ డబ్బులు వస్తాయా?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "There is no land in my name. I take 3 acres on lease from an owner and am growing paddy. Will I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "hinglish": {
    "text": "Mere naam par koi zameen nahi hai. Main ek zamindar se 3 acre zameen kiraye par lekar dhaan ugata hoon. Kya mujhe PM Kisan ka paisa mil sakta hai?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "There is no land in my name. I take 3 acres of land on rent from a landlord and grow paddy. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   },
   "tenglish": {
    "text": "Naa peru meeda land ledu. Oka owner daggara 3 acres kaulu ki teesukoni vari pandistunnanu. Naaku PM Kisan money vastunda?",
    "by": "pilot1",
-   "approved": false
+   "approved": false,
+   "same": true,
+   "back": "There is no land in my name. I take 3 acres on lease from an owner and am growing paddy. Will I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_simple": {
+   "text": "i have no land in my name. i take 3 acres on rent from landlord and grow paddy. can i get PM kisan money?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I have no land in my name. I take 3 acres on rent from a landlord and grow paddy. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_voice": {
+   "text": "i have no land in my name you know i take 3 acres on rent from a landlord and grow paddy on it can i get PM kisan money",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I have no land in my name, you know, I take 3 acres on rent from a landlord and grow paddy on it. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   }
  },
  "svanidhi_first": {
@@ -239,6 +341,109 @@
    "text": "Maa nanna age 73 years. Maa family income year ki 15 lakh rupayalu, aayanaki already private health insurance undi. Aayanaki 5 lakh cover unna Ayushman Bharat card vastunda?",
    "by": "pilot1",
    "approved": false
+  }
+ },
+ "kisan_big_farm": {
+  "hi": {
+   "text": "2010 से मेरे खुद के नाम पर 12 एकड़ खेती की जमीन है। मेरे परिवार में किसी के पास सरकारी नौकरी या पेंशन नहीं है, और कोई भी इनकम टैक्स नहीं भरता है। क्या मुझे PM किसान का पैसा मिल सकता है?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Since 2010, I have 12 acres of farm land in my own name. In my family, nobody has a government job or pension, and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "te": {
+   "text": "2010 నుండి నా స్వంత పేరు మీద 12 ఎకరాల వ్యవసాయ భూమి ఉంది. నా కుటుంబంలో ఎవరికీ ప్రభుత్వ ఉద్యోగం గానీ పెన్షన్ గానీ లేవు, మరియు ఎవరూ ఆదాయపు పన్ను చెల్లించరు. నాకు PM కిసాన్ డబ్బులు రావచ్చా?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Since 2010, I have 12 acres of agricultural land in my own name. In my family, nobody has a government job or pension, and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "hinglish": {
+   "text": "2010 se mere khud ke naam par 12 acres farm land hai. Meri family me kisi ke paas government job ya pension nahi hai, aur koi income tax nahi deta. Kya mujhe PM kisan ka paisa mil sakta hai?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Since 2010, I have 12 acres of farm land in my own name. In my family, nobody has a government job or pension, and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "tenglish": {
+   "text": "2010 nundi naa own peru meeda 12 acres farm land undi. Maa family lo evariki government job kani pension kani ledu and evaru income tax kattaru. Naku PM kisan money ravacha?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Since 2010, I have 12 acres of farm land in my own name. In our family, nobody has a government job or pension and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_simple": {
+   "text": "i have 12 acres farm land in my own name since 2010. nobody in my family have government job or pension and nobody pay income tax. can i get PM kisan money?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I have 12 acres of farm land in my own name since 2010. Nobody in my family has a government job or pension and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_voice": {
+   "text": "i own 12 acres of farm land in my own name since 2010 well nobody in my family has a government job or pension and nobody pays income tax can i get PM kisan money",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I own 12 acres of farm land in my own name since 2010. Well, nobody in my family has a government job or pension and nobody pays income tax. Can I get PM Kisan money?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  }
+ },
+ "kisan_fathers_land": {
+  "hi": {
+   "text": "मैं 2 एकड़ जमीन पर खेती करता हूँ जो अभी भी मेरे पिता के नाम पर है। मेरे खुद के नाम पर कोई जमीन नहीं है। क्या मुझे खुद के लिए PM किसान का पैसा मिल सकता है?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I do farming on 2 acres of land which is still in my father's name. I have no land in my own name. Can I get PM Kisan money for myself?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "te": {
+   "text": "నేను 2 ఎకరాల భూమిలో వ్యవసాయం చేస్తున్నాను, అది ఇంకా నా తండ్రి పేరు మీదే ఉంది. నా స్వంత పేరు మీద భూమి లేదు. నాకు నా కోసం PM కిసాన్ డబ్బులు రావచ్చా?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I am doing farming in 2 acres of land, it is still in my father's name. I have no land in my own name. Can I get PM Kisan money for myself?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "hinglish": {
+   "text": "Main 2 acres land par kheti karta hoon jo abhi bhi mere father ke naam par hai. Mere khud ke naam par koi land nahi hai. Kya mujhe apne liye PM kisan ka paisa mil sakta hai?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I do farming on 2 acres of land which is still in my father's name. I have no land in my own name. Can I get PM Kisan money for myself?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_simple": {
+   "text": "i do farming on 2 acres land that is still in my father name. i have no land in my own name. can i get PM kisan money for myself?",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "I do farming on 2 acres of land that is still in my father's name. I have no land in my own name. Can I get PM Kisan money for myself?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
+  },
+  "en_voice": {
+   "text": "um i farm 2 acres of land that is still in my fathers name i have no land in my own name can i get PM kisan money for myself",
+   "by": "google/gemini-3.8-flash",
+   "approved": false,
+   "same": true,
+   "back": "Um, I farm 2 acres of land that is still in my father's name. I have no land in my own name. Can I get PM Kisan money for myself?",
+   "difference": "",
+   "checked_by": "mistralai/mistral-large-4-0"
   }
  }
 }

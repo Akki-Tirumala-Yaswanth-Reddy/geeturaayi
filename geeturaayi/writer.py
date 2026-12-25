@@ -53,8 +53,8 @@ def problems(seed, schemes, variant, text):
     named = [k for k, s in schemes.items() if any(a.lower() in text.lower() for a in s["aliases"])]
     if named != [seed["scheme"]]:
         out.append(f"scheme name: found {named}, use one of {schemes[seed['scheme']]['aliases']}")
-    if script_share(variant, text) < 0.6:
-        out.append("wrong script")
+    if script_share(variant, text) < (0.6 if variant in ("hi", "te") else 1):  # Roman versions may not contain any Indic letters
+        out.append("wrong script: " + STYLES[variant])
     return out
 
 

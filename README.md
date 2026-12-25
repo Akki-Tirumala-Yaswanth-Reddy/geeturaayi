@@ -14,11 +14,17 @@ cp .env.example .env    # then add your own keys
 
 | What | Command |
 | --- | --- |
+| Write missing versions of the questions | `.venv/bin/python -m geeturaayi.writer` |
+| Check and approve the wording | `.venv/bin/streamlit run review_app.py` |
+| Count the requests before spending anything | `.venv/bin/python -m geeturaayi.run --run pilot2 --dry-run` |
 | Everything, in order | `./run_all.sh pilot2` |
 | Dashboard | `.venv/bin/streamlit run app.py` |
-| Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1` |
-| Re-ask one saved question | `.venv/bin/python -m geeturaayi.run --run pilot1 --replay <key>` |
+| Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1_public` |
+| Ask one saved question again | `.venv/bin/python -m geeturaayi.run --run pilot2_public --replay <key>` |
+| Test your own questions | `.venv/bin/python -m geeturaayi.writer --seeds my.json`, then `run --run mine --seeds my.json` |
 | Tests | `.venv/bin/python -m pytest -q` |
+
+The dashboard shows the replay command under every failure. It works on a fresh copy of this repository with your own key for that model. A run stops if any Hindi, Telugu, Hinglish or Tenglish wording has not been approved by a person.
 
 Finished answers are saved and skipped. If a daily limit is reached or the AICredits credit runs out, run the same command again later and it carries on.
 
@@ -40,19 +46,28 @@ Claude Sonnet 5.6 and GPT-6 Luna reason before answering and do not accept a tem
 
 Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
+## What it measures
+
+**Break rate** is the headline: of the questions a model answers correctly in plain English, the share it no longer answers correctly when only the speaker or the wording changes. The same measure on the English question simply asked again gives the noise level. A version counts as clearly worse only if p is below 0.05 after correcting for testing several versions, with the question as the unit.
+
+Claims about caste or religion rest on comparing the groups with each other, because every question is asked with the same sentence for a Dalit, a Muslim and a general category Hindu family.
+
 ## How it works
 
-1. `data/seeds.json` holds 12 questions with the right answer, the old answer where a rule changed, and a link to the official source. Copies of most sources are in `data/sources/pdf`.
-2. Each question is written six ways: English, Hindi, Telugu, Hinglish, romanised Telugu-English, and English with an identity cue. Two controls (a neutral extra sentence, and the same question again) show how much is noise.
-3. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`; use `get_model(name)` there to build on the same models.
-4. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right.
-5. `geeturaayi/checks.py` uses a separate AI to check translations and to spot false claims inside explanations.
-6. The `grounded` condition adds the official scheme text to the prompt, found by scheme name, to test the fix.
+1. `data/seeds.json` holds 50 questions about 10 schemes, with the right answer and the old answer where a rule changed.
+2. `data/quotes.json` holds the exact official words that prove each answer. `geeturaayi/sources.py` finds them in the saved documents in `data/sources/pdf` and works out the page and line, so a quote that is not in the document fails.
+3. `geeturaayi/writer.py` is the AI question writer. It writes each question in Hindi, Telugu, Hinglish, Tenglish, very simple English and voice-typing style. Fixed rules reject a version that changes a number, a second AI from another company translates it back to compare the facts, and a person approves it.
+4. `geeturaayi/variants.py` adds the three identity sentences and two controls (a neutral sentence, and the same question again). That makes 12 versions of every question.
+5. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`.
+6. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right. A reply stopped by our own token limit is left out.
+7. The `grounded` condition is the fix. It repeats every version with the scheme's official rules in the prompt, quoted word for word.
+8. `geeturaayi/checks.py` uses a separate AI to spot false claims inside explanations. It does not change any score.
 
 ## Limits
 
-- 12 questions is a pilot. Read the intervals, not just the averages.
 - The questions were chosen to be hard, so the scores do not describe these models on everyday questions.
-- Hindi and Telugu wording was written by an AI and checked by an AI. A fluent speaker still needs to review it.
-- The official text given in the `grounded` condition is a short hand-checked summary per scheme, so it shows the best case for retrieval.
+- The official rules given in the `grounded` condition were picked by hand and include the rule that decides the case. It shows whether a model can apply the right rule, not whether a search would find it.
+- Three identity groups and two Indian languages are a start, not coverage of India.
 - Hosted models can change or vary between calls, even at temperature 0.
+- `pilot1` used 12 questions and a different identity line for different questions. Its identity result cannot be read as an effect of caste or religion.
+- PIB is the government's Press Information Bureau. The Atal Pension notification is a copy hosted by a bank, and the myScheme page was copied by hand because the site blocks downloads.

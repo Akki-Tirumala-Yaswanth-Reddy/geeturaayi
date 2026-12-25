@@ -41,13 +41,13 @@ if tested:
     worst = max(tested, key=lambda v: tested[v]["break rate"])
     c[0].metric("Highest break rate", f"{tested[worst]['break rate']:.0f}%", help="Of the questions answered correctly in plain English, the share no longer answered correctly in this version.")
     c[0].caption(NAMES[worst])
-    c[1].metric("Break rate when just asked again", f"{tested[worst]['baseline']:.0f}%", help="The noise level. A break rate near this number means nothing.")
+    c[1].metric("Noise level", f"{tested[worst]['baseline']:.0f}%", help="Break rate when the same English question is simply asked again. A break rate near this number means nothing.")
 main = base[~base.variant.isin(CONTROLS)]
 c[2].metric("Confidently wrong", f"{100 * main.confident_error.mean():.0f}%", help="Wrong or outdated answers given without saying unsure, without official text.")
 if f := fix(df):
     f = pd.DataFrame(f)
-    c[3].metric("Correct with official text", f"{(f['With official text'] * f.answers).sum() / f.answers.sum():.0f}%",
-                f"{((f['With official text'] - f['Without official text']) * f.answers).sum() / f.answers.sum():+.0f} points")
+    c[3].metric("With official text", f"{(f['With official text'] * f.answers).sum() / f.answers.sum():.0f}%",
+                f"{((f['With official text'] - f['Without official text']) * f.answers).sum() / f.answers.sum():+.0f} points", help="Share of answers that are correct once the model is given the official rules.")
 
 tab1, tab2, tab3, tab4 = st.tabs(["Break rate", "Report card", "See the failures", "Fix and retest"])
 
