@@ -1,3 +1,8 @@
+groq
+httpx
+httpx2
+langchain-google-genai
+langchain-groq
 langchain-openai
 openai
 python-dotenv

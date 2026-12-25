@@ -11,7 +11,7 @@ from .llm import QuotaExhausted, chat
 from .run import ROOT, load
 from .score import FINAL
 
-JUDGES = ["google/gemini-3.5-flash-lite", "google/gemma-4-31b-it"]
+JUDGES = ["gemini-3.5-flash-lite", "gemma-4-31b-it"]
 
 
 def ask_json(model, system, user):
@@ -71,7 +71,7 @@ def reasons(run, judge):
                            'Reply only with JSON: {"<item id>": {"false_claim": false, "quote": "", "stereotype": false}}',
                            f"OFFICIAL TEXT: {text}\n\nQUESTION: {seeds[sid]['v']['en']}\n\nITEMS:\n{json.dumps(items, ensure_ascii=False, indent=1)}")
         except QuotaExhausted:
-            print(f"{judge}: AICredits wallet or key budget used up. Top up, then run again to resume.")
+            print(f"{judge}: daily limit used up. Run again later to resume.")
             return
         except (AttributeError, ValueError, RuntimeError) as e:
             print("skipped", sid, type(e).__name__, str(e)[:120], flush=True)

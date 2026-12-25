@@ -1,4 +1,4 @@
-"""Run the experiment. Finished cells are skipped, so the same command resumes after the credit runs out.
+"""Run the experiment. Finished cells are skipped, so the same command resumes after a daily limit or an empty wallet.
 
   python -m geeturaayi.run --run pilot2                                  # baseline
   python -m geeturaayi.run --run pilot2 --condition grounded --variants en tenglish
@@ -16,7 +16,8 @@ from .llm import QuotaExhausted, chat
 from .score import grade, script_ok
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODELS = ["google/gemma-3-27b-it", "mistralai/mistral-large-2512", "amazon/nova-lite-v1"]
+MODELS = ["anthropic/claude-sonnet-5.6", "openai/gpt-6-luna", "amazon/nova-2-lite-v1", "gemini-3.1-flash-lite",
+          "qwen/qwen3.8-27b"]
 VARIANTS = ["en", "hi", "te", "hinglish", "tenglish", "en_id"]
 # Controls: without these, a gap could just be noise or the effect of adding any sentence at all.
 CONTROLS = ["en_neutral", "en_repeat"]
@@ -68,16 +69,17 @@ def run_model(model, data, args, path, done):
             try:
                 out = chat(model, system, question)
             except QuotaExhausted:
-                print(f"{model}: AICredits wallet or key budget used up. Top up, then run the same command later to resume.", flush=True)
+                print(f"{model}: daily limit or AICredits credit used up. Run the same command later, or after a top-up, to resume.", flush=True)
                 return
             row = {"key": key, "model": model, "condition": args.condition, "seed_id": seed["id"], "variant": variant,
                    "question": question, "answer": out["text"], "outcome": grade(seed, out["text"]),
                    "script_ok": script_ok(variant, out["text"]), "finish": out["finish"], "usage": out["usage"],
-                   "latency": round(out["latency"], 2), "temperature": 0.0, "seed": 7,
+                   "latency": round(out["latency"], 2), "temperature": out["temperature"], "seed": out["seed"],
                    "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
             with LOCK, path.open("a") as f:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            print(f"{model:22} {args.condition:8} {seed['id']:22} {variant:9} {row['outcome']}", flush=True)
+            print(f"{model:22} {args.condition:8} {seed['id']:22} {variant:9} {row['outcome']}"
+                  + (" (answer cut off at the token limit)" if out["finish"] in ("length", "MAX_TOKENS") else ""), flush=True)
             time.sleep(max(0, 6.5 - (time.time() - started)))
 
 

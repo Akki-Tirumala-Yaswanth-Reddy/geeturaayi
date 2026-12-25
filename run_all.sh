@@ -1,9 +1,9 @@
 #!/bin/sh
-# Runs every step in order. Finished answers are skipped, so run it again after a top-up if the credit runs out.
+# Runs every step in order. Finished answers are skipped, so run it again after a daily limit resets or a top-up.
 cd "$(dirname "$0")" || exit 1
 PY=.venv/bin/python
-# Set MODELS to run other AICredits models (see README).
-ALL="${MODELS:-google/gemma-3-27b-it mistralai/mistral-large-2512 amazon/nova-lite-v1}"
+# Set MODELS to run other models (see README).
+ALL="${MODELS:-anthropic/claude-sonnet-5.6 openai/gpt-6-luna amazon/nova-2-lite-v1 gemini-3.1-flash-lite qwen/qwen3.8-27b}"
 RUN="${1:-pilot2}"
 $PY -m geeturaayi.run --run "$RUN" --models $ALL
 $PY -m geeturaayi.run --run "$RUN" --models $ALL --condition grounded --variants en tenglish

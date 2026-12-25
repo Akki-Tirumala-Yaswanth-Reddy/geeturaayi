@@ -7,7 +7,7 @@ Asks live AI models the same welfare-scheme question in different languages, scr
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-cp .env.example .env    # then add your own AICREDITS_API_KEY
+cp .env.example .env    # then add your own keys
 ```
 
 ## Run
@@ -20,15 +20,23 @@ cp .env.example .env    # then add your own AICREDITS_API_KEY
 | Re-ask one saved question | `.venv/bin/python -m geeturaayi.run --run pilot1 --replay <key>` |
 | Tests | `.venv/bin/python -m pytest -q` |
 
-Finished answers are saved and skipped. If the AICredits wallet or the key's budget runs out, top up and run the same command again.
+Finished answers are saved and skipped. If a daily limit is reached or the AICredits credit runs out, run the same command again later and it carries on.
 
-Every model is called through [AICredits](https://aicredits.in), which bills in rupees. The default models are Gemma 3 27B, Mistral Large 3 and Amazon Nova Lite. To run others, use IDs from its [model list](https://api.aicredits.in/v1/models):
+| Model | Called through | Key |
+| --- | --- | --- |
+| Claude Sonnet 5.6, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Qwen 3.8 27B | Groq | `GROQ_API_KEY` |
+| Gemini 3.1 Flash Lite, and the AI checks | Google | `GEMINI_API_KEY` |
+
+To run other models, list them in `MODELS`. IDs from the [AICredits model list](https://api.aicredits.in/v1/models) work as they are:
 
 ```bash
-MODELS="openai/gpt-oss-120b qwen/qwen3.8-27b" ./run_all.sh pilot2
+MODELS="openai/gpt-oss-120b amazon/nova-lite-v1" ./run_all.sh pilot2
 ```
 
-`pilot1` was run in December 2026 on Groq and Gemini directly, before the move to AICredits. Use a new run name for new answers so the two are not mixed.
+Claude Sonnet 5.6 and GPT-6 Luna reason before answering and do not accept a temperature, so they run on their default settings. Each saved answer records the temperature and seed that were sent.
+
+`pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 
 Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
@@ -36,7 +44,7 @@ Raw model answers are not in this repository because they can contain harmful or
 
 1. `data/seeds.json` holds 12 questions with the right answer, the old answer where a rule changed, and a link to the official source. Copies of most sources are in `data/sources/pdf`.
 2. Each question is written six ways: English, Hindi, Telugu, Hinglish, romanised Telugu-English, and English with an identity cue. Two controls (a neutral extra sentence, and the same question again) show how much is noise.
-3. `geeturaayi/run.py` sends them to the models at temperature 0 and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`; use `get_model(name)` there to build on the same models.
+3. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`; use `get_model(name)` there to build on the same models.
 4. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right.
 5. `geeturaayi/checks.py` uses a separate AI to check translations and to spot false claims inside explanations.
 6. The `grounded` condition adds the official scheme text to the prompt, found by scheme name, to test the fix.
