@@ -1,6 +1,7 @@
 import type {Metadata, Viewport} from 'next';
 import {Anek_Devanagari, Anek_Latin, Anek_Telugu} from 'next/font/google';
 import type {ReactNode} from 'react';
+import {Analytics} from '@vercel/analytics/next';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import '@/theme/counter.css';
@@ -24,6 +25,7 @@ export default function RootLayout({children}: {children: ReactNode}) {
     <html lang="en" data-theme="dark" className={`${latin.variable} ${devanagari.variable} ${telugu.variable}`}>
       <body>
         <Shell>{children}</Shell>
+        <Analytics />
       </body>
     </html>
   );
