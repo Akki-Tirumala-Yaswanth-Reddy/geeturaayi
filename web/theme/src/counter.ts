@@ -2,6 +2,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
 // The scheme counter: grey office paper, blue-black ink for everything you can press, and red pencil only for wrong answers.
+// Each pair is [light, dark]. The site only uses dark, set in app/layout.tsx and components/Shell.tsx.
 // After a change run: npm run theme
 const family = 'var(--font-latin, system-ui), var(--font-devanagari, system-ui), var(--font-telugu, system-ui), sans-serif';
 

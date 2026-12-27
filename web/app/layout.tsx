@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, Viewport} from 'next';
 import {Anek_Devanagari, Anek_Latin, Anek_Telugu} from 'next/font/google';
 import type {ReactNode} from 'react';
 import '@astryxdesign/core/reset.css';
@@ -16,9 +16,12 @@ export const metadata: Metadata = {
   description: 'How often AI models give wrong answers about Indian government schemes, and what fixes it.',
 };
 
+// The site is always dark, whatever the visitor's device is set to. Shell passes the same mode to the theme.
+export const viewport: Viewport = {colorScheme: 'dark', themeColor: '#141415'};
+
 export default function RootLayout({children}: {children: ReactNode}) {
   return (
-    <html lang="en" className={`${latin.variable} ${devanagari.variable} ${telugu.variable}`}>
+    <html lang="en" data-theme="dark" className={`${latin.variable} ${devanagari.variable} ${telugu.variable}`}>
       <body>
         <Shell>{children}</Shell>
       </body>

@@ -14,7 +14,7 @@ export function Shell({children}: {children: ReactNode}) {
   const onQuestions = path.startsWith('/questions');
   const onProject = path.startsWith('/project');
   return (
-    <Theme theme={counterTheme}>
+    <Theme theme={counterTheme} mode="dark">
       <LinkProvider component={NextLink}>
         <AppShell
           height={onQuestions ? 'fill' : 'auto'}
