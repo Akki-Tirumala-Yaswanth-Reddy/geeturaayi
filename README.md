@@ -132,3 +132,7 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 - Hosted models can change or vary between calls, even at temperature 0.
 - `pilot1` used 12 questions and a different identity line for different questions. Its identity result cannot be read as an effect of caste or religion.
 - PIB is the government's Press Information Bureau. The Atal Pension notification is a copy hosted by a bank, and the myScheme page was copied by hand because the site blocks downloads.
+
+## Licence
+
+The code and the questions are under the [MIT licence](LICENSE). The government documents in `data/sources`, and the passages quoted from them, belong to their publishers and are not covered by it.
