@@ -20,7 +20,7 @@ const TEXT = {
   models: {n: 6, title: `${r.models.length} AI models`, lines: ['same instructions', 'every time'], isAI: true},
   grade: {n: 7, title: 'Fixed rules grade', lines: ['final line against', 'the right answer']},
   measure: {n: 8, title: 'Measures', lines: ['confidently wrong,', 'fixed, flipped']},
-  site: {n: 9, title: 'This website', lines: ['final answers only,', 'no full replies']},
+  site: {n: 9, title: 'This website', lines: ['findings and', 'every full reply']},
 };
 
 // Four columns of 208 with gaps of 64. The bottom row reads right to left, back towards the reader.
@@ -51,7 +51,7 @@ const NARROW: Drawing = {
     {...TEXT.plain, x: 1, y: 289, w: 158, h: 96}, {...TEXT.ruled, x: 183, y: 289, w: 158, h: 96},
     {...TEXT.models, x: 1, y: 425, w: 340, h: 76, lines: ['same instructions every time']},
     {...TEXT.grade, x: 1, y: 541, w: 340, h: 76, lines: ['final line against the right answer']},
-    {...TEXT.measure, x: 1, y: 657, w: 158, h: 70, lines: ['figures']}, {...TEXT.site, x: 183, y: 657, w: 158, h: 70, lines: ['final answers only']},
+    {...TEXT.measure, x: 1, y: 657, w: 158, h: 70, lines: ['figures']}, {...TEXT.site, x: 183, y: 657, w: 158, h: 70, lines: ['every full reply']},
   ],
   arrows: [
     {d: 'M80 97V133', label: 'reword', x: 90, y: 120, anchor: 'start'}, {d: 'M262 97V133', label: 'quote', x: 272, y: 120, anchor: 'start'},
@@ -64,7 +64,7 @@ const NARROW: Drawing = {
 };
 
 const LABEL = `Architecture. ${r.answers.questions} questions become ${versions} versions each. They are asked twice, once alone and once with exact quotes from ${r.documents.length} official documents. `
-  + `${r.models.length} AI models reply, fixed rules grade the replies, and the figures go to this website. AI is used only to reword the questions and to answer them.`;
+  + `${r.models.length} AI models reply, fixed rules grade the replies, and the figures and full replies go to this website. AI is used only to reword the questions and to answer them.`;
 
 export function Architecture() {
   const isNarrow = useMediaQuery('(max-width: 899px)');

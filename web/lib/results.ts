@@ -9,6 +9,8 @@ export type Harm = 'told-no' | 'told-yes' | 'wrong-amount';
 export type Model = {
   id: string; name: string; answers: number; before: Shares; after: Shares;
   toldNo: number; toldYes: number; wrongAmount: number; noAnswer: number;
+  /** Replies mainly in Hindi letters to questions in English, and how many such questions there were. */
+  hindi: Record<Condition, [hindi: number, of: number]>;
   ownScript: number; mixed: number; questions: number; accuracy: Record<string, number>;
 };
 export type Question = {

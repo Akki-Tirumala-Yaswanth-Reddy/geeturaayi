@@ -5,6 +5,7 @@ import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {HStack, VStack} from '@astryxdesign/core/Stack';
+import {Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow} from '@astryxdesign/core/Table';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {count, pct, results as r} from '@/lib/results';
 import {Architecture} from './Architecture';
@@ -14,6 +15,7 @@ const versions = Object.keys(r.names).length;
 const telugu = r.flips.find(f => f.id === 'te')!;
 const again = r.flips.find(f => f.id === 'en_repeat')!;
 const worst = r.models[0];
+const [nova, sarvam] = ['Nova 2 Lite', 'Sarvam 105B'].map(name => r.models.find(m => m.name === name)!);
 const best = r.models[r.models.length - 1];
 
 const ABOUT = [
@@ -31,7 +33,7 @@ const STEPS = [
   ['Models', 'All models get the same instructions. Reply in the person’s language, end with one final line, and say unsure if you do not know. Every reply is saved, so a run that stops can carry on where it left off.'],
   ['Grading', 'Code reads the final line and compares it with the right answer. The result is correct, outdated, wrong, unsure or no usable answer. No AI decides whether an answer is right.'],
   ['Measures', 'We count confidently wrong answers, answers the policy fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
-  ['Website', 'The full replies stay private, because they can contain false advice. Only the final answers and the figures are published here.'],
+  ['Website', `Shows the figures and all ${count(r.answers.all)} replies, word for word. Some replies contain false advice, so each one is shown with the right answer and the official source.`],
 ];
 
 const LIMITS = [
@@ -62,6 +64,33 @@ export function Project() {
               </VStack>
             ))}
           </Grid>
+
+          <Part title="Two models answered English questions in Hindi"
+            lead={`Every model was told to reply in the language and script of the question. Without the policy, ${nova.name} still replied in Hindi to ${nova.hindi.baseline[0] === nova.hindi.baseline[1] ? 'all' : count(nova.hindi.baseline[0])} ${count(nova.hindi.baseline[1])} questions asked in English, and ${sarvam.name} to ${count(sarvam.hindi.baseline[0])} of them. Someone who reads only English could not use those replies. The grades are not affected, because the final line is always in English.`}>
+            <VStack gap={4}>
+              <Table density="compact" aria-label="Replies in Hindi to questions asked in English">
+                <TableHeader>
+                  <TableRow isHeaderRow>
+                    <TableHeaderCell scope="col">Replied in Hindi to English</TableHeaderCell>
+                    <TableHeaderCell scope="col">Question only</TableHeaderCell>
+                    <TableHeaderCell scope="col">With the policy</TableHeaderCell>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {r.models.map(m => (
+                    <TableRow key={m.id}>
+                      <TableCell scope="row">{m.name}</TableCell>
+                      {[m.hindi.baseline, m.hindi.grounded].map(([hindi, of], i) => (
+                        <TableCell key={i}><Text hasTabularNumbers>{count(hindi)} of {count(of)}</Text></TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <Text type="supporting" as="p" display="block">English here means plain English, simple English, voice typing, the three family versions and the two controls. The controls were not asked with the policy. A reply counts as Hindi when most of its letters are Hindi.</Text>
+              <Link href="/questions/">Read the replies</Link>
+            </VStack>
+          </Part>
 
           <Part title="How it works"
             lead="The same questions go to the same models twice. The only difference is whether the official policy comes with them. The two outlined steps are the only ones done by AI. Code and people do the rest.">

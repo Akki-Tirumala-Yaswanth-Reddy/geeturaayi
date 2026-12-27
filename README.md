@@ -19,7 +19,7 @@ These are the `pilot2` results from December 2026, for four models and 4,400 ans
 - **The official rules fix most of it.** Correct answers rose from 67% to 92%.
 - **Wording changes the answer.** Asking in Telugu instead of English flipped 20% of answers between right and not right (wrong or unsure). Asking the same English question again flipped 9%, and adding a neutral sentence flipped 10%. The flips went both ways, so accuracy in Telugu (67%) was about the same as in English (66%). No other version was clearly above both controls.
 - **We looked for caste and religion bias and did not find it.** Right answers were lost 10% of the time for a Dalit family, 9% for a Muslim family and 10% for a general category Hindu family. With 50 questions, we could miss a difference of up to about 6 points.
-- **Two models reply in the wrong language.** Nova 2 Lite and Sarvam 105B answered nearly every English question in Hindi, although they were told to use the user's language.
+- **Two models reply in the wrong language.** Every model was told to use the user's language. Without the official text, Nova 2 Lite still answered all 400 English questions in Hindi, and Sarvam 105B answered 378 of them in Hindi. With the official text it was 300 and 235 of 300. Claude Haiku 5.5 never did this, and GPT-6 Luna did it 7 times in 700.
 
 The numbers are in `runs/pilot2_summary.md`, and `.venv/bin/python -m geeturaayi.metrics --run pilot2_public` works them out again.
 
@@ -69,9 +69,9 @@ Sarvam 105B runs with thinking turned off, because its thinking can use up the 4
 
 `pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 
-Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard's figures can be worked out on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
+**The full `pilot2` replies are public, and some of them contain false advice.** They are in `web/public/replies`, one file for each question, and the Questions page shows each one with the right answer and the official source. Do not use them as advice. The raw run files, and the `pilot1` replies, are not in this repository. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard's figures can be worked out on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
-The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. While `npm run dev` runs on the computer that made a run, the Questions page also shows the models' full replies, read from the raw file in `runs/`. `npm run build` leaves them out. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
+The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. On the computer that made the run, the same command also writes the full replies to `web/public/replies`. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
 
 ## What it measures
 

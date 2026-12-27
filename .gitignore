@@ -8,7 +8,7 @@ runs/*.log
 .env.*
 !.env.example
 .streamlit/secrets.toml
-# Raw model answers can contain harmful text, so they stay local. Summaries and the *_public copies are committed.
+# Raw runs stay local. Summaries and the *_public copies are committed. The full pilot2 replies are published in web/public/replies.
 runs/*.jsonl
 !runs/meaning_check.jsonl
 !runs/*_public.jsonl

@@ -1,7 +1,8 @@
 """Write the figures the Next.js dashboard in web/ shows. python -m geeturaayi.web --run pilot2_public
 
 Every number comes from metrics.py, so the website and the summary file cannot disagree.
-Only the final verdicts of the models are written, never their full replies.
+It also writes every full reply of that run to web/public/replies, from the raw run if it is on this computer. The site
+shows them next to the official answer, because some contain false advice.
 """
 import argparse
 import json
@@ -16,12 +17,30 @@ from .variants import CONTROLS, NAMES
 MODEL_NAMES = {"openai/gpt-6-luna": "GPT-6 Luna", "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
                "amazon/nova-2-lite-v1": "Nova 2 Lite", "sarvam-105b": "Sarvam 105B", "gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite"}
 DATA = ROOT / "data"
+REPLIES = ROOT / "web/public/replies"
+
+
+def in_hindi(reply):
+    """Whether a reply is mainly in Devanagari letters. The FINAL line is always in English, so it is left out."""
+    text = re.sub(r"(?m)^.*FINAL:.*$", "", reply)
+    return len(re.findall("[\u0900-\u097f]", text)) > len(re.findall("[A-Za-z]", text))
+
+
+def save_replies(run, df):
+    """One file of {key: reply} for each question, so a visitor only downloads the question they open."""
+    raw = ROOT / "runs" / f"{run.removesuffix('_public')}.jsonl"
+    if not raw.exists():
+        return
+    text = {r["key"]: r["answer"] for r in map(json.loads, raw.read_text().splitlines())}
+    REPLIES.mkdir(parents=True, exist_ok=True)
+    for seed, d in df.groupby("seed_id"):
+        (REPLIES / f"{seed}.json").write_text(json.dumps({k: text[k] for k in sorted(d.key)}, ensure_ascii=False, indent=0) + "\n")
 
 
 def verdict(answer):
     m = re.match(r"Final answer: (.*)\. \(Full reply not published\.\)$", answer)
     if not m:
-        raise SystemExit("Use a *_public run, made by geeturaayi.publish. Raw replies must not reach the website.")
+        raise SystemExit("Use a *_public run, made by geeturaayi.publish.")
     return m[1]
 
 
@@ -38,6 +57,10 @@ def export(run):
         r = v.loc[(cond, m)]
         return {"correct": r["Correct"], "unsure": r["Unsure or no answer"], "wrong": r["Confidently wrong"]}
 
+    replies = {k: t for p in REPLIES.glob("*.json") for k, t in json.loads(p.read_text()).items()}
+    english = df[df.variant.str.startswith(("en", "id_"))]
+    hindi = english.assign(hindi=[in_hindi(replies[k]) for k in english.key]).groupby(["model", "condition"]).hindi.agg(["sum", "size"])
+
     models = []
     for m, d in main.groupby("model"):
         w = directions(d, seeds).direction.value_counts()
@@ -46,6 +69,7 @@ def export(run):
                        "toldNo": int(w.get("Told no, but they qualify", 0)), "toldYes": int(w.get("Told yes, but they do not qualify", 0)),
                        "wrongAmount": int(w.get("Wrong amount or number", 0)), "noAnswer": int(w.get("No answer", 0)),
                        "ownScript": 100 * d[d.variant.isin(["en", "en_simple", "en_voice"])].script_ok.mean(),
+                       "hindi": {c: [int(x) for x in hindi.loc[(m, c)]] for c in ("baseline", "grounded")},
                        "mixed": int(mx.loc[m, "mixed"]), "questions": int(mx.loc[m, "questions"]),
                        "accuracy": {k: 100 * x for k, x in base[base.model == m].groupby("variant").ok.mean().items()}})
     models.sort(key=lambda m: -m["before"]["wrong"])
@@ -85,4 +109,6 @@ def export(run):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="pilot2_public")
-    export(p.parse_args().run)
+    args = p.parse_args()
+    save_replies(args.run, frame(args.run))
+    export(args.run)

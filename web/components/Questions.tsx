@@ -1,6 +1,5 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useMemo, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
@@ -17,11 +16,10 @@ import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {HARMS, harmOf, isWrong, langOf, results as r, type Condition, type Harm, type Question} from '@/lib/results';
 import {AnswerTable} from './AnswerTable';
 import {OfficialRule} from './OfficialRule';
+import {Replies} from './Replies';
 
 const VERSIONS = Object.keys(r.names).filter(v => !r.controls.includes(v));
 const ALL = 'all';
-/** Full replies can contain false advice, so only `npm run dev` shows them. A build leaves this out. */
-const Replies = process.env.NODE_ENV === 'development' ? dynamic(() => import('./Replies').then(m => m.Replies)) : null;
 
 /** Confidently wrong answers to a question without the official policy, controls left out. */
 function wrongCount(q: Question, model: string) {
@@ -114,6 +112,8 @@ type DetailProps = {
 function Detail({question, condition, setCondition, version, setVersion, model}: DetailProps) {
   const index = Math.max(0, r.models.findIndex(m => m.id === model));
   const key = question.answers.baseline[version][index][2];
+  const asked = [...VERSIONS, ...r.controls];
+  const answers = question.answers[condition][version];
   return (
     <>
       <VStack gap={3}>
@@ -122,7 +122,7 @@ function Detail({question, condition, setCondition, version, setVersion, model}:
           <span lang={langOf(version)}>{question.versions[version]}</span>
         </Heading>
         <Selector label="Asked in" value={version} onChange={(v: string) => setVersion(v)} width={280}
-          options={VERSIONS.map(v => ({value: v, label: r.names[v]}))} />
+          options={asked.map(v => ({value: v, label: r.names[v]}))} />
       </VStack>
       <OfficialRule question={question} />
       <VStack gap={3}>
@@ -133,10 +133,10 @@ function Detail({question, condition, setCondition, version, setVersion, model}:
             <SegmentedControlItem value="grounded" label="With the official policy" />
           </SegmentedControl>
         </HStack>
-        <AnswerTable question={question} condition={condition} versions={VERSIONS} current={version} />
-        {!Replies && <Text type="supporting" as="p" display="block">Only the final answer is shown. Full replies are not published, because they can contain false advice.</Text>}
+        <AnswerTable question={question} condition={condition} versions={condition === 'baseline' ? asked : VERSIONS} current={version} />
+        <Text type="supporting" as="p" display="block">{condition === 'baseline' ? 'The last two rows are controls. They are left out when wrong answers are counted.' : 'The two controls were asked only without the policy.'}</Text>
       </VStack>
-      {Replies && <Replies answers={question.answers[condition][version]} title={`Full replies, asked in ${r.names[version]}${condition === 'grounded' ? ' with the official policy' : ''}`} />}
+      {answers && <Replies question={question.id} answers={answers} title={`Full replies: ${r.names[version]}${condition === 'grounded' ? ', with the official policy' : ''}`} />}
       <Collapsible defaultIsOpen={false} trigger={<Text weight="medium">Ask {r.models[index].name} again yourself</Text>}>
         <CodeBlock language="bash" width="100%" isWrapped code={`python -m geeturaayi.run --run ${r.run} --replay ${key}`} />
       </Collapsible>
