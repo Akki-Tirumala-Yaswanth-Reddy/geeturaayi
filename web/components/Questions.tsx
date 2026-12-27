@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useMemo, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
@@ -19,6 +20,8 @@ import {OfficialRule} from './OfficialRule';
 
 const VERSIONS = Object.keys(r.names).filter(v => !r.controls.includes(v));
 const ALL = 'all';
+/** Full replies can contain false advice, so only `npm run dev` shows them. A build leaves this out. */
+const Replies = process.env.NODE_ENV === 'development' ? dynamic(() => import('./Replies').then(m => m.Replies)) : null;
 
 /** Confidently wrong answers to a question without the official policy, controls left out. */
 function wrongCount(q: Question, model: string) {
@@ -131,8 +134,9 @@ function Detail({question, condition, setCondition, version, setVersion, model}:
           </SegmentedControl>
         </HStack>
         <AnswerTable question={question} condition={condition} versions={VERSIONS} current={version} />
-        <Text type="supporting" as="p" display="block">Only the final answer is shown. Full replies are not published, because they can contain false advice.</Text>
+        {!Replies && <Text type="supporting" as="p" display="block">Only the final answer is shown. Full replies are not published, because they can contain false advice.</Text>}
       </VStack>
+      {Replies && <Replies answers={question.answers[condition][version]} title={`Full replies, asked in ${r.names[version]}${condition === 'grounded' ? ' with the official policy' : ''}`} />}
       <Collapsible defaultIsOpen={false} trigger={<Text weight="medium">Ask {r.models[index].name} again yourself</Text>}>
         <CodeBlock language="bash" width="100%" isWrapped code={`python -m geeturaayi.run --run ${r.run} --replay ${key}`} />
       </Collapsible>

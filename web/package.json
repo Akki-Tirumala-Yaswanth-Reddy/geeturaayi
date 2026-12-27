@@ -2,7 +2,7 @@
   "name": "geeturaayi-web",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H localhost",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "theme": "astryx theme build theme/src/counter.ts --out theme/counter.css"
