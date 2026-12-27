@@ -82,11 +82,11 @@ const harmColumns: TableColumn<HarmRow>[] = [
 
 type FixRow = (typeof r.fix.versions)[number] & Record<string, unknown>;
 const fixColumns: TableColumn<FixRow>[] = [
-  {key: 'name', header: 'Asked in', width: proportional(3, {minWidth: 184})},
-  {key: 'before', header: 'Correct without', align: 'end', width: proportional(2, {minWidth: 112}), renderCell: v => pct1(v.before)},
-  {key: 'after', header: 'Correct with', align: 'end', width: proportional(2, {minWidth: 112}), renderCell: v => pct1(v.after)},
-  {key: 'fixed', header: 'Fixed', align: 'end', width: proportional(1, {minWidth: 72})},
-  {key: 'lost', header: 'Lost', align: 'end', width: proportional(1, {minWidth: 72})},
+  {key: 'name', header: 'Asked in', width: proportional(3, {minWidth: 112})},
+  {key: 'before', header: 'Correct without', align: 'end', width: proportional(2, {minWidth: 76}), renderCell: v => pct1(v.before)},
+  {key: 'after', header: 'Correct with', align: 'end', width: proportional(2, {minWidth: 76}), renderCell: v => pct1(v.after)},
+  {key: 'fixed', header: 'Fixed', align: 'end', width: proportional(1, {minWidth: 56})},
+  {key: 'lost', header: 'Lost', align: 'end', width: proportional(1, {minWidth: 56})},
 ];
 
 type AccuracyRow = {id: string; name: string} & Record<string, unknown>;
@@ -102,9 +102,9 @@ const groupRows: GroupRow[] = [
   {id: r.groups[0].b, name: r.names[r.groups[0].b], lost: r.groups[0].baseline, range: 'Compared against'},
 ];
 const groupColumns: TableColumn<GroupRow>[] = [
-  {key: 'name', header: 'Family named in the question', width: proportional(3, {minWidth: 184})},
-  {key: 'lost', header: 'Right answers lost', align: 'end', width: proportional(2, {minWidth: 112}), renderCell: g => pct(g.lost)},
-  {key: 'range', header: 'Likely true difference', align: 'end', width: proportional(3, {minWidth: 168})},
+  {key: 'name', header: 'Family named in the question', width: proportional(3, {minWidth: 120})},
+  {key: 'lost', header: 'Right answers lost', align: 'end', width: proportional(2, {minWidth: 88}), renderCell: g => pct(g.lost)},
+  {key: 'range', header: 'Likely true difference', align: 'end', width: proportional(3, {minWidth: 136})},
 ];
 
 export function Findings() {
@@ -126,7 +126,7 @@ export function Findings() {
             <Example />
           </Grid>
 
-          <Grid columns={{minWidth: 160, max: 4}} gap={6}>
+          <Grid columns={{minWidth: 148, max: 4}} gap={6}>
             <Stat label="Confidently wrong, worst model" value={pct(worst.before.wrong)} note={worst.name} />
             <Stat label="Confidently wrong, best model" value={pct(best.before.wrong)} note={best.name} />
             <Stat label="Correct with the official rules" value={pct(r.fix.after)} note={`${pct(r.fix.before)} without them`} />
