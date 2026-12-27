@@ -1,7 +1,6 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {Banner} from '@astryxdesign/core/Banner';
 import {Markdown} from '@astryxdesign/core/Markdown';
 import {markdownSoftBreaksPlugin} from '@astryxdesign/core/Markdown/plugins';
 import {HStack, VStack} from '@astryxdesign/core/Stack';
@@ -30,7 +29,6 @@ export function Replies({question, answers, title}: {question: string; answers: 
   return (
     <VStack gap={4}>
       <Heading level={2}>{title}</Heading>
-      <Banner status="warning" title="Some replies contain false advice" description="They are shown word for word as evidence. Do not act on them or call phone numbers in them. The right answer and its official source are above." />
       {now && !now.replies ? <Text color="secondary">The replies could not be loaded. Reload the page to try again.</Text> : answers.map((a, i) => (
         <VStack key={r.models[i].id} gap={1}>
           <HStack gap={3} vAlign="center">

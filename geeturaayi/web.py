@@ -1,8 +1,7 @@
 """Write the figures the Next.js dashboard in web/ shows. python -m geeturaayi.web --run pilot2_public
 
 Every number comes from metrics.py, so the website and the summary file cannot disagree.
-It also writes every full reply of that run to web/public/replies, from the raw run if it is on this computer. The site
-shows them next to the official answer, because some contain false advice.
+It also writes every full reply of that run to web/public/replies, from the raw run if it is on this computer.
 """
 import argparse
 import json

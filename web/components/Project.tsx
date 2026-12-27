@@ -33,7 +33,7 @@ const STEPS = [
   ['Models', 'All models get the same instructions. Reply in the person’s language, end with one final line, and say unsure if you do not know. Every reply is saved, so a run that stops can carry on where it left off.'],
   ['Grading', 'Code reads the final line and compares it with the right answer. The result is correct, outdated, wrong, unsure or no usable answer. No AI decides whether an answer is right.'],
   ['Measures', 'We count confidently wrong answers, answers the policy fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
-  ['Website', `Shows the figures and all ${count(r.answers.all)} replies, word for word. Some replies contain false advice, so each one is shown with the right answer and the official source.`],
+  ['Website', `Shows the figures and all ${count(r.answers.all)} replies, word for word, next to the right answer and its official source.`],
 ];
 
 const LIMITS = [
