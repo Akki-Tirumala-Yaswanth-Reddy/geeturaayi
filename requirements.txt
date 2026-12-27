@@ -8,6 +8,5 @@ openai
 python-dotenv
 pandas
 streamlit
-altair
 pytest
 tabulate

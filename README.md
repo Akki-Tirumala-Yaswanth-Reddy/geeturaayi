@@ -39,15 +39,14 @@ cp .env.example .env    # then add your own keys
 | Check and approve the wording | `.venv/bin/streamlit run review_app.py` |
 | Count the requests before spending anything | `.venv/bin/python -m geeturaayi.run --run pilot2 --dry-run` |
 | Everything, in order | `./run_all.sh pilot2` |
-| Dashboard | `.venv/bin/streamlit run app.py` |
-| Website, the Next.js version of the dashboard | `cd web && npm install && npm run dev` |
-| Refresh the website's figures after a new run | `.venv/bin/python -m geeturaayi.web --run pilot2_public` |
+| Dashboard, at http://localhost:3000 | `cd web && npm install && npm run dev` |
+| Refresh the dashboard's figures after a new run | `.venv/bin/python -m geeturaayi.web --run pilot2_public` |
 | Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1_public` |
 | Ask one saved question again | `.venv/bin/python -m geeturaayi.run --run pilot2_public --replay <key>` |
 | Test your own questions | `.venv/bin/python -m geeturaayi.writer --seeds my.json`, then `run --run mine --seeds my.json` |
 | Tests | `.venv/bin/python -m pytest -q` |
 
-The dashboard shows the replay command under every failure. It works on a fresh copy of this repository with your own key for that model. A run stops if any Hindi, Telugu, Hinglish or Tenglish wording has not been approved by a person.
+The Questions page of the dashboard shows the replay command for the answers to each question. It works on a fresh copy of this repository with your own key for that model. A run stops if any Hindi, Telugu, Hinglish or Tenglish wording has not been approved by a person.
 
 Finished answers are saved and skipped. If a daily limit is reached or the AICredits credit runs out, run the same command again later and it carries on.
 
@@ -70,9 +69,9 @@ Sarvam 105B runs with thinking turned off, because its thinking can use up the 4
 
 `pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 
-Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
+Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard's figures can be worked out on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
-`web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the Streamlit dashboard. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
+The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
 
 ## What it measures
 

@@ -1,6 +1,6 @@
 """Write the figures the Next.js dashboard in web/ shows. python -m geeturaayi.web --run pilot2_public
 
-Every number comes from metrics.py, so the website, app.py and the summary file cannot disagree.
+Every number comes from metrics.py, so the website and the summary file cannot disagree.
 Only the final verdicts of the models are written, never their full replies.
 """
 import argparse
