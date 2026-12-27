@@ -163,6 +163,7 @@ export function Findings() {
               <Text type="supporting" as="p" display="block">
                 The model gets all the saved policy text for the scheme, quoted from the official document. Claude Opus 5.6 picked that text in advance, and it includes the part that decides the case. This shows whether a model can apply the right policy, not whether it can find it.
               </Text>
+              <Link href="/fix/">How to build this into a tool</Link>
             </VStack>
           </Part>
 

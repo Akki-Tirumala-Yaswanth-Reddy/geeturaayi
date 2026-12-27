@@ -25,6 +25,27 @@ These are the `pilot2` results from December 2026, for four models and 4,400 ans
 
 The numbers are in `runs/pilot2_summary.md`, and `.venv/bin/python -m geeturaayi.metrics --run pilot2_public` works them out again.
 
+## How to fix it
+
+The fix is a simple form of retrieval-augmented generation (RAG): look up the official text first, then have the model answer from it. Across the four models, confidently wrong answers fell from 474 to 93 out of 2,000, and answers based on an old rule fell from 158 to 0.
+
+To build it into a tool:
+
+1. Collect the official documents, with their date and link, and replace them when a rule changes.
+2. When a question arrives, search them for the passages about that scheme and situation.
+3. Send the passages with the question. Tell the model to answer only from them, and to say it is unsure if they do not cover it.
+4. Show the source with every answer.
+5. Send what the model cannot answer to a person.
+6. Ask a set of questions with known answers again after every change, in every language you support.
+
+**What it did not fix.** 93 answers were still confidently wrong, 77 right answers were lost, and Nova 2 Lite and Sarvam 105B still answered many English questions in Hindi. GPT-6 Luna was already right 96% of the time, so it hardly changed.
+
+**Our test was simpler than a real tool.** It matched the scheme's name and sent short quotes picked in advance. A real tool has to search whole documents and can find the wrong passage, so it could do worse than these figures. Test its search as well.
+
+**Who could use this.** An NGO helpline or chatbot could answer from the current rules instead of a model's memory, and a field worker could check the official line shown with each answer. Good documents can matter more than a better model: Nova 2 Lite with the rules was right 86% of the time, and Claude Haiku 5.5 without them 70%. We have not worked with these groups or tested their tools.
+
+To test a finished tool instead of a model, change `chat()` in `geeturaayi/llm.py` so that it asks your tool.
+
 ## Setup
 
 ```bash

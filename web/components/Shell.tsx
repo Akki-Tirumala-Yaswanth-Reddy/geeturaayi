@@ -15,7 +15,8 @@ export function Shell({children}: {children: ReactNode}) {
   const onQuestions = path.startsWith('/questions');
   const onProject = path.startsWith('/project');
   const onTry = path.startsWith('/try');
-  // Four links and the name fit on one line of a phone only with less space around each link.
+  const onFix = path.startsWith('/fix');
+  // On a phone the links go under the name. Less space around each keeps them on one line, even on a small phone.
   const tight = useMediaQuery('(max-width: 479px)') ? {paddingInline: 'var(--spacing-1-5)'} : undefined;
   return (
     <Theme theme={counterTheme} mode="dark">
@@ -29,8 +30,9 @@ export function Shell({children}: {children: ReactNode}) {
               heading={<TopNavHeading heading="Geeturaayi" headingHref="/" />}
               endContent={
                 <>
-                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions && !onProject && !onTry} style={tight} />
+                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions && !onProject && !onTry && !onFix} style={tight} />
                   <TopNavItem label="Questions" href="/questions/" isSelected={onQuestions} style={tight} />
+                  <TopNavItem label="The fix" href="/fix/" isSelected={onFix} style={tight} />
                   <TopNavItem label="Try it" href="/try/" isSelected={onTry} style={tight} />
                   <TopNavItem label="Project" href="/project/" isSelected={onProject} style={tight} />
                 </>

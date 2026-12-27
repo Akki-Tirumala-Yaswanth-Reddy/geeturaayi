@@ -163,6 +163,7 @@ export function Project() {
 
           <HStack gap={6} wrap="wrap">
             <Link href="/">See the findings</Link>
+            <Link href="/fix/">How to fix wrong answers</Link>
             <Link href="/questions/">Read the questions and answers</Link>
             <Link href="https://github.com/Akki-Tirumala-Yaswanth-Reddy/geeturaayi" isExternalLink>Code on GitHub</Link>
           </HStack>
