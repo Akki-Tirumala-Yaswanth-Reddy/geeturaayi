@@ -35,7 +35,7 @@ function Example() {
         </VStack>
         <SegmentedControl label="What the models were given" value={condition} onChange={v => setCondition(v as Condition)}>
           <SegmentedControlItem value="baseline" label="Question only" />
-          <SegmentedControlItem value="grounded" label="With the official rules" />
+          <SegmentedControlItem value="grounded" label="With the official policy" />
         </SegmentedControl>
         <AnswerTable question={EXAMPLE} condition={condition} versions={['en', 'hi', 'te']} />
         <OfficialRule question={EXAMPLE} />
@@ -108,7 +108,7 @@ export function Findings() {
                 Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question
               </Heading>
               <Text type="large" weight="normal" color="secondary" as="p" display="block" textWrap="pretty">
-                We put {r.answers.questions} questions about {r.answers.schemes} government schemes to {r.models.length} AI models, checked all {count(r.answers.all)} answers against the official rules, and tested a fix.
+                We put {r.answers.questions} questions about {r.answers.schemes} government schemes to {r.models.length} AI models, checked all {count(r.answers.all)} answers against the official policy, and tested a fix.
               </Text>
               <Link href="/questions/">Read all {r.answers.questions} questions and answers</Link>
             </VStack>
@@ -118,21 +118,21 @@ export function Findings() {
           <Grid columns={{minWidth: 148, max: 4}} gap={6}>
             <Stat label="Confidently wrong, worst model" value={pct(worst.before.wrong)} note={worst.name} />
             <Stat label="Confidently wrong, best model" value={pct(best.before.wrong)} note={best.name} />
-            <Stat label="Correct with the official rules" value={pct(r.fix.after)} note={`${pct(r.fix.before)} without them`} />
+            <Stat label="Correct with the official policy" value={pct(r.fix.after)} note={`${pct(r.fix.before)} without it`} />
             {clear.slice(0, 1).map(f => (
               <Stat key={f.id} label={`Answers that flip in ${r.names[f.id]}`} value={pct(f.rate)} note={`${pct(control('en_repeat').rate)} when English is asked again`} />
             ))}
           </Grid>
 
           <Part title="Some models are wrong and do not say they are unsure"
-            lead="Confidently wrong means a wrong or outdated answer given without saying unsure. It is worse than “I am not sure”, because the person has no reason to check. Giving the model the official rules removes most of it.">
+            lead="Confidently wrong means a wrong or outdated answer given without saying unsure. It is worse than “I am not sure”, because the person has no reason to check. Giving the model the official policy removes most of it.">
             <VStack gap={6}>
               <Legend />
               {r.models.map(m => (
                 <VStack key={m.id} gap={2}>
                   <Text weight="semibold">{m.name}</Text>
                   <ShareBar label="Question only" shares={m.before} />
-                  <ShareBar label="With the rules" shares={m.after} />
+                  <ShareBar label="With the policy" shares={m.after} />
                 </VStack>
               ))}
               <Text type="supporting" as="p" display="block">
@@ -142,7 +142,7 @@ export function Findings() {
           </Part>
 
           <Part title="What it means for the people asking"
-            lead={`Out of ${worst.answers} answers from each model, without the official rules. Follow a number to the questions behind it.`}>
+            lead={`Out of ${worst.answers} answers from each model, without the official policy. Follow a number to the questions behind it.`}>
             <VStack gap={4}>
               <Table data={r.models as unknown as HarmRow[]} columns={harmColumns} idKey="id" />
               {wrongScript.length > 0 && (
@@ -153,12 +153,12 @@ export function Findings() {
             </VStack>
           </Part>
 
-          <Part title="Giving the model the official rules fixes most wrong answers"
+          <Part title="Giving the model the official policy fixes most wrong answers"
             lead={`Correct answers rose from ${pct(r.fix.before)} to ${pct(r.fix.after)}. Out of ${count(r.fix.answers)} answers, ${r.fix.fixed} were fixed and ${r.fix.lost} that had been right were lost.`}>
             <VStack gap={4}>
               <Table data={r.fix.versions as FixRow[]} columns={fixColumns} idKey="name" density="compact" />
               <Text type="supporting" as="p" display="block">
-                The model gets every saved rule of the scheme, quoted from the official document. We picked those rules by hand and they include the one that decides the case. This shows whether a model can apply the right rule, not whether it can find it.
+                The model gets all the saved policy text for the scheme, quoted from the official document. We picked that text by hand and it includes the part that decides the case. This shows whether a model can apply the right policy, not whether it can find it.
               </Text>
             </VStack>
           </Part>

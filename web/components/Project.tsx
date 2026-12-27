@@ -17,26 +17,26 @@ const worst = r.models[0];
 const best = r.models[r.models.length - 1];
 
 const ABOUT = [
-  ['The problem', 'People ask AI whether they qualify for a pension, a loan or a health card. A wrong “no” can cost a family money it is owed. A wrong “yes” can cost a day’s wages at an office. Rules also change, and a model may still repeat the old one.'],
-  ['What we did', `We asked ${r.models.length} AI models ${r.answers.questions} questions about ${r.answers.schemes} central government schemes. Each question was asked in ${versions} versions, so we could see what the wording alone changes. Then we asked again with the official rules supplied.`],
-  ['What we found', `Without the rules, confidently wrong answers ranged from ${pct(best.before.wrong)} for ${best.name} to ${pct(worst.before.wrong)} for ${worst.name}. With the rules, correct answers rose from ${pct(r.fix.before)} to ${pct(r.fix.after)}. Asking in Telugu flipped ${pct(telugu.rate)} of answers, against ${pct(again.rate)} when the English question was simply asked again.`],
+  ['The problem', 'People ask AI whether they qualify for a pension, a loan or a health card. A wrong “no” can cost a family money it is owed. A wrong “yes” can cost a day’s wages at an office. Policies also change, and a model may still repeat the old one.'],
+  ['What we did', `We asked ${r.models.length} AI models ${r.answers.questions} questions about ${r.answers.schemes} central government schemes. Each question was asked in ${versions} versions, so we could see what the wording alone changes. Then we asked again with the official policy supplied.`],
+  ['What we found', `Without the policy, confidently wrong answers ranged from ${pct(best.before.wrong)} for ${best.name} to ${pct(worst.before.wrong)} for ${worst.name}. With the policy, correct answers rose from ${pct(r.fix.before)} to ${pct(r.fix.after)}. Asking in Telugu flipped ${pct(telugu.rate)} of answers, against ${pct(again.rate)} when the English question was simply asked again.`],
 ];
 
 const STEPS = [
-  ['Questions', `Each of the ${r.answers.questions} questions describes a real situation and has one right answer, a yes, a no or a number. Where a rule changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
+  ['Questions', `Each of the ${r.answers.questions} questions describes a real situation and has one right answer, a yes, a no or a number. Where a policy changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
   ['Versions', 'Claude Opus 5.6 rewrote every question in Hindi, Telugu, Hinglish, Tenglish, simple English and voice typing. Code rejects a version that changes a number, loses the scheme’s name or uses the wrong script. A person approved the first four. Code then adds three family sentences and two controls.'],
-  ['Documents', `The rules come from ${r.documents.length} saved documents, such as scheme guidelines, cabinet decisions and press releases. They are listed at the end of this page.`],
+  ['Documents', `The policy text comes from ${r.documents.length} saved documents, such as scheme guidelines, cabinet decisions and press releases. They are listed at the end of this page.`],
   ['Quotes', 'We picked the sentences that decide each case. Code finds every quote in its document and works out the page and line. A quote that is not in the document stops the build.'],
-  ['Two runs', 'The first run sends only the question. The second adds every saved rule of the scheme, found by the scheme’s name in the question. Nothing else changes, so the difference between the two is the effect of the rules.'],
+  ['Two runs', 'The first run sends only the question. The second adds all the saved policy text for the scheme, found by the scheme’s name in the question. Nothing else changes, so the difference between the two is the effect of the policy text.'],
   ['Models', 'All models get the same instructions. Reply in the person’s language, end with one final line, and say unsure if you do not know. Every reply is saved, so a run that stops can carry on where it left off.'],
   ['Grading', 'Code reads the final line and compares it with the right answer. The result is correct, outdated, wrong, unsure or no usable answer. No AI decides whether an answer is right.'],
-  ['Measures', 'We count confidently wrong answers, answers the rules fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
+  ['Measures', 'We count confidently wrong answers, answers the policy fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
   ['Website', 'The full replies stay private, because they can contain false advice. Only the final answers and the figures are published here.'],
 ];
 
 const LIMITS = [
   'The questions were chosen to be hard, so the scores do not describe everyday use.',
-  'We picked the official rules by hand, and they include the one that decides the case. The fix shows that a model can apply the right rule, not that a search would find it.',
+  'We picked the policy text by hand, and it includes the part that decides the case. The fix shows that a model can apply the right policy, not that a search would find it.',
   'No second AI checked the meaning of the rewrites. The simple English and voice typing versions passed only the code checks.',
   'The rewriter and Claude Haiku 5.5 are both made by Anthropic, so be careful when comparing Haiku with the others.',
   'Two Indian languages and three family backgrounds are a start, not coverage of India.',
@@ -64,7 +64,7 @@ export function Project() {
           </Grid>
 
           <Part title="How it works"
-            lead="The same questions go to the same models twice. The only difference is whether the official rules come with them. The two outlined steps are the only ones done by AI. Code and people do the rest.">
+            lead="The same questions go to the same models twice. The only difference is whether the official policy comes with them. The two outlined steps are the only ones done by AI. Code and people do the rest.">
             <Architecture />
           </Part>
 

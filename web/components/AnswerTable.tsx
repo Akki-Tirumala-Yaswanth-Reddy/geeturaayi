@@ -8,7 +8,7 @@ type Props = {question: Question; condition: Condition; versions: string[]; curr
 /** The final answer of every model (columns) to every wording (rows) of one question. */
 export function AnswerTable({question, condition, versions, current}: Props) {
   return (
-    <Table density="compact" aria-label={`Final answers ${condition === 'baseline' ? 'without' : 'with'} the official rules`}>
+    <Table density="compact" aria-label={`Final answers ${condition === 'baseline' ? 'without' : 'with'} the official policy`}>
       <TableHeader>
         <TableRow isHeaderRow>
           <TableHeaderCell scope="col">Asked in</TableHeaderCell>

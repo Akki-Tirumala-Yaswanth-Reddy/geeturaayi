@@ -20,7 +20,7 @@ import {OfficialRule} from './OfficialRule';
 const VERSIONS = Object.keys(r.names).filter(v => !r.controls.includes(v));
 const ALL = 'all';
 
-/** Confidently wrong answers to a question without the official rules, controls left out. */
+/** Confidently wrong answers to a question without the official policy, controls left out. */
 function wrongCount(q: Question, model: string) {
   return VERSIONS.reduce((n, v) => n + q.answers.baseline[v].filter((a, i) => isWrong(a) && (model === ALL || r.models[i].id === model)).length, 0);
 }
@@ -127,7 +127,7 @@ function Detail({question, condition, setCondition, version, setVersion, model}:
           <Heading level={2}>What each model answered</Heading>
           <SegmentedControl label="What the models were given" value={condition} onChange={v => setCondition(v as Condition)}>
             <SegmentedControlItem value="baseline" label="Question only" />
-            <SegmentedControlItem value="grounded" label="With the official rules" />
+            <SegmentedControlItem value="grounded" label="With the official policy" />
           </SegmentedControl>
         </HStack>
         <AnswerTable question={question} condition={condition} versions={VERSIONS} current={version} />

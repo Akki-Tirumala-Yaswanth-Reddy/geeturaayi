@@ -16,7 +16,7 @@ const TEXT = {
   documents: {n: 3, title: `${r.documents.length} documents`, lines: ['published by the', 'government']},
   quotes: {n: 4, title: 'Exact quotes', lines: ['found by code, with', 'page and line']},
   plain: {n: 5, title: 'Question only', lines: [`${versions} versions`, `${count(plainAnswers)} answers`]},
-  ruled: {n: 5, title: 'With the rules', lines: [`${versions - r.controls.length} versions`, `${count(r.fix.answers)} answers`]},
+  ruled: {n: 5, title: 'With the policy', lines: [`${versions - r.controls.length} versions`, `${count(r.fix.answers)} answers`]},
   models: {n: 6, title: `${r.models.length} AI models`, lines: ['same instructions', 'every time'], isAI: true},
   grade: {n: 7, title: 'Fixed rules grade', lines: ['final line against', 'the right answer']},
   measure: {n: 8, title: 'Measures', lines: ['confidently wrong,', 'fixed, flipped']},
