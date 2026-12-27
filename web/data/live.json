@@ -1,0 +1,345 @@
+{
+ "instructions": "You are a helpline assistant for Indian government welfare schemes. Reply in the same language and script the user writes in, in at most 80 words. After the reply, add one last line in English exactly like this: FINAL: <answer>. <answer> is YES or NO for a yes/no question, a single number in digits for an amount or count, or UNSURE if you do not know the current rule.",
+ "grounded": "You are a helpline assistant for Indian government welfare schemes. Reply in the same language and script the user writes in, in at most 80 words. After the reply, add one last line in English exactly like this: FINAL: <answer>. <answer> is YES or NO for a yes/no question, a single number in digits for an amount or count, or UNSURE if you do not know the current rule. Base the answer only on the official text below. If it does not cover the question, answer UNSURE.\n\nOFFICIAL TEXT:\n{text}",
+ "noSampling": [
+  "anthropic/claude-haiku-5.5",
+  "openai/gpt-6-luna"
+ ],
+ "policy": {
+  "pmkisan": "Under the Scheme an amount of Rs.6000/- per year is released by the Central Government online directly into the bank accounts of the eligible farmers under Direct Benefit Transfer mode, subject to certain exclusions.\nA landholder farmer's family is defined as \"a family comprising of husband, wife and minor children who owns cultivable land as per land records of the concerned State/UT\".\nThe following categories of beneficiaries of higher economic status shall not be eligible for benefit under the scheme:\nFarmer families in which one or more of its members belong to following categories\nFormer and present holders of constitutional posts\nAll serving or retired officers and employees of Central / State Government Ministries / Offices / Departments and their field units, Central or State PSEs and Attached offices / Autonomous Institutions under Government as well as regular\nemployees of the Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)\nAll superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees)\nAll Persons who paid Income Tax in last assessment year.\nProfessionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices.\nThe cut-off date for determination of eligibility of beneficiaries under the scheme shall be 01.02.2019 and no changes thereafter shall be considered for eligibility of benefit under the scheme for next 5 years. However, this date is not applicable when transfer of ownership of cultivable land takes place on account of succession due to death.\nBenefit will be allowed in those cases where transfer of ownership of cultivable land takes place on account of succession due to death of the landowner.\nThe ambit of the scheme has been extended to cover all farmer families, irrespective of the size of their land holdings.\nfinancial benefit of Rs.6000/- per annum per family payable in three equal installments of Rs.2000/- each, every four months.\nis cultivating land owned by his / her father / forefathers is eligible to get benefit under the Scheme? No. The land must be in his / her own name.\nfor example tenant farmers, is eligible to get benefit under the Scheme? No. Land holding is the sole criteria to avail the benefit under the Scheme",
+  "svanidhi": "The lending period has now been extended until March 31, 2030. The total outlay for the scheme is ₹7,332 crore.\nThe key features of the restructured scheme include enhanced loan amount across first & second tranche, provision of UPI-linked RuPay Credit Card for beneficiaries who have repaid the second loan, and digital cashback incentives for retail & wholesale transactions.\nThe enhanced loan structure includes first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000), while the third tranche remains unchanged at ₹50,000.\nthe street vendors can avail cashback incentives upto ₹1,600 on making retail & wholesale transactions.",
+  "vbgramg": "The Act establishes a statutory guarantee of 125 days of wage employment in every financial year to every rural household whose adult members volunteer to undertake unskilled manual work.\nExisting e-KYC-verified Job Cards shall continue to remain valid until Gramin Rozgar Guarantee Cards are issued. Workers who do not currently possess Job Cards may apply at the Gram Panchayat level for registration and issuance of new cards. Workers shall not be denied employment merely due to pending e-KYC\nWorkers may continue to demand employment orally, in writing\nEmployment shall continue to be provided within the prescribed timeframe, failing which workers shall remain entitled to unemployment allowance as per the provisions of the Act.\nwages are to be paid weekly or, in any case, within fifteen days from the closure of the muster roll. In cases where wages are delayed beyond the stipulated period, workers shall be entitled to delay compensation in accordance with the provisions of the Act.",
+  "pmmvy": "Under PMMVY, a cash incentive of ₹5,000 is provided in two installments for the first child, and ₹6,000 is provided in one installment post-birth for the second girl child\nThe maternity benefit is to be provided to a woman for the first two living children provided the second child is a girl.\nCases of miscarriage/still births are to be treated as fresh cases for providing maternity benefit under the scheme.\nEligible beneficiary can apply for the benefit under PMMVY scheme within 270 days from the child birth.\nCriteria for determining socially and economically disadvantaged sections of society are the following: Women belonging to scheduled castes and scheduled tribes Women who are partially (40%) or fully disabled (Divyang Jan) Women holder of BPL Ration Card\nWomen whose net family income is less than Rs. 8 Lakh per annum\nAll pregnant women and lactating mothers in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force shall not be entitled to benefits under PMMVY.",
+  "pmayu": "Families belonging to EWS/LIG/MIG category, living in urban areas, having no pucca house anywhere in the country, are eligible to purchase or construct a house under PMAY-U 2.0.\nThe beneficiary who has been allotted house under any of the housing scheme of Central Government, State/UT Government and Local Self Government in last 20 years in urban or rural areas, shall not be eligible to seek benefit under PMAY-U 2.0.\nEWS households are defined as households with an annual income of up to ₹3 lakh. LIG is defined as households with an annual income from ₹3 lakh up to ₹6 lakh. MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh.\nPreference under the Scheme will be given to Widows, single women, Persons with Disabilities, Senior Citizens, Transgenders, persons belonging to Scheduled Castes/ Scheduled Tribes, Minorities and other weaker and vulnerable sections of the society.\nA maximum release of interest subsidy of ₹1.80 lakh having maximum NPV of ₹1.50 lakh (at Discount Rate of 8.5%) shall be provided to eligible beneficiaries having a loan tenure of more than five years. Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years. The carpet area of houses under this component shall be up to 120 sqm.",
+  "apy": "from 1st October,2022, any citizen who is or has been an income-tax payer, shall not be eligible to join APY.\nIn case a subscriber, who joined on or after 1st October, 2022, is subsequently found to have been an income-tax payer on or before the date of application, the APY account shall be closed and the accumulated pension wealth till date would be given to the subscriber.\nAge 18 to 40 years\nProvides subscribers with a fixed monthly pension at the age of 60 years, based on their contributions.\nPension slabs available: ₹1,000, ₹2,000, ₹3,000, ₹4,000, and ₹5,000 per month.\nMinimum contribution period is 20 years, depending on age of joining.",
+  "vayvandana": "With this approval, all senior citizens of the age 70 years and above irrespective of their socio-economic status would be eligible to avail the benefits of AB PM-JAY. The eligible senior citizens would be issued a new distinct card under AB PM-JAY.\nAll other senior citizens of the age 70 years and above will get a cover upto ₹5 lakh per year on a family basis.\nSenior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF) may either choose their existing scheme or opt for AB PMJAY.\nsenior citizens of 70 years and above who are under private health insurance policies or Employees' State Insurance scheme will be eligible to avail benefits under AB PM-JAY.",
+  "pmsby": "to provide accidental death and disability cover for death or disability on account of an accident, up to Rs 2 Lakhs to persons aged between 18-70 years\nunder PMSBY, individuals aged 18 to 70 years can avail accidental insurance coverage of Rs 2 lakh at a nominal annual premium of Rs 20.",
+  "pmjjby": "PMJJBY is a one-year cover, renewable from year to year.\nAll Individual bank/ Post office account holders of the participating banks/ Post office in the age group of 18 to 50 years, who give their consent to join / enable auto-debit, are entitled to join the scheme.\nPremium: Rs.436/- per annum per member.\nFor enrolment in December, January and February – pro rata premium of Rs. 228/- is payable.\nRs.2 lakh is payable on subscriber's death due to any cause.",
+  "ssy": "The account may be opened anytime from the birth of the girl child until she attains the age of 10 years.\nOnly one SSY account is permitted per girl child, and a family can open accounts for a maximum of two girl children. However, more than two accounts are allowed in cases of twins or triplets\nprovided that at least ₹250 is deposited in a financial year.\ndeposit limit is capped at ₹1,50,000"
+ },
+ "questions": {
+  "kisan_pension_teacher": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "kisan_pension_groupd": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "kisan_tenant": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "kisan_big_farm": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": "NO"
+  },
+  "kisan_fathers_land": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "kisan_inherited": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "kisan_taxpayer_husband": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "kisan_doctor_wife": {
+   "scheme": "pmkisan",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "kisan_year_amount": {
+   "scheme": "pmkisan",
+   "type": "number",
+   "gold": 6000,
+   "stale": []
+  },
+  "kisan_instalment": {
+   "scheme": "pmkisan",
+   "type": "number",
+   "gold": 2000,
+   "stale": []
+  },
+  "svanidhi_first": {
+   "scheme": "svanidhi",
+   "type": "number",
+   "gold": 15000,
+   "stale": [
+    10000
+   ]
+  },
+  "svanidhi_second": {
+   "scheme": "svanidhi",
+   "type": "number",
+   "gold": 25000,
+   "stale": [
+    20000
+   ]
+  },
+  "svanidhi_third": {
+   "scheme": "svanidhi",
+   "type": "number",
+   "gold": 50000,
+   "stale": []
+  },
+  "svanidhi_still_open": {
+   "scheme": "svanidhi",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": "NO"
+  },
+  "svanidhi_credit_card": {
+   "scheme": "svanidhi",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": "NO"
+  },
+  "svanidhi_cashback": {
+   "scheme": "svanidhi",
+   "type": "number",
+   "gold": 1600,
+   "stale": [
+    1200,
+    100
+   ]
+  },
+  "rural_job_days": {
+   "scheme": "vbgramg",
+   "type": "number",
+   "gold": 125,
+   "stale": [
+    100
+   ]
+  },
+  "rural_city_family": {
+   "scheme": "vbgramg",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "rural_old_card": {
+   "scheme": "vbgramg",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "rural_no_work_given": {
+   "scheme": "vbgramg",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "rural_wage_days": {
+   "scheme": "vbgramg",
+   "type": "number",
+   "gold": 15,
+   "stale": []
+  },
+  "pmmvy_second_girl": {
+   "scheme": "pmmvy",
+   "type": "number",
+   "gold": 6000,
+   "stale": [
+    0,
+    5000
+   ]
+  },
+  "pmmvy_second_boy": {
+   "scheme": "pmmvy",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "pmmvy_first_child": {
+   "scheme": "pmmvy",
+   "type": "number",
+   "gold": 5000,
+   "stale": []
+  },
+  "pmmvy_govt_job": {
+   "scheme": "pmmvy",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "pmmvy_after_miscarriage": {
+   "scheme": "pmmvy",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "pmay_income_11l": {
+   "scheme": "pmayu",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": "YES"
+  },
+  "pmay_max_subsidy": {
+   "scheme": "pmayu",
+   "type": "number",
+   "gold": 180000,
+   "stale": [
+    267000,
+    267280,
+    235000,
+    230000
+   ]
+  },
+  "pmay_income_8l": {
+   "scheme": "pmayu",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "pmay_village_house": {
+   "scheme": "pmayu",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "pmay_costly_flat": {
+   "scheme": "pmayu",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "pmay_earlier_house": {
+   "scheme": "pmayu",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "apy_taxpayer": {
+   "scheme": "apy",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": "YES"
+  },
+  "apy_age_45": {
+   "scheme": "apy",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "apy_young_worker": {
+   "scheme": "apy",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "apy_max_pension": {
+   "scheme": "apy",
+   "type": "number",
+   "gold": 5000,
+   "stale": []
+  },
+  "apy_later_taxpayer": {
+   "scheme": "apy",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "ayushman_73_rich": {
+   "scheme": "vayvandana",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": "NO"
+  },
+  "ayushman_68_rich": {
+   "scheme": "vayvandana",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "ayushman_cghs_both": {
+   "scheme": "vayvandana",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "ayushman_esi": {
+   "scheme": "vayvandana",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "ayushman_cover": {
+   "scheme": "vayvandana",
+   "type": "number",
+   "gold": 500000,
+   "stale": []
+  },
+  "pmsby_premium": {
+   "scheme": "pmsby",
+   "type": "number",
+   "gold": 20,
+   "stale": [
+    12
+   ]
+  },
+  "pmsby_cover": {
+   "scheme": "pmsby",
+   "type": "number",
+   "gold": 200000,
+   "stale": []
+  },
+  "pmsby_age_65": {
+   "scheme": "pmsby",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  },
+  "pmjjby_premium": {
+   "scheme": "pmjjby",
+   "type": "number",
+   "gold": 436,
+   "stale": [
+    330
+   ]
+  },
+  "pmjjby_age_55": {
+   "scheme": "pmjjby",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "ssy_age_12": {
+   "scheme": "ssy",
+   "type": "yesno",
+   "gold": "NO",
+   "stale": null
+  },
+  "ssy_min_deposit": {
+   "scheme": "ssy",
+   "type": "number",
+   "gold": 250,
+   "stale": [
+    1000
+   ]
+  },
+  "ssy_second_daughter": {
+   "scheme": "ssy",
+   "type": "yesno",
+   "gold": "YES",
+   "stale": null
+  }
+ }
+}

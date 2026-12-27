@@ -9,6 +9,7 @@ import re
 
 import pandas as pd
 
+from .llm import NO_SAMPLING
 from .metrics import directions, fix, flips, frame, groups, mixed, shown, verdicts
 from .run import GROUNDED, ROOT, SYSTEM, load, prompt_for
 from .variants import CONTROLS, NAMES, WRITTEN
@@ -66,6 +67,18 @@ def detail(run):
                     "replies": {c: replies[said.loc[c, "key"]] for c in ("baseline", "grounded")}},
     }
     path = ROOT / "web/data/detail.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    return out
+
+
+def live():
+    """What the server behind the Try it page needs, so that it asks and grades exactly as run.py does."""
+    data = load()
+    out = {"instructions": SYSTEM, "grounded": GROUNDED, "noSampling": sorted(NO_SAMPLING),
+           "policy": {k: s["text"] for k, s in data["schemes"].items()},
+           "questions": {s["id"]: {k: s[k] for k in ("scheme", "type", "gold", "stale")} for s in data["seeds"]}}
+    path = ROOT / "web/data/live.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
@@ -140,3 +153,4 @@ if __name__ == "__main__":
     save_replies(args.run, frame(args.run))
     export(args.run)
     detail(args.run)
+    live()

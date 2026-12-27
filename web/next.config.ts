@@ -1,6 +1,6 @@
 import type {NextConfig} from 'next';
 
-// Plain static files, so any host can serve the dashboard without a server or API keys.
-const config: NextConfig = {output: 'export', trailingSlash: true, turbopack: {root: __dirname}};
+// Every page is a plain static file. Only app/api/ask runs on a server, for the Try it page.
+const config: NextConfig = {trailingSlash: true, turbopack: {root: __dirname}};
 
 export default config;

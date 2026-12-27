@@ -143,7 +143,8 @@ const STEPS: Step[] = [
   </>},
   {id: 'website', title: 'Website', by: 'Code', body: <>
     <P>Code works out every figure from the saved answers and writes them to data files. It also saves the full replies, one file for each question. The website reads its figures from those files.</P>
-    <P>No AI runs when you open the site. The instructions on this page come from the same code that sends them to the models, and a test fails if the two differ.</P>
+    <P>On the <Link href="/try/">Try it</Link> page, a server sends one of our questions to the model you choose, with the same instructions and settings as the test. It grades the reply with a copy of the grading code from step 7. A test checks that the copy gives the same result on all {count(r.answers.all)} saved replies. Nothing else on the site calls an AI.</P>
+    <P>The instructions on this page come from the same code that sends them to the models, and a test fails if the two differ.</P>
   </>},
 ];
 

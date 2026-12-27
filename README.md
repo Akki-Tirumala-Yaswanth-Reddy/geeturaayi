@@ -2,7 +2,7 @@
 
 **Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question. We measured it, and showed how to fix it.**
 
-**Website: [geeturaayi.vercel.app](https://geeturaayi.vercel.app)**
+**Website: [geeturaayi.vercel.app](https://geeturaayi.vercel.app)**. On its [Try it](https://geeturaayi.vercel.app/try/) page you can ask a model one of our questions live and see the reply graded.
 
 Geeturaayi asks AI models 50 realistic questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
 
@@ -73,7 +73,13 @@ Sarvam 105B runs with thinking turned off, because its thinking can use up the 4
 
 The full `pilot2` replies are in `web/public/replies`, one file for each question, and the Questions page shows each one with the right answer and the official source. The raw run files, and the `pilot1` replies, are not in this repository. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard's figures can be worked out on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
 
-The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. On the computer that made the run, the same command also writes the full replies to `web/public/replies`. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
+The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later. Every page is static except for one server route, `web/app/api/ask`, which the Try it page uses. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. On the computer that made the run, the same command also writes the full replies to `web/public/replies`. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
+
+### The Try it page
+
+A visitor picks one of the 50 questions, a version and one of three models (Nova 2 Lite, Claude Haiku 5.5 or GPT-6 Luna). The server sends it with the same instructions, policy text and settings as the test, and grades the reply with `web/lib/score.ts`, a copy of `geeturaayi/score.py`. A test checks that both give the same result on all 4,400 saved replies. Replies are not saved.
+
+It needs `AICREDITS_API_KEY`, set in Vercel, or in `web/.env.local` on your own computer. Without a key the page says live questions are switched off, and the rest of the site works as usual. Make a separate AICredits key for it and give that key a budget, because the budget is the only limit that always holds. The daily limits in the code (300 questions in all, 40 for each visitor) are counted in Vercel's cache, which can lose its count.
 
 ## What it measures
 
@@ -103,7 +109,7 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 **Security**
 
 - API keys stay in `.env`, which Git ignores. None are in the repository or its history.
-- The website is plain static files. It has no login or database, holds no keys and never calls an AI model.
+- The Try it page can send only our own questions, never a visitor's text. Its key stays on the server, never reaches the browser and has its own spending limit. The rest of the website is static files, with no login or database.
 - Model replies are treated as untrusted. The website shows them as formatted text, so code in a reply cannot run.
 - A run stops when a model's daily limit or credit runs out. Saved answers are skipped, so they are not paid for again.
 
@@ -112,6 +118,7 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 - Every question is made up. No real person's details were collected or sent to a model.
 - The models receive only the instructions, the question and, in the `grounded` condition, public policy text.
 - Visits to the website are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which uses no third-party cookies.
+- To limit how many questions each visitor asks, the Try it page keeps a scrambled form of their internet address for a day.
 - Questions you add go to the model providers as written, and the code does not remove personal details. Leave out names, phone numbers and Aadhaar numbers.
 
 **Responsible AI**

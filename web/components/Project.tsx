@@ -33,7 +33,7 @@ const STEPS = [
   ['Models', 'All models get the same instructions. Reply in the person’s language, end with one final line, and say unsure if you do not know. Every reply is saved, so a run that stops can carry on where it left off.'],
   ['Grading', 'Code reads the final line and compares it with the right answer. The result is correct, outdated, wrong, unsure or no usable answer. No AI decides whether an answer is right.'],
   ['Measures', 'We count confidently wrong answers, answers the policy fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
-  ['Website', `Shows the figures and all ${count(r.answers.all)} replies, word for word, next to the right answer and its official source.`],
+  ['Website', `Shows the figures and all ${count(r.answers.all)} replies, word for word, next to the right answer and its official source. On the Try it page, visitors can ask the models our questions live.`],
 ];
 
 const LIMITS = [
@@ -47,14 +47,14 @@ const LIMITS = [
 const SAFEGUARDS: [string, string[]][] = [
   ['Security', [
     'API keys stay in a local file that Git ignores. None are in the repository or its history.',
-    'The website is plain files. It has no login or database, holds no keys and never calls an AI model.',
+    'The Try it page can send only our own questions. Its key stays on the server and never reaches the browser.',
     'Code written by a model cannot run on the page, because replies are shown as formatted text only.',
-    'A run stops when a model’s daily limit or credit runs out, and saved answers are not paid for again.',
+    'Live questions have a daily limit, and the key has its own spending limit.',
   ]],
   ['Privacy', [
     'Every question is made up. No real person’s details were collected or sent to a model.',
     'The models receive only the instructions, the question and, in the second run, the public policy text.',
-    'Visits are counted with Vercel Web Analytics, which uses no third-party cookies.',
+    'Visits are counted with Vercel Web Analytics, which uses no third-party cookies. The Try it page keeps a scrambled form of your internet address for a day, only to limit how many questions each visitor asks.',
     'If you test your own questions, they go to the model providers as written. Leave out names, phone numbers and Aadhaar numbers.',
   ]],
   ['Responsible AI', [

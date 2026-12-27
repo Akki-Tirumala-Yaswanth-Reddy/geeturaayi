@@ -5,6 +5,7 @@ import {usePathname} from 'next/navigation';
 import type {ReactNode} from 'react';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {LinkProvider} from '@astryxdesign/core/Link';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {Theme} from '@astryxdesign/core/theme';
 import {TopNav, TopNavHeading, TopNavItem} from '@astryxdesign/core/TopNav';
 import {counterTheme} from '@/theme/counter';
@@ -13,6 +14,9 @@ export function Shell({children}: {children: ReactNode}) {
   const path = usePathname();
   const onQuestions = path.startsWith('/questions');
   const onProject = path.startsWith('/project');
+  const onTry = path.startsWith('/try');
+  // Four links and the name fit on one line of a phone only with less space around each link.
+  const tight = useMediaQuery('(max-width: 479px)') ? {paddingInline: 'var(--spacing-1-5)'} : undefined;
   return (
     <Theme theme={counterTheme} mode="dark">
       <LinkProvider component={NextLink}>
@@ -25,9 +29,10 @@ export function Shell({children}: {children: ReactNode}) {
               heading={<TopNavHeading heading="Geeturaayi" headingHref="/" />}
               endContent={
                 <>
-                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions && !onProject} />
-                  <TopNavItem label="Questions" href="/questions/" isSelected={onQuestions} />
-                  <TopNavItem label="Project" href="/project/" isSelected={onProject} />
+                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions && !onProject && !onTry} style={tight} />
+                  <TopNavItem label="Questions" href="/questions/" isSelected={onQuestions} style={tight} />
+                  <TopNavItem label="Try it" href="/try/" isSelected={onTry} style={tight} />
+                  <TopNavItem label="Project" href="/project/" isSelected={onProject} style={tight} />
                 </>
               }
             />

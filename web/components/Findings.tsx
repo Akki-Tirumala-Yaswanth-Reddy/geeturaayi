@@ -110,7 +110,10 @@ export function Findings() {
               <Text type="large" weight="normal" color="secondary" as="p" display="block" textWrap="pretty">
                 We put {r.answers.questions} questions about {r.answers.schemes} government schemes to {r.models.length} AI models, checked all {count(r.answers.all)} answers against the official policy, and tested a fix.
               </Text>
-              <Link href="/questions/">Read all {r.answers.questions} questions and answers</Link>
+              <HStack gap={6} wrap="wrap">
+                <Link href="/try/">Ask a model yourself</Link>
+                <Link href="/questions/">Read all {r.answers.questions} questions and answers</Link>
+              </HStack>
             </VStack>
             <Example />
           </Grid>
