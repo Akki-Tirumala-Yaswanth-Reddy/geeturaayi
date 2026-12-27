@@ -25,11 +25,11 @@ const ABOUT = [
 ];
 
 const STEPS = [
-  ['Questions', `Each of the ${r.answers.questions} questions describes a real situation and has one right answer, a yes, a no or a number. Where a policy changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
+  ['Questions', `Claude wrote the questions from the official documents. Each of the ${r.answers.questions} describes a real situation and has one right answer, a yes, a no or a number. Where a policy changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
   ['Versions', 'Claude Opus 5.6 rewrote every question in Hindi, Telugu, Hinglish, Tenglish, simple English and voice typing. Code rejects a version that changes a number, loses the scheme’s name or uses the wrong script. A person approved the first four. Code then adds three family sentences and two controls.'],
   ['Documents', `The policy text comes from ${r.documents.length} saved documents, such as scheme guidelines, cabinet decisions and press releases. They are listed at the end of this page.`],
-  ['Quotes', 'We picked the sentences that decide each case. Code finds every quote in its document and works out the page and line. A quote that is not in the document stops the build.'],
-  ['Two runs', 'The first run sends only the question. The second adds all the saved policy text for the scheme, found by the scheme’s name in the question. Nothing else changes, so the difference between the two is the effect of the policy text.'],
+  ['Quotes', 'Claude Opus 5.6 picked the sentences that decide each case. Code finds every quote in its document and works out the page and line. A quote that is not in the document stops the build.'],
+  ['Two runs', 'The first run sends only the question. The second adds all the saved policy text for the scheme, found by the scheme’s name in the question, and tells the model to answer only from it. Nothing else changes.'],
   ['Models', 'All models get the same instructions. Reply in the person’s language, end with one final line, and say unsure if you do not know. Every reply is saved, so a run that stops can carry on where it left off.'],
   ['Grading', 'Code reads the final line and compares it with the right answer. The result is correct, outdated, wrong, unsure or no usable answer. No AI decides whether an answer is right.'],
   ['Measures', 'We count confidently wrong answers, answers the policy fixed, and answers that flip when only the wording changes. A flip rate counts as clear only if it is above both controls.'],
@@ -38,7 +38,7 @@ const STEPS = [
 
 const LIMITS = [
   'The questions were chosen to be hard, so the scores do not describe everyday use.',
-  'We picked the policy text by hand, and it includes the part that decides the case. The fix shows that a model can apply the right policy, not that a search would find it.',
+  'Claude Opus 5.6 picked the policy text in advance, and it includes the part that decides the case. The fix shows that a model can apply the right policy, not that a search would find it.',
   'No second AI checked the meaning of the rewrites. The simple English and voice typing versions passed only the code checks.',
   'The rewriter and Claude Haiku 5.5 are both made by Anthropic, so be careful when comparing Haiku with the others.',
   'Two Indian languages and three family backgrounds are a start, not coverage of India.',
@@ -93,7 +93,7 @@ export function Project() {
           </Part>
 
           <Part title="How it works"
-            lead="The same questions go to the same models twice. The only difference is whether the official policy comes with them. The two outlined steps are the only ones done by AI. Code and people do the rest.">
+            lead="The same questions go to the same models twice. The only difference is whether the official policy comes with them. AI was used in the four outlined steps. Code does the rest.">
             <Architecture />
           </Part>
 
@@ -121,6 +121,11 @@ export function Project() {
               {r.documents.map(d => <Link key={d.url} href={d.url} isExternalLink>{d.title}</Link>)}
             </Grid>
           </Part>
+
+          <VStack gap={1}>
+            <Link href="/project/in-detail/" type="large">In detail</Link>
+            <Text color="secondary">What the code does in each step, and what the AI was told</Text>
+          </VStack>
 
           <HStack gap={6} wrap="wrap">
             <Link href="/">See the findings</Link>

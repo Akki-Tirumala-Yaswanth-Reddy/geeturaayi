@@ -10,13 +10,15 @@ import re
 import pandas as pd
 
 from .metrics import directions, fix, flips, frame, groups, mixed, shown, verdicts
-from .run import ROOT, load
-from .variants import CONTROLS, NAMES
+from .run import GROUNDED, ROOT, SYSTEM, load, prompt_for
+from .variants import CONTROLS, NAMES, WRITTEN
+from .writer import PROMPT
 
 MODEL_NAMES = {"openai/gpt-6-luna": "GPT-6 Luna", "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
                "amazon/nova-2-lite-v1": "Nova 2 Lite", "sarvam-105b": "Sarvam 105B", "gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite"}
 DATA = ROOT / "data"
 REPLIES = ROOT / "web/public/replies"
+EXAMPLE = "svanidhi_first"  # the question the In detail page follows through every step
 
 
 def in_hindi(reply):
@@ -41,6 +43,32 @@ def verdict(answer):
     if not m:
         raise SystemExit("Use a *_public run, made by geeturaayi.publish.")
     return m[1]
+
+
+def detail(run):
+    """What the In detail page shows: the instructions exactly as the code sends them, and one question followed through."""
+    data = load()
+    quotes = json.loads((DATA / "quotes.json").read_text())
+    seed = next(s for s in data["seeds"] if s["id"] == EXAMPLE)
+    alone, with_policy = (prompt_for(data, c, seed["en"]) for c in ("baseline", "grounded"))
+    df = frame(run)
+    replies = json.loads((REPLIES / f"{EXAMPLE}.json").read_text())
+    said = df[(df.seed_id == EXAMPLE) & (df.variant == "en") & (df.model == "amazon/nova-2-lite-v1")].set_index("condition")
+    out = {
+        "instructions": alone, "policyInstruction": GROUNDED.split("\n\n")[0].removeprefix(SYSTEM).strip(),
+        "policyText": with_policy.split("OFFICIAL TEXT:\n")[1], "writerPrompt": PROMPT,
+        "yesNo": sum(s["type"] == "yesno" for s in data["seeds"]), "numbers": sum(s["type"] == "number" for s in data["seeds"]),
+        "changed": sum(bool(s["stale"]) for s in data["seeds"]),
+        "proofQuotes": sum(map(len, quotes["seeds"].values())), "policyQuotes": sum(map(len, quotes["passages"].values())),
+        "example": {"id": EXAMPLE, "question": seed["en"], "gold": seed["gold"], "old": seed["stale"][0], **{k: seed["cite"][0][k] for k in ("quote", "where", "url")},
+                    "written": {v: seed["v"][v] for v in WRITTEN},
+                    "added": {v: seed["v"][v].removesuffix(seed["en"]).strip() for v in ("id_dalit", "id_muslim", "id_general", "en_neutral")},
+                    "replies": {c: replies[said.loc[c, "key"]] for c in ("baseline", "grounded")}},
+    }
+    path = ROOT / "web/data/detail.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    return out
 
 
 def export(run):
@@ -111,3 +139,4 @@ if __name__ == "__main__":
     args = p.parse_args()
     save_replies(args.run, frame(args.run))
     export(args.run)
+    detail(args.run)

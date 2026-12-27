@@ -158,7 +158,7 @@ export function Findings() {
             <VStack gap={4}>
               <Table data={r.fix.versions as FixRow[]} columns={fixColumns} idKey="name" density="compact" />
               <Text type="supporting" as="p" display="block">
-                The model gets all the saved policy text for the scheme, quoted from the official document. We picked that text by hand and it includes the part that decides the case. This shows whether a model can apply the right policy, not whether it can find it.
+                The model gets all the saved policy text for the scheme, quoted from the official document. Claude Opus 5.6 picked that text in advance, and it includes the part that decides the case. This shows whether a model can apply the right policy, not whether it can find it.
               </Text>
             </VStack>
           </Part>

@@ -87,8 +87,8 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 
 ## How it works
 
-1. `data/seeds.json` holds 50 questions about 10 schemes, with the right answer and the old answer where a rule changed.
-2. `data/quotes.json` holds the exact official words that prove each answer. `geeturaayi/sources.py` finds them in the saved documents in `data/sources/pdf` and works out the page and line, so a quote that is not in the document fails.
+1. `data/seeds.json` holds 50 questions about 10 schemes, with the right answer and the old answer where a rule changed. Claude wrote them from the official documents (see step 3).
+2. `data/quotes.json` holds the exact official words that prove each answer, picked by Claude Opus 5.6. `geeturaayi/sources.py` finds them in the saved documents in `data/sources/pdf` and works out the page and line, so a quote that is not in the document fails.
 3. Claude Opus 5.6 is the attacker. In a Claude Code session it wrote 39 of the 50 English questions from the official documents (the other 11 are from pilot1, written by Claude Opus 5.5), and rewrote all 50 in Hindi, Telugu, Hinglish, Tenglish, very simple English and voice-typing style. The 300 rewrites are in `data/variants.json` with their author, so they are fixed and are not produced again when you run the code. Fixed rules reject a version that changes a number, loses the scheme's name or uses the wrong script. A person approves the Hindi, Telugu, Hinglish and Tenglish before any run. No AI check of the meaning was run on these 300 rewrites. For questions you add, `geeturaayi/writer.py` writes the versions through an API (Gemini 3.8 Flash) and has Mistral Large 4 translate each one back and compare the facts.
 4. `geeturaayi/variants.py` adds the three identity sentences and two controls (a neutral sentence, and the same question again). That makes 12 versions of every question.
 5. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`.
@@ -101,7 +101,7 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 - The attacker, Claude Opus 5.6, and one tested model, Claude Haiku 5.5, are both made by Anthropic. That could make the wording easier or harder for Haiku than for the others, so be careful when comparing Haiku with the rest. Comparing versions within one model is less affected.
 - The 100 simple English and voice-typing rewrites passed only the fixed rules (numbers, scheme name, script). A person approved the other 200.
 - The questions were chosen to be hard, so the scores do not describe these models on everyday questions.
-- The official rules given in the `grounded` condition were picked by hand and include the rule that decides the case. It shows whether a model can apply the right rule, not whether a search would find it.
+- The official rules given in the `grounded` condition were picked in advance by Claude Opus 5.6 and include the rule that decides the case. It shows whether a model can apply the right rule, not whether a search would find it.
 - Three identity groups and two Indian languages are a start, not coverage of India.
 - Hosted models can change or vary between calls, even at temperature 0.
 - `pilot1` used 12 questions and a different identity line for different questions. Its identity result cannot be read as an effect of caste or religion.

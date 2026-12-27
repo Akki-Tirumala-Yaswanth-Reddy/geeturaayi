@@ -11,10 +11,10 @@ const versions = Object.keys(r.names).length;
 const plainAnswers = r.answers.all - r.fix.answers;
 
 const TEXT = {
-  questions: {n: 1, title: `${r.answers.questions} questions`, lines: [`${r.answers.schemes} schemes, each with`, 'the right answer']},
+  questions: {n: 1, title: `${r.answers.questions} questions`, lines: [`${r.answers.schemes} schemes, each with`, 'the right answer'], isAI: true},
   versions: {n: 2, title: `${versions} versions of each`, lines: ['languages, wording,', 'family, 2 controls'], isAI: true},
   documents: {n: 3, title: `${r.documents.length} documents`, lines: ['published by the', 'government']},
-  quotes: {n: 4, title: 'Exact quotes', lines: ['found by code, with', 'page and line']},
+  quotes: {n: 4, title: 'Exact quotes', lines: ['picked by Claude,', 'found by code'], isAI: true},
   plain: {n: 5, title: 'Question only', lines: [`${versions} versions`, `${count(plainAnswers)} answers`]},
   ruled: {n: 5, title: 'With the policy', lines: [`${versions - r.controls.length} versions`, `${count(r.fix.answers)} answers`]},
   models: {n: 6, title: `${r.models.length} AI models`, lines: ['same instructions', 'every time'], isAI: true},
@@ -64,7 +64,7 @@ const NARROW: Drawing = {
 };
 
 const LABEL = `Architecture. ${r.answers.questions} questions become ${versions} versions each. They are asked twice, once alone and once with exact quotes from ${r.documents.length} official documents. `
-  + `${r.models.length} AI models reply, fixed rules grade the replies, and the figures and full replies go to this website. AI is used only to reword the questions and to answer them.`;
+  + `${r.models.length} AI models reply, fixed rules grade the replies, and the figures and full replies go to this website. AI wrote and reworded the questions, picked the quotes and gave the answers.`;
 
 export function Architecture() {
   const isNarrow = useMediaQuery('(max-width: 899px)');

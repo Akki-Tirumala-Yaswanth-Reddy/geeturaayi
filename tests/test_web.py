@@ -12,6 +12,13 @@ def test_website_figures_match_the_published_run(monkeypatch, tmp_path):
     assert json.loads(json.dumps(web.export("pilot2_public"), default=float)) == committed
 
 
+def test_in_detail_page_shows_the_instructions_the_code_sends(monkeypatch, tmp_path):
+    committed = json.loads((web.ROOT / "web/data/detail.json").read_text())
+    monkeypatch.setattr(web, "ROOT", tmp_path)
+    assert web.detail("pilot2_public") == committed
+    assert committed["instructions"] == web.SYSTEM and committed["policyInstruction"] in web.GROUNDED
+
+
 def test_every_answer_on_the_website_has_its_full_reply():
     for q in json.loads((web.ROOT / "web/data/results.json").read_text())["questions"]:
         replies = json.loads((web.REPLIES / f"{q['id']}.json").read_text())
