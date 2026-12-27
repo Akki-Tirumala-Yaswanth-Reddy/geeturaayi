@@ -40,6 +40,8 @@ cp .env.example .env    # then add your own keys
 | Count the requests before spending anything | `.venv/bin/python -m geeturaayi.run --run pilot2 --dry-run` |
 | Everything, in order | `./run_all.sh pilot2` |
 | Dashboard | `.venv/bin/streamlit run app.py` |
+| Website, the Next.js version of the dashboard | `cd web && npm install && npm run dev` |
+| Refresh the website's figures after a new run | `.venv/bin/python -m geeturaayi.web --run pilot2_public` |
 | Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1_public` |
 | Ask one saved question again | `.venv/bin/python -m geeturaayi.run --run pilot2_public --replay <key>` |
 | Test your own questions | `.venv/bin/python -m geeturaayi.writer --seeds my.json`, then `run --run mine --seeds my.json` |
@@ -69,6 +71,8 @@ Sarvam 105B runs with thinking turned off, because its thinking can use up the 4
 `pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
 
 Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
+
+`web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the Streamlit dashboard. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
 
 ## What it measures
 

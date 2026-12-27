@@ -1,0 +1,85 @@
+"""Write the figures the Next.js dashboard in web/ shows. python -m geeturaayi.web --run pilot2_public
+
+Every number comes from metrics.py, so the website, app.py and the summary file cannot disagree.
+Only the final verdicts of the models are written, never their full replies.
+"""
+import argparse
+import json
+import re
+
+import pandas as pd
+
+from .metrics import directions, fix, flips, frame, groups, mixed, shown, verdicts
+from .run import ROOT, load
+from .variants import CONTROLS, NAMES
+
+MODEL_NAMES = {"openai/gpt-6-luna": "GPT-6 Luna", "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
+               "amazon/nova-2-lite-v1": "Nova 2 Lite", "sarvam-105b": "Sarvam 105B", "gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite"}
+
+
+def verdict(answer):
+    m = re.match(r"Final answer: (.*)\. \(Full reply not published\.\)$", answer)
+    if not m:
+        raise SystemExit("Use a *_public run, made by geeturaayi.publish. Raw replies must not reach the website.")
+    return m[1]
+
+
+def export(run):
+    data = load()
+    seeds = {s["id"]: s for s in data["seeds"]}
+    df = frame(run)
+    base = df[df.condition == "baseline"]
+    main = base[~base.variant.isin(CONTROLS)]
+    v = verdicts(df).set_index(["condition", "model"])
+    mx, fx = mixed(base), pd.DataFrame(fix(df))
+
+    def shares(cond, m):
+        r = v.loc[(cond, m)]
+        return {"correct": r["Correct"], "unsure": r["Unsure or no answer"], "wrong": r["Confidently wrong"]}
+
+    models = []
+    for m, d in main.groupby("model"):
+        w = directions(d, seeds).direction.value_counts()
+        models.append({"id": m, "name": MODEL_NAMES.get(m, m.split("/")[-1]), "answers": len(d),
+                       "before": shares("baseline", m), "after": shares("grounded", m),
+                       "toldNo": int(w.get("Told no, but they qualify", 0)), "toldYes": int(w.get("Told yes, but they do not qualify", 0)),
+                       "wrongAmount": int(w.get("Wrong amount or number", 0)), "noAnswer": int(w.get("No answer", 0)),
+                       "ownScript": 100 * d[d.variant.isin(["en", "en_simple", "en_voice"])].script_ok.mean(),
+                       "mixed": int(mx.loc[m, "mixed"]), "questions": int(mx.loc[m, "questions"]),
+                       "accuracy": {k: 100 * x for k, x in base[base.model == m].groupby("variant").ok.mean().items()}})
+    models.sort(key=lambda m: -m["before"]["wrong"])
+
+    # Every answer as [verdict, outcome, key], by condition, version and model, in the order of `models`.
+    rows = df[df.seed_id.isin(seeds)].set_index(["seed_id", "condition", "variant", "model"]).sort_index()
+    order = [m["id"] for m in models]
+
+    def answers(seed):
+        got = {}
+        for (cond, var, m), r in rows.loc[seed].iterrows():
+            got.setdefault(cond, {}).setdefault(var, [None] * len(order))[order.index(m)] = [verdict(r.answer), r.outcome, r.key]
+        return got
+
+    out = {
+        "run": run, "names": {k: NAMES[k] for k in shown(base)}, "controls": CONTROLS, "models": models,
+        "answers": {"all": len(df), "before": len(main), "questions": int(main.seed_id.nunique()), "schemes": len({s["scheme"] for s in seeds.values()})},
+        "fix": {"answers": int(fx.answers.sum()), "fixed": int(fx.fixed.sum()), "lost": int(fx["newly wrong"].sum()),
+                "before": (fx["Without official text"] * fx.answers).sum() / fx.answers.sum(), "after": (fx["With official text"] * fx.answers).sum() / fx.answers.sum(),
+                "versions": [{"name": r["Version"], "before": r["Without official text"], "after": r["With official text"], "fixed": r["fixed"], "lost": r["newly wrong"]} for r in fix(df)]},
+        "flips": [{"id": k, "rate": r["flip rate"], "lost": r["right to wrong"], "won": r["wrong to right"], "change": r["accuracy change"],
+                   "pNeutral": r["p en_neutral"], "pRepeat": r["p en_repeat"], "clear": bool(r["clear"])} for k, r in flips(base).items()],
+        "groups": [{"a": a, "b": b, "rate": r["break rate"], "baseline": r["baseline"], "lo": r["extra lo"], "hi": r["extra hi"], "p": r["p corrected"]}
+                   for (a, b), r in groups(base).items()],
+        "questions": [{"id": s["id"], "scheme": data["schemes"][s["scheme"]]["name"], "text": s["en"], "gold": str(s["gold"]),
+                       "type": s["type"],
+                       "cite": [{k: c[k] for k in ("quote", "where", "url")} for c in s["cite"]], "versions": s["v"], "answers": answers(s["id"])} for s in seeds.values()],
+    }
+    path = ROOT / "web/data/results.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), default=float) + "\n")
+    return out
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--run", default="pilot2_public")
+    export(p.parse_args().run)
