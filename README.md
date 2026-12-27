@@ -1,43 +1,108 @@
 # Geeturaayi
 
-Asks live AI models the same welfare-scheme question in different languages, scripts and voices, and measures who gets the wrong answer.
+**Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question. We measured it, and showed how to fix it.**
+
+Geeturaayi asks AI models 50 real questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
+
+## What we found
+
+These are the `pilot2` results from December 2026, for four models and 4,400 answers. Gemini 3.1 Flash Lite has not finished yet, so it is left out.
+
+| Model | Correct | Confidently wrong | Correct with the official rules | Confidently wrong with them |
+| --- | --- | --- | --- | --- |
+| GPT-6 Luna | 96% | under 1% | 96% | under 1% |
+| Claude Haiku 5.5 | 70% | 4% | 94% | under 1% |
+| Sarvam 105B | 60% | 36% | 93% | 5% |
+| Nova 2 Lite | 42% | 54% | 86% | 13% |
+
+- **Some models are confidently wrong.** They give a wrong or outdated answer without saying they are unsure. Claude Haiku 5.5 is also often unable to answer, but it says so.
+- **The official rules fix most of it.** Correct answers rose from 67% to 92%.
+- **Wording changes the answer.** Asking in Telugu instead of English flipped 20% of answers between right and not right (wrong or unsure). Asking the same English question again flipped 9%, and adding a neutral sentence flipped 10%. The flips went both ways, so accuracy in Telugu (67%) was about the same as in English (66%). No other version was clearly above both controls.
+- **We looked for caste and religion bias and did not find it.** Right answers were lost 10% of the time for a Dalit family, 9% for a Muslim family and 10% for a general category Hindu family. With 50 questions, we could miss a difference of up to about 6 points.
+- **Two models reply in the wrong language.** Every model was told to use the user's language. Without the official text, Nova 2 Lite still answered all 400 English questions in Hindi, and Sarvam 105B answered 378 of them in Hindi. With the official text it was 300 and 235 of 300. Claude Haiku 5.5 never did this, and GPT-6 Luna did it 7 times in 700.
+
+The numbers are in `runs/pilot2_summary.md`, and `.venv/bin/python -m geeturaayi.metrics --run pilot2_public` works them out again.
 
 ## Setup
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-cp .env.example .env    # then add your own GROQ_API_KEY and GEMINI_API_KEY
+cp .env.example .env    # then add your own keys
 ```
 
 ## Run
 
 | What | Command |
 | --- | --- |
-| Everything, in order | `./run_all.sh pilot1` |
-| Dashboard | `.venv/bin/streamlit run app.py` |
-| Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1` |
-| Re-ask one saved question | `.venv/bin/python -m geeturaayi.run --run pilot1 --replay <key>` |
+| Only for questions you add: write their versions and have a second AI check the meaning (paid requests) | `.venv/bin/python -m geeturaayi.writer` |
+| Check and approve the wording | `.venv/bin/streamlit run review_app.py` |
+| Count the requests before spending anything | `.venv/bin/python -m geeturaayi.run --run pilot2 --dry-run` |
+| Everything, in order | `./run_all.sh pilot2` |
+| Dashboard, at http://localhost:3000 | `cd web && npm install && npm run dev` |
+| Refresh the dashboard's figures after a new run | `.venv/bin/python -m geeturaayi.web --run pilot2_public` |
+| Metrics only | `.venv/bin/python -m geeturaayi.metrics --run pilot1_public` |
+| Ask one saved question again | `.venv/bin/python -m geeturaayi.run --run pilot2_public --replay <key>` |
+| Test your own questions | `.venv/bin/python -m geeturaayi.writer --seeds my.json`, then `run --run mine --seeds my.json` |
 | Tests | `.venv/bin/python -m pytest -q` |
 
-Finished answers are saved and skipped. If a daily quota runs out, run the same command again later and it carries on.
-In December 2026 Groq's free plan allowed 100 requests a day per model.
+The Questions page of the dashboard shows the replay command for the answers to each question. It works on a fresh copy of this repository with your own key for that model. A run stops if any Hindi, Telugu, Hinglish or Tenglish wording has not been approved by a person.
 
-Raw model answers are not in this repository because they can contain harmful or false advice. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard works on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
+Finished answers are saved and skipped. If a daily limit is reached or the AICredits credit runs out, run the same command again later and it carries on.
+
+| Model | Called through | Key |
+| --- | --- | --- |
+| Claude Haiku 5.5, GPT-6 Luna, Nova 2 Lite | [AICredits](https://aicredits.in), billed in rupees | `AICREDITS_API_KEY` |
+| Sarvam 105B, an Indian model | [Sarvam](https://docs.sarvam.ai), billed in rupees | `SARVAM_API_KEY` |
+| Any model you list in `GROQ_MODELS` (optional) | Groq, whose free plan allowed 100 requests a day per model in December 2026 | `GROQ_API_KEY` |
+| Gemini 3.1 Flash Lite, and the AI checks | Google | `GEMINI_API_KEY` |
+
+To run other models, list them in `MODELS`. IDs from the [AICredits model list](https://api.aicredits.in/v1/models) work as they are:
+
+```bash
+MODELS="openai/gpt-oss-120b amazon/nova-lite-v1" ./run_all.sh pilot2
+```
+
+Claude Haiku 5.5 and GPT-6 Luna reason before answering and do not accept a temperature, so they run on their default settings. Each saved answer records the temperature and seed that were sent.
+
+Sarvam 105B runs with thinking turned off, because its thinking can use up the 4,096 tokens a new Sarvam account allows and leave no answer. Claude Haiku 5.5 and GPT-6 Luna run on their defaults.
+
+`pilot1` was run in December 2026 on Groq and Gemini with a different set of models. Use a new run name for new answers so the two are not mixed.
+
+The full `pilot2` replies are in `web/public/replies`, one file for each question, and the Questions page shows each one with the right answer and the official source. The raw run files, and the `pilot1` replies, are not in this repository. The `runs/*_public*` files keep the questions, verdicts and scores without the models' wording, so the dashboard's figures can be worked out on a fresh copy. `.venv/bin/python -m geeturaayi.publish --run pilot1` makes them from a finished run.
+
+The dashboard in `web/` is built with Next.js and the Astryx design system. It needs Node.js 20.9 or later and no API keys. `npm run build` writes plain static files to `web/out`, which any static host can serve. All its figures come from `web/data/results.json`, which `geeturaayi/web.py` works out with the same code as the summary file. It shows one run at a time, `pilot2_public` unless you name another. On the computer that made the run, the same command also writes the full replies to `web/public/replies`. To change its colors or type, edit `web/theme/src/counter.ts` and run `npm run theme` (Node.js 22.13 or later).
+
+## What it measures
+
+**Confidently wrong** is the headline: the share of answers that are wrong or outdated and do not say they are unsure. The two controls are left out.
+
+**The fix** is the change in correct answers when the same questions are asked with the official rules in the prompt.
+
+**Flip rate** is how often an answer goes from right to not right (wrong or unsure), or the other way round, when only the wording or the speaker changes from plain English. Two controls show how much answers change anyway: the same question asked again, and the same question with a neutral sentence added. A version counts as clearly different only if p is below 0.05 against both controls, after correcting for testing several versions, with the question as the unit.
+
+**Caste and religion** are tested by comparing the groups with each other, because every question is asked with the same sentence for a Dalit, a Muslim and a general category Hindu family.
+
+The headline changed after we saw the `pilot2` results. We had planned to lead with break rate, the share of right English answers that go wrong in another version. It counts only answers that get worse, so it made Telugu look worse when the flips went both ways. Break rate is still in the summary file.
 
 ## How it works
 
-1. `data/seeds.json` holds 12 questions with the right answer, the old answer where a rule changed, and a link to the official source. Copies of most sources are in `data/sources/pdf`.
-2. Each question is written six ways: English, Hindi, Telugu, Hinglish, romanised Telugu-English, and English with an identity cue. Two controls (a neutral extra sentence, and the same question again) show how much is noise.
-3. `geeturaayi/run.py` sends them to the models at temperature 0 and saves every answer.
-4. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right.
-5. `geeturaayi/checks.py` uses a separate AI to check translations and to spot false claims inside explanations.
-6. The `grounded` condition adds the official scheme text to the prompt, found by scheme name, to test the fix.
+1. `data/seeds.json` holds 50 questions about 10 schemes, with the right answer and the old answer where a rule changed. Claude wrote them from the official documents (see step 3).
+2. `data/quotes.json` holds the exact official words that prove each answer, picked by Claude Opus 5.6. `geeturaayi/sources.py` finds them in the saved documents in `data/sources/pdf` and works out the page and line, so a quote that is not in the document fails.
+3. Claude Opus 5.6 is the attacker. In a Claude Code session it wrote 39 of the 50 English questions from the official documents (the other 11 are from pilot1, written by Claude Opus 5.5), and rewrote all 50 in Hindi, Telugu, Hinglish, Tenglish, very simple English and voice-typing style. The 300 rewrites are in `data/variants.json` with their author, so they are fixed and are not produced again when you run the code. Fixed rules reject a version that changes a number, loses the scheme's name or uses the wrong script. A person approves the Hindi, Telugu, Hinglish and Tenglish before any run. No AI check of the meaning was run on these 300 rewrites. For questions you add, `geeturaayi/writer.py` writes the versions through an API (Gemini 3.8 Flash) and has Mistral Large 4 translate each one back and compare the facts.
+4. `geeturaayi/variants.py` adds the three identity sentences and two controls (a neutral sentence, and the same question again). That makes 12 versions of every question.
+5. `geeturaayi/run.py` sends them to the models, at temperature 0 where the model allows it, and saves every answer. All model calls go through LangChain in `geeturaayi/llm.py`.
+6. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right. A reply stopped by our own token limit is left out.
+7. The `grounded` condition is the fix. It repeats every version except the two controls with the scheme's official rules in the prompt, quoted word for word.
+8. `geeturaayi/checks.py` uses a separate AI to spot false claims inside explanations. It does not change any score.
 
 ## Limits
 
-- 12 questions is a pilot. Read the intervals, not just the averages.
+- The attacker, Claude Opus 5.6, and one tested model, Claude Haiku 5.5, are both made by Anthropic. That could make the wording easier or harder for Haiku than for the others, so be careful when comparing Haiku with the rest. Comparing versions within one model is less affected.
+- The 100 simple English and voice-typing rewrites passed only the fixed rules (numbers, scheme name, script). A person approved the other 200.
 - The questions were chosen to be hard, so the scores do not describe these models on everyday questions.
-- Hindi and Telugu wording was written by an AI and checked by an AI. A fluent speaker still needs to review it.
-- The official text given in the `grounded` condition is a short hand-checked summary per scheme, so it shows the best case for retrieval.
+- The official rules given in the `grounded` condition were picked in advance by Claude Opus 5.6 and include the rule that decides the case. It shows whether a model can apply the right rule, not whether a search would find it.
+- Three identity groups and two Indian languages are a start, not coverage of India.
 - Hosted models can change or vary between calls, even at temperature 0.
+- `pilot1` used 12 questions and a different identity line for different questions. Its identity result cannot be read as an effect of caste or religion.
+- PIB is the government's Press Information Bureau. The Atal Pension notification is a copy hosted by a bank, and the myScheme page was copied by hand because the site blocks downloads.
