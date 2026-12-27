@@ -10,7 +10,9 @@ import {TopNav, TopNavHeading, TopNavItem} from '@astryxdesign/core/TopNav';
 import {counterTheme} from '@/theme/counter';
 
 export function Shell({children}: {children: ReactNode}) {
-  const onQuestions = usePathname().startsWith('/questions');
+  const path = usePathname();
+  const onQuestions = path.startsWith('/questions');
+  const onProject = path.startsWith('/project');
   return (
     <Theme theme={counterTheme}>
       <LinkProvider component={NextLink}>
@@ -23,8 +25,9 @@ export function Shell({children}: {children: ReactNode}) {
               heading={<TopNavHeading heading="Geeturaayi" headingHref="/" />}
               endContent={
                 <>
-                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions} />
+                  <TopNavItem label="Findings" href="/" isSelected={!onQuestions && !onProject} />
                   <TopNavItem label="Questions" href="/questions/" isSelected={onQuestions} />
+                  <TopNavItem label="Project" href="/project/" isSelected={onProject} />
                 </>
               }
             />

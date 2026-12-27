@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, type ReactNode} from 'react';
+import {useState} from 'react';
 import {Card} from '@astryxdesign/core/Card';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Grid} from '@astryxdesign/core/Grid';
@@ -14,6 +14,7 @@ import {count, pct, pct1, results as r, type Condition, type Harm} from '@/lib/r
 import {AnswerTable} from './AnswerTable';
 import {Legend, RateBars, ShareBar} from './Bars';
 import {OfficialRule} from './OfficialRule';
+import {Part} from './Part';
 
 const EXAMPLE = r.questions.find(q => q.id === 'pmmvy_second_boy')!;
 const worst = r.models[0];
@@ -22,18 +23,6 @@ const versions = r.flips.filter(f => !r.controls.includes(f.id));
 const clear = versions.filter(f => f.clear);
 const control = (id: string) => r.flips.find(f => f.id === id)!;
 const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
-
-function Part({title, lead, children}: {title: string; lead: ReactNode; children: ReactNode}) {
-  return (
-    <VStack as="section" gap={6}>
-      <VStack gap={2} maxWidth={680}>
-        <Heading level={2} textWrap="balance">{title}</Heading>
-        <Text as="p" display="block" color="secondary" textWrap="pretty">{lead}</Text>
-      </VStack>
-      {children}
-    </VStack>
-  );
-}
 
 function Example() {
   const [condition, setCondition] = useState<Condition>('baseline');

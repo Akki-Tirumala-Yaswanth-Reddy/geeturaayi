@@ -24,6 +24,8 @@ type Results = {
     versions: {name: string; before: number; after: number; fixed: number; lost: number}[]};
   flips: {id: string; rate: number; lost: number; won: number; change: number; pNeutral: number; pRepeat: number; clear: boolean}[];
   groups: {a: string; b: string; rate: number; baseline: number; lo: number; hi: number; p: number}[];
+  schemes: string[];
+  documents: {title: string; url: string}[];
   questions: Question[];
 };
 

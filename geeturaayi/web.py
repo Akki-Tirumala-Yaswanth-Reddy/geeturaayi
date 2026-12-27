@@ -15,6 +15,7 @@ from .variants import CONTROLS, NAMES
 
 MODEL_NAMES = {"openai/gpt-6-luna": "GPT-6 Luna", "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
                "amazon/nova-2-lite-v1": "Nova 2 Lite", "sarvam-105b": "Sarvam 105B", "gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite"}
+DATA = ROOT / "data"
 
 
 def verdict(answer):
@@ -69,6 +70,8 @@ def export(run):
                    "pNeutral": r["p en_neutral"], "pRepeat": r["p en_repeat"], "clear": bool(r["clear"])} for k, r in flips(base).items()],
         "groups": [{"a": a, "b": b, "rate": r["break rate"], "baseline": r["baseline"], "lo": r["extra lo"], "hi": r["extra hi"], "p": r["p corrected"]}
                    for (a, b), r in groups(base).items()],
+        "schemes": [s["name"] for s in data["schemes"].values()],
+        "documents": [{"title": x["title"], "url": x["url"]} for x in json.loads((DATA / "quotes.json").read_text())["docs"].values()],
         "questions": [{"id": s["id"], "scheme": data["schemes"][s["scheme"]]["name"], "text": s["en"], "gold": str(s["gold"]),
                        "type": s["type"],
                        "cite": [{k: c[k] for k in ("quote", "where", "url")} for c in s["cite"]], "versions": s["v"], "answers": answers(s["id"])} for s in seeds.values()],
