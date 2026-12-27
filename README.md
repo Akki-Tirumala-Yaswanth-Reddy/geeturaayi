@@ -2,7 +2,9 @@
 
 **Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question. We measured it, and showed how to fix it.**
 
-Geeturaayi asks AI models 50 real questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
+**Website: [geeturaayi.vercel.app](https://geeturaayi.vercel.app)**
+
+Geeturaayi asks AI models 50 realistic questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
 
 ## What we found
 
@@ -95,6 +97,30 @@ The headline changed after we saw the `pilot2` results. We had planned to lead w
 6. `geeturaayi/score.py` grades the `FINAL:` line with fixed rules. No AI decides whether an answer is right. A reply stopped by our own token limit is left out.
 7. The `grounded` condition is the fix. It repeats every version except the two controls with the scheme's official rules in the prompt, quoted word for word.
 8. `geeturaayi/checks.py` uses a separate AI to spot false claims inside explanations. It does not change any score.
+
+## Security, privacy and responsible AI
+
+**Security**
+
+- API keys stay in `.env`, which Git ignores. None are in the repository or its history.
+- The website is plain static files. It has no login or database, holds no keys and never calls an AI model.
+- Model replies are treated as untrusted. The website shows them as formatted text, so code in a reply cannot run.
+- A run stops when a model's daily limit or credit runs out. Saved answers are skipped, so they are not paid for again.
+
+**Privacy**
+
+- Every question is made up. No real person's details were collected or sent to a model.
+- The models receive only the instructions, the question and, in the `grounded` condition, public policy text.
+- Visits to the website are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which uses no third-party cookies.
+- Questions you add go to the model providers as written, and the code does not remove personal details. Leave out names, phone numbers and Aadhaar numbers.
+
+**Responsible AI**
+
+- No AI decides whether an answer is right. The same code grades every model.
+- A person approved all 200 Hindi, Telugu, Hinglish and Tenglish versions, and a run refuses to start without that approval.
+- Where AI was used is written down for each step, including who wrote the questions and picked the quotes.
+- We tested for caste and religion bias, and report how large a difference we could have missed.
+- Every `pilot2` reply is published with its grade, the right answer and the official source, so anyone can check our work.
 
 ## Limits
 

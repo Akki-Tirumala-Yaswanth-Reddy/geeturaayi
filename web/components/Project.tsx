@@ -25,7 +25,7 @@ const ABOUT = [
 ];
 
 const STEPS = [
-  ['Questions', `Claude wrote the questions from the official documents. Each of the ${r.answers.questions} describes a real situation and has one right answer, a yes, a no or a number. Where a policy changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
+  ['Questions', `Claude wrote the questions from the official documents. Each of the ${r.answers.questions} describes a made-up but realistic situation and has one right answer, a yes, a no or a number. Where a policy changed, we also saved the old answer, so an outdated reply can be told apart from other mistakes.`],
   ['Versions', 'Claude Opus 5.6 rewrote every question in Hindi, Telugu, Hinglish, Tenglish, simple English and voice typing. Code rejects a version that changes a number, loses the scheme’s name or uses the wrong script. A person approved the first four. Code then adds three family sentences and two controls.'],
   ['Documents', `The policy text comes from ${r.documents.length} saved documents, such as scheme guidelines, cabinet decisions and press releases. They are listed at the end of this page.`],
   ['Quotes', 'Claude Opus 5.6 picked the sentences that decide each case. Code finds every quote in its document and works out the page and line. A quote that is not in the document stops the build.'],
@@ -42,6 +42,27 @@ const LIMITS = [
   'No second AI checked the meaning of the rewrites. The simple English and voice typing versions passed only the code checks.',
   'The rewriter and Claude Haiku 5.5 are both made by Anthropic, so be careful when comparing Haiku with the others.',
   'Two Indian languages and three family backgrounds are a start, not coverage of India.',
+];
+
+const SAFEGUARDS: [string, string[]][] = [
+  ['Security', [
+    'API keys stay in a local file that Git ignores. None are in the repository or its history.',
+    'The website is plain files. It has no login or database, holds no keys and never calls an AI model.',
+    'Code written by a model cannot run on the page, because replies are shown as formatted text only.',
+    'A run stops when a model’s daily limit or credit runs out, and saved answers are not paid for again.',
+  ]],
+  ['Privacy', [
+    'Every question is made up. No real person’s details were collected or sent to a model.',
+    'The models receive only the instructions, the question and, in the second run, the public policy text.',
+    'Visits are counted with Vercel Web Analytics, which uses no third-party cookies.',
+    'If you test your own questions, they go to the model providers as written. Leave out names, phone numbers and Aadhaar numbers.',
+  ]],
+  ['Responsible AI', [
+    'No AI decides whether an answer is right. The same code grades every model.',
+    'A person approved all 200 Hindi, Telugu, Hinglish and Tenglish versions before any model saw them.',
+    'We tested for caste and religion bias, and report how large a difference we could have missed.',
+    'Every reply is published with its grade, the right answer and the official source, so anyone can check our work.',
+  ]],
 ];
 
 export function Project() {
@@ -114,6 +135,19 @@ export function Project() {
                 {LIMITS.map(x => <ListItem key={x} label={<Text textWrap="pretty">{x}</Text>} />)}
               </List>
             </VStack>
+          </Part>
+
+          <Part title="Security, privacy and responsible AI" lead="How we handled keys, personal details and the use of AI.">
+            <Grid columns={{minWidth: 280, max: 3}} gap={6}>
+              {SAFEGUARDS.map(([title, points]) => (
+                <VStack key={title} gap={2}>
+                  <Heading level={3}>{title}</Heading>
+                  <List listStyle="disc" density="compact" edge="flush">
+                    {points.map(x => <ListItem key={x} label={<Text textWrap="pretty">{x}</Text>} />)}
+                  </List>
+                </VStack>
+              ))}
+            </Grid>
           </Part>
 
           <Part title="The schemes and their sources" lead={`${r.schemes.join(', ')}.`}>
