@@ -2,7 +2,7 @@
 
 **Ask an AI about your welfare rights, and the answer can depend on which model you use and how you word the question. We measured it, and showed how to fix it.**
 
-**Website: [ghci.geeturaayi.akkiyaswanth.me](https://ghci.geeturaayi.akkiyaswanth.me)**. On its [Try it](https://ghci.geeturaayi.akkiyaswanth.me/try/) page you can ask a model one of our questions live and see the reply graded.
+**Website: [ghci.geeturaayi.akkiyaswanth.me](https://ghci.geeturaayi.akkiyaswanth.me)**. On its [Try it](https://ghci.geeturaayi.akkiyaswanth.me/try/) page you can ask a model one of our questions live and see the reply graded. The [Project](https://ghci.geeturaayi.akkiyaswanth.me/project/) page has a 6-minute video of how the test works.
 
 Geeturaayi asks AI models 50 realistic questions about 10 Indian government schemes, each in 12 versions, and checks every answer against the official rules. Then it asks again with those rules supplied.
 

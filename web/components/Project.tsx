@@ -115,7 +115,17 @@ export function Project() {
 
           <Part title="How it works"
             lead="The same questions go to the same models twice. The only difference is whether the official policy comes with them. AI was used in the four outlined steps. Code does the rest.">
-            <Architecture />
+            <VStack gap={8}>
+              <VStack gap={2}>
+                <video controls playsInline preload="none" width={1920} height={1080} poster="/video/how-it-works.jpg" aria-label="How Geeturaayi works, in 6 minutes"
+                  style={{width: '100%', height: 'auto', borderRadius: 'var(--radius-container)'}}>
+                  <source src="/video/how-it-works.mp4" type="video/mp4" />
+                  <track kind="subtitles" src="/video/how-it-works.vtt" srcLang="en" label="English" />
+                </video>
+                <Text type="supporting" as="p" display="block">This 6-minute video follows one question from writing to grading. It groups the work into seven steps, so its numbers differ from the diagram’s. The voice is computer-generated.</Text>
+              </VStack>
+              <Architecture />
+            </VStack>
           </Part>
 
           <Part title="The diagram, step by step" lead={`The numbers match the boxes. The two runs in step 5 add up to ${count(r.answers.all)} answers.`}>
